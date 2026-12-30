@@ -20,13 +20,13 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:'Noto Sans Lao','Noto Sans Thai',system-ui,sans-serif;background:radial-gradient(circle at top,var(--bg2),var(--bg) 65%) fixed;color:var(--ink);line-height:1.55;min-height:100vh}
+body{font-family:'Noto Sans Lao','Noto Sans Thai',system-ui,sans-serif;background:radial-gradient(circle at top,var(--bg2),var(--bg) 65%) fixed;color:var(--ink);line-height:1.55;min-height:100vh;padding-bottom:84px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 
-.top{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;min-width:0;user-select:none}
 .brand img,.brand .lg{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:var(--ac-ink)}
@@ -35,7 +35,8 @@ nav button{background:none;border:0;padding:8px 11px;border-radius:12px;font-wei
 nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink)}
 .pill{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.84rem;font-weight:700;white-space:nowrap}
 .pill.ac{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:var(--ac-ink)}
-.utag{font-size:.8rem;color:var(--ink);background:var(--card2);border:1px solid var(--line);padding:6px 10px;border-radius:999px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.utag{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--ink);background:var(--card2);border:1px solid var(--line);padding:4px 10px 4px 4px;border-radius:999px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.utag img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:4px;flex:none}
 .lang button{padding:5px 9px;font-size:.82rem;border-radius:0;background:none;border:0}
 .lang button.on{background:var(--ink);color:var(--bg)}
@@ -60,7 +61,7 @@ nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(
 .s-dot.on{width:26px;background:var(--ac)}
 
 .sec{padding:26px 0 8px;scroll-margin-top:74px}
-.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .sh h2{font-size:1.38rem;font-weight:800}.sh span{color:var(--mut);font-size:.88rem}
 .sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
 .sbox input{flex:1;border:0;background:none;padding:11px 0;min-width:0}
@@ -102,6 +103,19 @@ button.sc:hover{border-color:var(--ac)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .step i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);font-weight:800;margin-bottom:8px}
 
+/* History & Customer Profile */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.stat-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat-box small{color:var(--mut);display:block;font-size:.82rem}
+.stat-box b{font-size:1.35rem;font-weight:800;color:var(--ink)}
+.hist-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.hist-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.hist-deliver{margin-top:10px;background:var(--card2);border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line));border-radius:14px;padding:12px;white-space:pre-wrap;font-size:.9rem}
+.prof-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px}
+.av-wrap{position:relative;width:92px;height:92px;flex:none}
+.av-img,.av-ph{width:92px;height:92px;border-radius:24px;object-fit:cover;border:2px solid var(--ac);background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--ac-ink)}
+.av-btn{position:absolute;right:-4px;bottom:-4px;width:32px;height:32px;border-radius:50%;border:2px solid var(--card);background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:.85rem}
+
 /* Modern Pro Footer */
 .site-footer{margin-top:38px;background:color-mix(in srgb,var(--card) 96%,transparent);border-top:1px solid var(--line);padding:34px 0 22px}
 .ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:24px}
@@ -121,6 +135,14 @@ button.sc:hover{border-color:var(--ac)}
 .ft-info small{display:block;color:var(--mut);font-size:.78rem}
 .ft-bot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:.82rem}
 
+/* Bottom Navigation Bar (3 main tabs) */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.bnav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bnav button{background:none;border:0;border-radius:14px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);font-size:.78rem;font-weight:700;position:relative}
+.bnav button span.ic{font-size:1.15rem;line-height:1}
+.bnav button.on{background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 50%,transparent)}
+.bnav .badge{position:absolute;top:4px;right:22%;background:var(--ok);color:#fff;font-size:.66rem;padding:0 5px;border-radius:99px;line-height:1.4}
+
 label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 4px}
 input[type=text],input[type=email],input[type=number],input[type=password],input[type=color],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
 input[type=color]{height:44px;padding:4px}
@@ -137,7 +159,7 @@ textarea{min-height:90px;resize:vertical}
 .sum{background:var(--card2);border-radius:14px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .pay{background:var(--card2);border-radius:14px;padding:12px;margin-top:6px;white-space:pre-wrap;font-size:.92rem}
 .pay img{max-width:210px;display:block;margin:8px auto 0;border-radius:12px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;z-index:99;font-weight:600}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:14px;z-index:99;font-weight:700;white-space:nowrap}
 
 .at{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px}
 .at button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:11px 18px;border-radius:14px;font-weight:700}
@@ -171,6 +193,7 @@ const SUPABASE_KEY='sb_publishable_FotxkqnMN1AAAfVBe0jk2Q_AYq0qjPz';
 const ADMIN_EMAIL='phounthavyxokphimmachak0127@gmail.com';
 const STORE_ID='euro-id-game';
 const CACHE_KEY='euro-id-cache-v1';
+const PROFILE_KEY='euro-id-profiles-v1';
 
 let sb=null;
 function initSB(){
@@ -188,12 +211,15 @@ const THEMES={
 };
 
 const T={
-th:{shop:'หน้าร้าน',svc:'บริการ',how:'วิธีซื้อ',contact:'ติดต่อ',admin:'หลังบ้าน',online:'ร้านออนไลน์',seeAll:'ดูไอดีทั้งหมด',chat:'ทักแอดมิน',
+th:{shop:'หน้าหลัก',history:'ประวัติ',profile:'โปรไฟล์',svc:'บริการ',how:'วิธีซื้อ',contact:'ติดต่อ',admin:'หลังบ้าน',online:'ร้านออนไลน์',seeAll:'ดูไอดีทั้งหมด',chat:'ทักแอดมิน',
 ready:'ไอดีพร้อมขาย',readyN:'ไอดีพร้อมขาย',search:'ค้นหาไอดี หรือชื่อเกม',allGames:'ทุกเกม',newest:'ไอดีล่าสุด',cheap:'ราคาถูกสุด',pricey:'ราคาแพงสุด',soldBtn:'ไอดีที่ขายแล้ว',soldTitle:'ไอดีที่ขายแล้ว',empty:'ยังไม่มีรายการ',
 available:'ยังว่าง',reserved:'รอตรวจสอบ',sold:'ขายแล้ว',buy:'สั่งซื้อ',
 svcT:'บริการของร้าน',s1:'ชำระผ่าน QR / แอปธนาคาร',s1d:'สแกน QR จ่ายง่าย แล้วแนบสลิปในหน้าสั่งซื้อ',s2:'ตรวจสอบออเดอร์',s2d:'ดูสถานะและรับข้อมูลไอดีหลังชำระเงิน',s3:'แจ้งเคลมหลังซื้อ',s3d:'มีการรับประกันหลังการซื้อขาย แจ้งปัญหาได้ที่นี่',
-howT:'วิธีซื้อ',h1:'เลือกไอดี',h1d:'ดูเลเวลและราคา แล้วกดสั่งซื้อ',h2:'โอนเงิน',h2d:'โอนตามบัญชีหรือสแกน QR แนบสลิป',h3:'รับไอดี',h3d:'แอดมินตรวจสอบ แล้วส่งข้อมูลไอดีให้ในเมนู "ตรวจสอบออเดอร์"',
+howT:'วิธีซื้อ',h1:'เลือกไอดี',h1d:'ดูเลเวลและราคา แล้วกดสั่งซื้อ',h2:'โอนเงิน',h2d:'โอนตามบัญชีหรือสแกน QR แนบสลิป',h3:'รับไอดี',h3d:'แอดมินตรวจสอบ แล้วส่งข้อมูลไอดีให้ในหน้าประวัติ',
 contactT:'ติดต่อเรา',mainMenu:'เมนูหลัก',myAccount:'บัญชีของฉัน',ftAbout:'ร้านซื้อขายไอดีเกมคุณภาพ คัดกรองก่อนลงขายทุกไอดี บริการไว ปลอดภัย พร้อมดูแลหลังการขาย',ftHours:'เวลาทำการ',ftHoursVal:'เปิดทุกวัน 08:00 - 23:00',ftEmail:'อีเมล',ftPhone:'เบอร์โทร',rights:'สงวนลิขสิทธิ์',
+histTitle:'ประวัติการซื้อและรับไอดี',histSub:'เชื่อมต่อกับออเดอร์จริงแบบเรียลไทม์',histEmpty:'ยังไม่มีประวัติการสั่งซื้อ',histNeedLogin:'เข้าสู่ระบบเพื่อดูประวัติการซื้อส่วนตัว หรือค้นหาด้วยเลขออเดอร์และเบอร์โทรด้านล่าง',
+copyId:'คัดลอกข้อมูลไอดี',copied:'คัดลอกแล้ว',claimOrder:'แจ้งเคลม',profTitle:'โปรไฟล์ลูกค้า',profName:'ชื่อที่แสดง',profPhone:'เบอร์โทร / WhatsApp เริ่มต้น',profAvatar:'เปลี่ยนรูปโปรไฟล์',profSave:'บันทึกโปรไฟล์',profSaved:'บันทึกโปรไฟล์แล้ว',
+stTotal:'ออเดอร์ทั้งหมด',stDone:'รับไอดีแล้ว',stSpent:'ยอดซื้อสะสม',
 orderT:'สั่งซื้อไอดี',yName:'ชื่อของคุณ',yContact:'เบอร์โทร / WhatsApp',payT:'ชำระเงิน',slip:'แนบสลิปโอนเงิน',cancel:'ยกเลิก',confirmOrder:'ยืนยันสั่งซื้อ',noPay:'ร้านยังไม่ได้ตั้งค่าช่องทางชำระเงิน ติดต่อแอดมิน',
 needInfo:'กรอกชื่อและเบอร์ติดต่อให้ครบ',orderOk:'สั่งซื้อแล้ว! เลขออเดอร์ของคุณคือ',keepNo:'จดเลขนี้ไว้เพื่อตรวจสถานะ',
 trackT:'ตรวจสอบออเดอร์',orderNo:'เลขออเดอร์ / เลขเคลม',phone:'เบอร์ที่ใช้สั่งซื้อ',check:'ตรวจสอบ',notFound:'ไม่พบข้อมูล ตรวจเลขและเบอร์อีกครั้ง',delivered:'ข้อมูลไอดีของคุณ',waitAdmin:'แอดมินกำลังตรวจสอบการชำระเงิน',
@@ -208,12 +234,15 @@ nameTh:'ชื่อภาษาไทย',nameLo:'ชื่อภาษาล�
 shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'แบนเนอร์/วอลเปเปอร์',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
 cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cLine:'Line (ลิงก์)',cEmail:'อีเมลติดต่อ',cHours:'เวลาทำการ',
 markSold:'ยืนยันชำระแล้ว',cancelOrder:'ยกเลิกออเดอร์',customer:'ลูกค้า',demo:'เชื่อมต่อ Supabase Realtime แล้ว',back:'กลับหน้าร้าน'},
-lo:{shop:'ໜ້າຮ້ານ',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮ້ານອອນລາຍ',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',
+lo:{shop:'ໜ້າຫຼັກ',history:'ປະຫວັດ',profile:'ໂປຣໄຟລ໌',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮ້ານອອນລາຍ',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',
 ready:'ໄອດີພ້ອມຂາຍ',readyN:'ໄອດີພ້ອມຂາຍ',search:'ຄົ້ນຫາໄອດີ ຫຼື ຊື່ເກມ',allGames:'ທຸກເກມ',newest:'ໄອດີຫຼ້າສຸດ',cheap:'ລາຄາຖືກສຸດ',pricey:'ລາຄາແພງສຸດ',soldBtn:'ໄອດີທີ່ຂາຍແລ້ວ',soldTitle:'ໄອດີທີ່ຂາຍແລ້ວ',empty:'ຍັງບໍ່ມີລາຍການ',
 available:'ຍັງວ່າງ',reserved:'ລໍຖ້າກວດສອບ',sold:'ຂາຍແລ້ວ',buy:'ສັ່ງຊື້',
 svcT:'ບໍລິການຂອງຮ້ານ',s1:'ຊຳລະຜ່ານ QR / ແອັບທະນາຄານ',s1d:'ສະແກນ QR ຈ່າຍງ່າຍ ແລ້ວແນບສະລິບໃນໜ້າສັ່ງຊື້',s2:'ກວດສອບອໍເດີ',s2d:'ເບິ່ງສະຖານະ ແລະ ຮັບຂໍ້ມູນໄອດີຫຼັງຊຳລະເງິນ',s3:'ແຈ້ງເຄລມຫຼັງຊື້',s3d:'ມີການຮັບປະກັນຫຼັງການຊື້ຂາຍ ແຈ້ງບັນຫາໄດ້ບ່ອນນີ້',
-howT:'ວິທີຊື້',h1:'ເລືອກໄອດີ',h1d:'ເບິ່ງເລເວນ ແລະ ລາຄາ ແລ້ວກົດສັ່ງຊື້',h2:'ໂອນເງິນ',h2d:'ໂອນຕາມບັນຊີ ຫຼື ສະແກນ QR ແນບສະລິບ',h3:'ຮັບໄອດີ',h3d:'ແອດມິນກວດສອບ ແລ້ວສົ່ງຂໍ້ມູນໄອດີໃຫ້ໃນເມນູ "ກວດສອບອໍເດີ"',
+howT:'ວິທີຊື້',h1:'ເລືອກໄອດີ',h1d:'ເບິ່ງເລເວນ ແລະ ລາຄາ ແລ້ວກົດສັ່ງຊື້',h2:'ໂອນເງິນ',h2d:'ໂອນຕາມບັນຊີ ຫຼື ສະແກນ QR ແນບສະລິບ',h3:'ຮັບໄອດີ',h3d:'ແອດມິນກວດສອບ ແລ້ວສົ່ງຂໍ້ມູນໄອດີໃຫ້ໃນໜ້າປະຫວັດ',
 contactT:'ຕິດຕໍ່ພວກເຮົາ',mainMenu:'ເມນູຫຼັກ',myAccount:'ບັນຊີຂອງຂ້ອຍ',ftAbout:'ຮ້ານຊື້ຂາຍໄອດີເກມຄຸນນະພາບ ກວດສອບກ່ອນຂາຍທຸກໄອດີ ບໍລິການໄວ ປອດໄພ ພ້ອມດູແລຫຼັງການຂາຍ',ftHours:'ເວລາເຮັດວຽກ',ftHoursVal:'ເປີດທຸກມື້ 08:00 - 23:00',ftEmail:'ອີເມວ',ftPhone:'ເບີໂທ',rights:'ສະຫງວນລິຂະສິດ',
+histTitle:'ປະຫວັດການຊື້ ແລະ ຮັບໄອດີ',histSub:'ເຊື່ອມຕໍ່ກັບອໍເດີຈິງແບບສົດ',histEmpty:'ຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້',histNeedLogin:'ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງປະຫວັດສ່ວນຕົວ ຫຼື ຄົ້ນຫາດ້ວຍເລກອໍເດີ ແລະ ເບີໂທດ້ານລຸ່ມ',
+copyId:'ຄັດລອກຂໍ້ມູນໄອດີ',copied:'ຄັດລອກແລ້ວ',claimOrder:'ແຈ້ງເຄລມ',profTitle:'ໂປຣໄຟລ໌ລູກຄ້າ',profName:'ຊື່ທີ່ສະແດງ',profPhone:'ເບີໂທ / WhatsApp ເລີ່ມຕົ້ນ',profAvatar:'ປ່ຽນຮູບໂປຣໄຟລ໌',profSave:'ບັນທຶກໂປຣໄຟລ໌',profSaved:'ບັນທຶກໂປຣໄຟລ໌ແລ້ວ',
+stTotal:'ອໍເດີທັງໝົດ',stDone:'ຮັບໄອດີແລ້ວ',stSpent:'ຍອດຊື້ສະສົມ',
 orderT:'ສັ່ງຊື້ໄອດີ',yName:'ຊື່ຂອງທ່ານ',yContact:'ເບີໂທ / WhatsApp',payT:'ຊຳລະເງິນ',slip:'ແນບສະລິບໂອນເງິນ',cancel:'ຍົກເລີກ',confirmOrder:'ຢືນຢັນສັ່ງຊື້',noPay:'ຮ້ານຍັງບໍ່ໄດ້ຕັ້ງຄ່າຊ່ອງທາງຊຳລະເງິນ ຕິດຕໍ່ແອດມິນ',
 needInfo:'ກະລຸນາໃສ່ຊື່ ແລະ ເບີຕິດຕໍ່ໃຫ້ຄົບ',orderOk:'ສັ່ງຊື້ແລ້ວ! ເລກອໍເດີຂອງທ່ານແມ່ນ',keepNo:'ຈົດເລກນີ້ໄວ້ເພື່ອກວດສະຖານະ',
 trackT:'ກວດສອບອໍເດີ',orderNo:'ເລກອໍເດີ / ເລກເຄລມ',phone:'ເບີທີ່ໃຊ້ສັ່ງຊື້',check:'ກວດສອບ',notFound:'ບໍ່ພົບຂໍ້ມູນ ກວດເລກ ແລະ ເບີອີກຄັ້ງ',delivered:'ຂໍ້ມູນໄອດີຂອງທ່ານ',waitAdmin:'ແອດມິນກຳລັງກວດສອບການຊຳລະເງິນ',
@@ -252,8 +281,21 @@ const DEF=()=>({
 });
 
 let S=DEF(),lang='lo',route='shop',tab='prods',filter='all',q='',sort='new',showSold=false,currentUser=null,tmp={};
-let secretTap=0,secretTimer=null,slideIdx=0,slideTimer=null;
+let secretTap=0,secretTimer=null,slideIdx=0,slideTimer=null,histQueryNo='',histQueryPhone='';
 const isAdmin=()=>currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+
+function loadProfiles(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch(_){return{}}}
+function myProfile(){
+ if(!currentUser)return{name:'',phone:'',avatar:''};
+ const all=loadProfiles(),k=currentUser.email.toLowerCase();
+ return {name:currentUser.email.split('@')[0],phone:'',avatar:'',...(all[k]||{})};
+}
+function saveMyProfile(patch){
+ if(!currentUser)return;
+ const all=loadProfiles(),k=currentUser.email.toLowerCase();
+ all[k]={...myProfile(),...patch};
+ try{localStorage.setItem(PROFILE_KEY,JSON.stringify(all))}catch(_){}
+}
 
 function applyTheme(){
  const th=S.theme||{preset:'violet',custom:{...THEMES.custom}};
@@ -276,7 +318,7 @@ function mergeState(d){
   cats:d?.cats||def.cats,reasons:d?.reasons||def.reasons,prods:d?.prods||[],orders:d?.orders||[],claims:d?.claims||[]};
 }
 
-function writeCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(S));}catch(_){}}
+function writeCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(S))}catch(_){}}
 
 async function load(){
  try{
@@ -285,7 +327,6 @@ async function load(){
   if(cached){S=mergeState(JSON.parse(cached));applyTheme();render();}
  }catch(_){}
 
- // Wait briefly for deferred supabase script if needed
  if(!window.supabase)await new Promise(r=>{const iv=setInterval(()=>{if(window.supabase){clearInterval(iv);r();}},30);setTimeout(()=>{clearInterval(iv);r();},2500);});
  const client=initSB();
  if(!client){render();return;}
@@ -304,8 +345,7 @@ async function load(){
 }
 
 let st;function save(){
- writeCache();
- clearTimeout(st);
+ writeCache();clearTimeout(st);
  st=setTimeout(async()=>{
   const client=initSB();if(!client)return;
   const {error}=await client.from('store_state').upsert({id:STORE_ID,data:S,updated_at:new Date().toISOString()});
@@ -327,15 +367,29 @@ function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><
 function closeModal(){$('#modal').innerHTML='';tmp={}}
 function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)})}
 
+function myOrders(){
+ if(currentUser){
+  const em=currentUser.email.toLowerCase();
+  const byEmail=S.orders.filter(o=>(o.email||'').toLowerCase()===em);
+  if(histQueryNo||histQueryPhone){
+   return S.orders.filter(o=>(!histQueryNo||o.id.toUpperCase()===histQueryNo)&&(!histQueryPhone||o.contact===histQueryPhone));
+  }
+  return byEmail;
+ }
+ if(!histQueryNo&&!histQueryPhone)return[];
+ return S.orders.filter(o=>(!histQueryNo||o.id.toUpperCase()===histQueryNo)&&(!histQueryPhone||o.contact===histQueryPhone));
+}
+
 function header(){
- const s=S.settings;
+ const s=S.settings,pr=myProfile();
  const logo=s.logo?`<img src="${s.logo}" alt="" decoding="async">`:`<div class="lg">🎮</div>`;
+ const avMini=pr.avatar?`<img src="${pr.avatar}" alt="">`:'👤';
  const authHtml=currentUser
-  ?`<span class="utag" title="${h(currentUser.email)}">👤 ${h(currentUser.email.split('@')[0])}</span><button class="pill" data-act="logout">${t('logout')}</button>`
+  ?`<button class="utag" data-act="go" data-r="profile" title="${h(currentUser.email)}">${avMini}<span>${h(pr.name||currentUser.email.split('@')[0])}</span></button><button class="pill" data-act="logout">${t('logout')}</button>`
   :`<button class="pill ac" data-act="authm">${t('login')}</button><button class="pill" data-act="signupm">${t('signup')}</button>`;
  const navItems=route==='admin'
   ?`<button data-act="go" data-r="shop">${t('back')}</button><button class="on">⚙️ ${t('admin')}</button>`
-  :['shop','svc','how','contact'].map(x=>`<button data-act="scroll" data-s="${x}">${t(x)}</button>`).join('');
+  :[['shop','shop'],['svc','svc'],['how','how'],['contact','contact']].map(([r,k])=>`<button class="${route===r?'on':''}" data-act="scroll" data-s="${r}">${t(k)}</button>`).join('');
  return `
   <header class="top"><div class="wrap">
    <div class="brand" data-act="secret" title="${h(s.name)}">${logo}<span>${h(s.name)}</span></div>
@@ -343,23 +397,25 @@ function header(){
   </div></header>`;
 }
 
+function bottomNav(){
+ if(route==='admin')return '';
+ const doneCount=currentUser?myOrders().filter(o=>o.status==='confirmed').length:0;
+ const items=[
+  ['shop','🎮',t('shop'),0],
+  ['history','🧾',t('history'),doneCount],
+  ['profile','👤',t('profile'),0]
+ ];
+ return `<nav class="bnav" aria-label="Bottom navigation"><div class="in">${items.map(([r,ic,lb,b])=>`
+  <button class="${route===r?'on':''}" data-act="go" data-r="${r}">
+   ${b?`<span class="badge">${b}</span>`:''}<span class="ic">${ic}</span><span>${lb}</span>
+  </button>`).join('')}</div></nav>`;
+}
+
 function bannerSlides(){
  const s=S.settings;
  return [
-  {
-   bg:s.wall||'',
-   logo:s.logo||'',
-   title:lang==='lo'?s.hero_lo:s.hero_th,
-   sub:lang==='lo'?s.sub_lo:s.sub_th,
-   cta1:t('seeAll'),act1:'shop',cta2:t('chat'),act2:'contact',live:true
-  },
-  {
-   bg:'',
-   logo:'',
-   title:t('s1'),
-   sub:t('s1d'),
-   cta1:t('trackT'),act1:'trackm',cta2:t('claimT'),act2:'claimm',live:false,isModal:true
-  }
+  {bg:s.wall||'',logo:s.logo||'',title:lang==='lo'?s.hero_lo:s.hero_th,sub:lang==='lo'?s.sub_lo:s.sub_th,cta1:t('seeAll'),act1:'shop',cta2:t('chat'),act2:'contact',live:true},
+  {bg:'',logo:'',title:t('s1'),sub:t('s1d'),cta1:t('history'),act1:'history',cta2:t('claimT'),act2:'claimm',live:false,isRoute:true}
  ];
 }
 
@@ -378,13 +434,15 @@ function startSlideTimer(){
 function render(){
  applyTheme();
  document.documentElement.lang=lang;
- $('#app').innerHTML=header()+'<div id="view"></div>';
- if(route==='admin'&&isAdmin())adminView();else{route='shop';shopView()}
+ $('#app').innerHTML=header()+'<div id="view"></div>'+bottomNav();
+ if(route==='admin'&&isAdmin())adminView();
+ else if(route==='history')historyView();
+ else if(route==='profile')profileView();
+ else{route='shop';shopView();}
 }
 
 function shopView(){
- const s=S.settings;
- const slides=bannerSlides();
+ const s=S.settings,slides=bannerSlides();
  const slidesHtml=slides.map((sl,i)=>`
   <div class="slide${sl.bg?' has-bg':''}"${sl.bg?` style="background-image:url('${sl.bg}')"`:''}>
    ${sl.logo?`<img class="slogo" src="${sl.logo}" alt="" decoding="async">`:`<div class="slogo">${i===0?'🎮':'💳'}</div>`}
@@ -392,8 +450,8 @@ function shopView(){
     ${i===0?`<h1>${h(sl.title)}</h1>`:`<h2>${h(sl.title)}</h2>`}
     <p>${h(sl.sub)}</p>
     <div class="btns">
-     <button class="hb" data-act="${sl.isModal?sl.act1:'scroll'}" data-s="${sl.act1}">${h(sl.cta1)}</button>
-     <button class="hb o" data-act="${sl.isModal?sl.act2:'scroll'}" data-s="${sl.act2}">${h(sl.cta2)}</button>
+     <button class="hb" data-act="${sl.isRoute&&sl.act1==='history'?'go':'scroll'}" data-r="history" data-s="${sl.act1}">${h(sl.cta1)}</button>
+     <button class="hb o" data-act="${sl.isRoute&&sl.act2==='claimm'?'claimm':'scroll'}" data-s="${sl.act2}">${h(sl.cta2)}</button>
      ${sl.live?`<span class="dot-live">${t('online')}</span>`:''}
     </div>
    </div>
@@ -416,13 +474,93 @@ function shopView(){
 
  <section class="sec" id="s-svc"><div class="sh"><h2>${t('svcT')}</h2></div><div class="svc">
   <div class="sc"><h3>${t('s1')}</h3><p>${t('s1d')}</p></div>
-  <button class="sc" data-act="trackm"><h3>${t('s2')}</h3><p>${t('s2d')}</p></button>
+  <button class="sc" data-act="go" data-r="history"><h3>${t('s2')}</h3><p>${t('s2d')}</p></button>
   <button class="sc" data-act="claimm"><h3>${t('s3')}</h3><p>${t('s3d')}</p></button></div></section>
 
  <section class="sec" id="s-how"><div class="sh"><h2>${t('howT')}</h2></div><div class="steps">${[1,2,3].map(i=>`<div class="sc step"><i>${i}</i><h3>${t('h'+i)}</h3><p>${t('h'+i+'d')}</p></div>`).join('')}</div></section>
- </main>
+ </main>`+footerHtml();
 
- <footer class="site-footer" id="s-contact"><div class="wrap">
+ $('#sort').value=sort;
+ $('#q').addEventListener('input',e=>{q=e.target.value;list()});
+ $('#sort').addEventListener('change',e=>{sort=e.target.value;list()});
+ const bs=$('#bannerSlider');
+ if(bs){let sx=0;bs.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});bs.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)goSlide(slideIdx+(dx<0?1:-1));},{passive:true});}
+ startSlideTimer();list();
+}
+
+function historyView(){
+ const rows=myOrders();
+ $('#view').innerHTML=`<main class="wrap"><section class="sec">
+  <div class="sh"><h2>${t('history')}</h2><span>${t('histSub')}</span></div>
+  ${!currentUser?`<div class="panel"><p class="note">${t('histNeedLogin')}</p><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="authm">${t('login')}</button></div></div>`:''}
+  <div class="panel">
+   <div class="two">
+    <div><label for="hno">${t('orderNo')}</label><input id="hno" type="text" value="${h(histQueryNo)}" placeholder="OD0001"></div>
+    <div><label for="hph">${t('phone')}</label><input id="hph" type="text" value="${h(histQueryPhone)}" inputmode="tel"></div>
+   </div>
+   <div class="acts"><button class="btn sm" data-act="hsearch">${t('check')}</button></div>
+  </div>
+  ${rows.length?rows.map(o=>{
+   const prod=S.prods.find(x=>x.id===o.pid);
+   const deliverTxt=o.status==='confirmed'?(prod?.deliver||'—'):'';
+   return `<article class="hist-card">
+    <div class="hist-top">
+     <div><b>${o.id} · ${h(o.label)}</b><div class="note">${fmtDate(o.date)} · ${money(o.price)}</div></div>
+     <span class="st ${o.status}">${t(o.status)}</span>
+    </div>
+    ${o.slip?`<img class="slip" src="${o.slip}" data-act="zoom" alt="slip">`:''}
+    ${o.status==='confirmed'?`<div class="hist-deliver"><b>${t('delivered')}:</b>\n${h(deliverTxt)}</div>
+     <div class="acts" style="margin-top:10px">
+      <button class="btn sm" data-act="copy" data-txt="${h(deliverTxt)}">${t('copyId')}</button>
+      <button class="btn ghost sm" data-act="claimm" data-oid="${o.id}" data-ph="${h(o.contact)}">${t('claimOrder')}</button>
+     </div>`:o.status==='pending'?`<p class="note" style="margin-top:8px">${t('waitAdmin')}</p>`:''}
+   </article>`;
+  }).join(''):`<div class="empty">${t('histEmpty')}</div>`}
+ </section></main>`+footerHtml();
+}
+
+function profileView(){
+ if(!currentUser){
+  $('#view').innerHTML=`<main class="wrap"><section class="sec"><div class="panel" style="text-align:center;padding:36px">
+   <h2>${t('profTitle')}</h2><p class="note" style="margin:8px 0 16px">${t('needAuth')}</p>
+   <button class="btn" data-act="authm">${t('login')}</button>
+   <button class="btn ghost" data-act="signupm">${t('signup')}</button>
+  </div></section></main>`+footerHtml();
+  return;
+ }
+ const pr=myProfile(),ord=myOrders(),done=ord.filter(o=>o.status==='confirmed'),spent=done.reduce((a,b)=>a+(Number(b.price)||0),0);
+ $('#view').innerHTML=`<main class="wrap"><section class="sec">
+  <div class="sh"><h2>${t('profTitle')}</h2><span>${h(currentUser.email)}</span></div>
+  <div class="prof-head">
+   <div class="av-wrap">
+    ${pr.avatar?`<img class="av-img" src="${pr.avatar}" alt="">`:`<div class="av-ph">${h((pr.name||currentUser.email)[0].toUpperCase())}</div>`}
+    <label class="av-btn" title="${t('profAvatar')}" style="margin:0">📷<input type="file" accept="image/*" data-up="avatar" hidden></label>
+   </div>
+   <div style="flex:1;min-width:220px">
+    <h3 style="font-size:1.25rem">${h(pr.name||currentUser.email.split('@')[0])}</h3>
+    <p class="note">${h(currentUser.email)}</p>
+    <div class="acts" style="justify-content:flex-start;margin-top:10px">
+     <button class="btn sm" data-act="go" data-r="history">${t('history')} (${ord.length})</button>
+     <button class="btn ghost sm" data-act="logout">${t('logout')}</button>
+    </div>
+   </div>
+  </div>
+  <div class="stats-grid">
+   <div class="stat-box"><small>${t('stTotal')}</small><b>${ord.length}</b></div>
+   <div class="stat-box"><small>${t('stDone')}</small><b>${done.length}</b></div>
+   <div class="stat-box"><small>${t('stSpent')}</small><b>${money(spent)}</b></div>
+  </div>
+  <div class="panel">
+   <label for="prn">${t('profName')}</label><input id="prn" type="text" value="${h(pr.name)}">
+   <label for="prp">${t('profPhone')}</label><input id="prp" type="text" inputmode="tel" value="${h(pr.phone)}">
+   <div class="acts"><button class="btn" data-act="saveprof">${t('profSave')}</button></div>
+  </div>
+ </section></main>`+footerHtml();
+}
+
+function footerHtml(){
+ const s=S.settings;
+ return `<footer class="site-footer" id="s-contact"><div class="wrap">
   <div class="ft-grid">
    <div>
     <div class="ft-brand">${s.logo?`<img src="${s.logo}" alt="" loading="lazy">`:`<div class="lg">🎮</div>`}<div><b>${h(s.name)}</b><div style="font-size:.8rem;color:var(--mut)">${h(lang==='lo'?s.sub_lo:s.sub_th)}</div></div></div>
@@ -433,20 +571,16 @@ function shopView(){
      ${s.line?`<a href="${h(s.line)}" target="_blank" rel="noopener" title="Line">L</a>`:''}
     </div>
    </div>
-   <div class="ft-col">
-    <h4>${t('mainMenu')}</h4>
-    <button data-act="scroll" data-s="shop">${t('shop')}</button>
-    <button data-act="scroll" data-s="svc">${t('svc')}</button>
-    <button data-act="trackm">${t('trackT')}</button>
+   <div class="ft-col"><h4>${t('mainMenu')}</h4>
+    <button data-act="go" data-r="shop">${t('shop')}</button>
+    <button data-act="go" data-r="history">${t('history')}</button>
     <button data-act="claimm">${t('claimT')}</button>
    </div>
-   <div class="ft-col">
-    <h4>${t('myAccount')}</h4>
+   <div class="ft-col"><h4>${t('myAccount')}</h4>
+    <button data-act="go" data-r="profile">${t('profile')}</button>
     ${currentUser?`<button data-act="logout">${t('logout')}</button>`:`<button data-act="authm">${t('login')}</button><button data-act="signupm">${t('signup')}</button>`}
-    <button data-act="scroll" data-s="how">${t('how')}</button>
    </div>
-   <div class="ft-col">
-    <h4>${t('contactT')}</h4>
+   <div class="ft-col"><h4>${t('contactT')}</h4>
     ${s.phone?`<div class="ft-info"><span class="ft-ico">📞</span><div><small>${t('ftPhone')}</small><a href="tel:${h(s.phone)}">${h(s.phone)}</a></div></div>`:''}
     ${s.email?`<div class="ft-info"><span class="ft-ico">✉️</span><div><small>${t('ftEmail')}</small><a href="mailto:${h(s.email)}">${h(s.email)}</a></div></div>`:''}
     <div class="ft-info"><span class="ft-ico">🕒</span><div><small>${t('ftHours')}</small><span>${h(s.hours||t('ftHoursVal'))}</span></div></div>
@@ -454,20 +588,6 @@ function shopView(){
   </div>
   <div class="ft-bot"><span>© 2026 ${h(s.name)} — ${t('rights')}</span><span>${h(s.name)}</span></div>
  </div></footer>`;
-
- $('#sort').value=sort;
- $('#q').addEventListener('input',e=>{q=e.target.value;list()});
- $('#sort').addEventListener('change',e=>{sort=e.target.value;list()});
-
- // Swipe support for banner
- const bs=$('#bannerSlider');
- if(bs){
-  let sx=0;
-  bs.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-  bs.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)goSlide(slideIdx+(dx<0?1:-1));},{passive:true});
- }
- startSlideTimer();
- list();
 }
 
 function list(){
@@ -510,22 +630,17 @@ async function doAuth(mode,buyId,adminOnly){
  const {data,error}=await fn;
  if(error)return toast(error.message);
  currentUser=data.user;closeModal();
- if(adminOnly){
-  if(isAdmin()){route='admin';render();toast('Admin OK');}
-  else{render();toast('Not admin');}
-  return;
- }
- render();
- if(buyId)buyModal(buyId);
+ if(adminOnly){if(isAdmin()){route='admin';render();toast('Admin OK');}else{render();toast('Not admin');}return;}
+ render();if(buyId)buyModal(buyId);
 }
 
 function buyModal(id){
  if(!currentUser){toast(t('needAuth'));return authModal('login',id);}
  const p=S.prods.find(x=>x.id===id);if(!p||p.status!=='available')return;
- const s=S.settings;
+ const s=S.settings,pr=myProfile();
  modal(`<h3>${t('orderT')}</h3><div class="sum"><div><b>${h(nm(catOf(p.cat)))} · ID ${h(p.gid)}</b><br><small>Lv. ${h(p.lv)}</small></div><b>${money(p.price)}</b></div>
- <label for="bn">${t('yName')}</label><input id="bn" type="text">
- <label for="bc">${t('yContact')}</label><input id="bc" type="text" inputmode="tel">
+ <label for="bn">${t('yName')}</label><input id="bn" type="text" value="${h(pr.name||'')}">
+ <label for="bc">${t('yContact')}</label><input id="bc" type="text" inputmode="tel" value="${h(pr.phone||'')}">
  <label>${t('payT')}</label><div class="pay">${s.bank||s.qr?h(s.bank)+(s.qr?`<img src="${s.qr}" alt="QR">`:''):t('noPay')}</div>
  <label for="bs">${t('slip')}</label><input id="bs" type="file" accept="image/*" data-up="slip"><img id="pv-slip" class="prev" hidden alt="">
  <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="order" data-id="${p.id}">${t('confirmOrder')}</button></div>`);
@@ -534,29 +649,16 @@ function buyModal(id){
 function placeOrder(id){
  const p=S.prods.find(x=>x.id===id);const n=val('bn'),c=val('bc');
  if(!n||!c)return toast(t('needInfo'));
+ saveMyProfile({name:n,phone:c});
  const no='OD'+String(S.seq.o++).padStart(4,'0');
  S.orders.unshift({id:no,pid:p.id,label:`${nm(catOf(p.cat))} ID ${p.gid}`,price:p.price,name:n,contact:c,email:currentUser?.email||'',slip:tmp.slip||'',status:'pending',date:Date.now()});
  p.status='reserved';save();
- modal(`<h3>✅ ${t('orderOk')}</h3><div class="sum"><b style="font-size:1.6rem">${no}</b></div><p class="note">${t('keepNo')}</p><div class="acts"><button class="btn" data-act="trackm">${t('trackT')}</button><button class="btn ghost" data-act="close">OK</button></div>`);
+ modal(`<h3>✅ ${t('orderOk')}</h3><div class="sum"><b style="font-size:1.6rem">${no}</b></div><p class="note">${t('keepNo')}</p><div class="acts"><button class="btn" data-act="gohist">${t('history')}</button><button class="btn ghost" data-act="close">OK</button></div>`);
  list();
 }
 
-function trackModal(){
- modal(`<h3>${t('trackT')}</h3><label for="tn">${t('orderNo')}</label><input id="tn" type="text"><label for="tp">${t('phone')}</label><input id="tp" type="text" inputmode="tel">
- <div id="tr"></div><div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="track">${t('check')}</button></div>`);
-}
-
-function track(){
- const n=val('tn').toUpperCase(),p=val('tp'),box=$('#tr');
- const o=S.orders.find(x=>x.id===n&&x.contact===p),c=S.claims.find(x=>x.id===n&&x.contact===p);
- if(o){box.innerHTML=`<div class="sum"><div><b>${h(o.label)}</b><br><small>${fmtDate(o.date)}</small></div><span class="st ${o.status}">${t(o.status)}</span></div>`+
-  (o.status==='confirmed'?`<label>${t('delivered')}</label><div class="pay">${h(S.prods.find(x=>x.id===o.pid)?.deliver||'—')}</div>`:o.status==='pending'?`<p class="note">${t('waitAdmin')}</p>`:'')}
- else if(c){box.innerHTML=`<div class="sum"><div><b>${t('claimT')} ${c.id}</b><br><small>${h(c.detail)}</small></div><span class="st ${c.status}">${t(c.status)}</span></div>`+(c.reply?`<label>${t('reply')}</label><div class="pay">${h(c.reply)}</div>`:'')}
- else box.innerHTML=`<p class="note" style="margin-top:12px">${t('notFound')}</p>`;
-}
-
-function claimModal(){
- modal(`<h3>${t('claimT')}</h3><label for="cn">${t('orderNo')}</label><input id="cn" type="text"><label for="cp">${t('phone')}</label><input id="cp" type="text" inputmode="tel">
+function claimModal(oid='',ph=''){
+ modal(`<h3>${t('claimT')}</h3><label for="cn">${t('orderNo')}</label><input id="cn" type="text" value="${h(oid)}"><label for="cp">${t('phone')}</label><input id="cp" type="text" inputmode="tel" value="${h(ph)}">
  <label for="cr">${t('reason')}</label><select id="cr">${S.reasons.map(r=>`<option value="${r.id}">${h(nm(r))}</option>`).join('')}</select>
  <label for="cd">${t('detail')}</label><textarea id="cd"></textarea><div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="sendclaim">${t('sendClaim')}</button></div>`);
 }
@@ -580,26 +682,9 @@ function adminView(){
 }
 
 function aTheme(){
- const th=S.theme||{preset:'violet',custom:{...THEMES.custom}};
- const c=th.custom||{...THEMES.custom};
- const cards=Object.entries(THEMES).map(([k,v])=>`
-  <button class="theme-card ${th.preset===k?'on':''}" data-act="setpreset" data-p="${k}">
-   <div class="theme-sw"><i style="background:${v.bg}"></i><i style="background:${v.card}"></i><i style="background:${v.ac}"></i><i style="background:${v.ac2}"></i></div>
-   <b>${h(v.name)}</b>
-  </button>`).join('');
- $('#ap').innerHTML=`
-  <div class="panel"><b>Presets</b><div class="theme-grid">${cards}</div></div>
-  <div class="panel"><b>${h(THEMES.custom.name)}</b>
-   <div class="three">
-    <div><label>BG</label><input id="th-bg" type="color" value="${h(c.bg)}"></div>
-    <div><label>Card</label><input id="th-card" type="color" value="${h(c.card)}"></div>
-    <div><label>Text</label><input id="th-ink" type="color" value="${h(c.ink)}"></div>
-    <div><label>Accent 1</label><input id="th-ac" type="color" value="${h(c.ac)}"></div>
-    <div><label>Accent 2</label><input id="th-ac2" type="color" value="${h(c.ac2)}"></div>
-    <div><label>Radius</label><select id="th-rad"><option value="10px" ${c.radius==='10px'?'selected':''}>Sharp</option><option value="16px" ${c.radius==='16px'?'selected':''}>Rounded</option><option value="20px" ${c.radius==='20px'?'selected':''}>Soft</option></select></div>
-   </div>
-   <div class="acts"><button class="btn" data-act="savecustomtheme">${t('save')}</button></div>
-  </div>`;
+ const th=S.theme||{preset:'violet',custom:{...THEMES.custom}},c=th.custom||{...THEMES.custom};
+ const cards=Object.entries(THEMES).map(([k,v])=>`<button class="theme-card ${th.preset===k?'on':''}" data-act="setpreset" data-p="${k}"><div class="theme-sw"><i style="background:${v.bg}"></i><i style="background:${v.card}"></i><i style="background:${v.ac}"></i><i style="background:${v.ac2}"></i></div><b>${h(v.name)}</b></button>`).join('');
+ $('#ap').innerHTML=`<div class="panel"><b>Presets</b><div class="theme-grid">${cards}</div></div><div class="panel"><b>${h(THEMES.custom.name)}</b><div class="three"><div><label>BG</label><input id="th-bg" type="color" value="${h(c.bg)}"></div><div><label>Card</label><input id="th-card" type="color" value="${h(c.card)}"></div><div><label>Text</label><input id="th-ink" type="color" value="${h(c.ink)}"></div><div><label>Accent 1</label><input id="th-ac" type="color" value="${h(c.ac)}"></div><div><label>Accent 2</label><input id="th-ac2" type="color" value="${h(c.ac2)}"></div><div><label>Radius</label><select id="th-rad"><option value="10px" ${c.radius==='10px'?'selected':''}>Sharp</option><option value="16px" ${c.radius==='16px'?'selected':''}>Rounded</option><option value="20px" ${c.radius==='20px'?'selected':''}>Soft</option></select></div></div><div class="acts"><button class="btn" data-act="savecustomtheme">${t('save')}</button></div></div>`;
 }
 
 function aProds(){
@@ -679,8 +764,7 @@ function aSettings(){
  $('#ap').innerHTML=imgField('logo',t('logo'))+imgField('wall',t('wall'))+imgField('qr',t('qr'))+`<div class="panel"><label>${t('shopName')}</label><input id="sn" type="text" value="${h(s.name)}">
  <label>${t('heroTh')}</label><input id="sht" type="text" value="${h(s.hero_th)}"><label>${t('heroLo')}</label><input id="shl" type="text" value="${h(s.hero_lo)}">
  <label>${t('subTh')}</label><input id="sst" type="text" value="${h(s.sub_th)}"><label>${t('subLo')}</label><input id="ssl" type="text" value="${h(s.sub_lo)}">
- <label>${t('cur')}</label><input id="sc" type="text" value="${h(s.cur)}">
- <label>${t('bank')}</label><textarea id="sb">${h(s.bank)}</textarea>
+ <label>${t('cur')}</label><input id="sc" type="text" value="${h(s.cur)}"><label>${t('bank')}</label><textarea id="sb">${h(s.bank)}</textarea>
  <div class="two"><div><label>${t('cPhone')}</label><input id="sp" type="text" value="${h(s.phone)}"></div><div><label>${t('cEmail')}</label><input id="se" type="email" value="${h(s.email)}"></div></div>
  <div class="two"><div><label>${t('cWa')}</label><input id="sw" type="text" value="${h(s.wa)}"></div><div><label>${t('cHours')}</label><input id="shr" type="text" value="${h(s.hours)}"></div></div>
  <div class="two"><div><label>${t('cFb')}</label><input id="sf" type="text" value="${h(s.fb)}"></div><div><label>${t('cLine')}</label><input id="sl" type="text" value="${h(s.line)}"></div></div>
@@ -711,34 +795,24 @@ document.addEventListener('click',e=>{
  if(a==='ovclose'){if(e.target===el)closeModal();return}
  if(a==='zoom'){modal(`<img src="${el.src}" style="width:100%;border-radius:12px" alt=""><div class="acts"><button class="btn" data-act="close">OK</button></div>`);return}
  const A={
-  secret:()=>{
-   secretTap++;clearTimeout(secretTimer);
-   secretTimer=setTimeout(()=>{secretTap=0;},3000);
-   if(secretTap>=5){secretTap=0;openAdminGate();}
-  },
+  secret:()=>{secretTap++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>{secretTap=0},3000);if(secretTap>=5){secretTap=0;openAdminGate();}},
   slide:()=>goSlide(Number(d.i)),
   go:()=>{if(d.r==='admin'&&!isAdmin())return openAdminGate();route=d.r;render();scrollTo(0,0)},
-  scroll:()=>document.getElementById('s-'+d.s)?.scrollIntoView(),
+  gohist:()=>{closeModal();route='history';render();scrollTo(0,0)},
+  scroll:()=>{if(route!=='shop'){route='shop';render();}setTimeout(()=>document.getElementById('s-'+d.s)?.scrollIntoView(),30)},
   lang:()=>{lang=d.l;try{localStorage.setItem('euro-id-lang',lang)}catch(_){}render()},
   filter:()=>{filter=d.f;list()},soldtoggle:()=>{showSold=!showSold;list()},
   buy:()=>buyModal(d.id),order:()=>placeOrder(d.id),close:closeModal,
-  trackm:trackModal,claimm:claimModal,track,sendclaim:sendClaim,
+  claimm:()=>claimModal(d.oid||'',d.ph||''),sendclaim:sendClaim,
+  hsearch:()=>{histQueryNo=val('hno').toUpperCase();histQueryPhone=val('hph');historyView()},
+  copy:()=>{navigator.clipboard?.writeText(d.txt||'');toast(t('copied'))},
+  saveprof:()=>{saveMyProfile({name:val('prn'),phone:val('prp')});toast(t('profSaved'));render()},
   authm:()=>authModal('login'),signupm:()=>authModal('signup'),
   doauth:()=>doAuth(d.m,d.buy,d.admin==='1'),
   logout:async()=>{const c=initSB();if(c)await c.auth.signOut();currentUser=null;route='shop';render()},
   tab:()=>{tab=d.t;render()},
-  setpreset:()=>{
-   S.theme=S.theme||{preset:'violet',custom:{...THEMES.custom}};
-   S.theme.preset=d.p;applyTheme();save();render();
-  },
-  savecustomtheme:()=>{
-   const bg=$('#th-bg').value,card=$('#th-card').value,ink=$('#th-ink').value,ac=$('#th-ac').value,ac2=$('#th-ac2').value,rad=$('#th-rad').value;
-   S.theme={
-    preset:'custom',
-    custom:{...THEMES.custom,bg,bg2:bg,card,card2:card,ink,ac,ac2,heroBg:`linear-gradient(125deg,${ac}55,${card} 60%,${ac2}55)`,radius:rad}
-   };
-   applyTheme();save();render();
-  },
+  setpreset:()=>{S.theme=S.theme||{preset:'violet',custom:{...THEMES.custom}};S.theme.preset=d.p;applyTheme();save();render()},
+  savecustomtheme:()=>{const bg=$('#th-bg').value,card=$('#th-card').value,ink=$('#th-ink').value,ac=$('#th-ac').value,ac2=$('#th-ac2').value,rad=$('#th-rad').value;S.theme={preset:'custom',custom:{...THEMES.custom,bg,bg2:bg,card,card2:card,ink,ac,ac2,heroBg:`linear-gradient(125deg,${ac}55,${card} 60%,${ac2}55)`,radius:rad}};applyTheme();save();render()},
   pform:()=>pform(d.id),psave:()=>psave(d.id),bulk:bulkForm,bsave:bulkSave,
   pdel:()=>{if(confirm(t('confirmDel'))){S.prods=S.prods.filter(p=>p.id!==d.id);save();render()}},
   cform:()=>cform(d.k,d.id),csave:()=>csave(d.k,d.id),
@@ -755,6 +829,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',async e=>{
  const el=e.target;if(!el.dataset.up||!el.files[0])return;
  const k=el.dataset.up;
+ if(k==='avatar'){const url=await readImg(el.files[0],320);saveMyProfile({avatar:url});toast(t('profSaved'));render();return}
  if(k.startsWith('set-')){const key=k.slice(4);S.settings[key]=await readImg(el.files[0],key==='wall'?1400:key==='logo'?360:560);save();render();return}
  const url=await readImg(el.files[0],k==='slip'?850:680);tmp[k]=url;
  const pv=$('#pv-'+k);if(pv){pv.src=url;pv.hidden=false}
