@@ -9,13 +9,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#0b0b0e;--bg2:#111116;--card:#141419;--card2:#1c1c24;
-  --ink:#f5f5f7;--mut:#a5a5b5;--line:#2a2a36;
-  --ac:#ff8a1e;--ac2:#ff5a1f;--ac-ink:#140a02;
-  --tick-bg:linear-gradient(90deg,#ff9a2e,#ff7417);--tick-ink:#170d04;
-  --hero-bg:linear-gradient(125deg,#2b1405,#141419 55%,#271104);
-  --ok:#18b374;--warn:#f0a500;--bad:#ef4444;
-  --radius:16px;
+  --bg:#0f0e2b;--bg2:#1b1742;--card:#1b1946;--card2:#27245c;
+  --ink:#eeecff;--mut:#aaa8d4;--line:#373475;
+  --ac:#8b5cf6;--ac2:#3b66e8;--ac-ink:#ffffff;
+  --hero-bg:linear-gradient(125deg,#4c1d95,#1b1946 55%,#1e3a8a);
+  --ok:#12a36b;--warn:#e08a00;--bad:#e5484d;
+  --radius:20px;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -25,127 +24,109 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 
-.ticker{background:var(--tick-bg);color:var(--tick-ink);font-weight:700;font-size:.86rem;overflow:hidden;white-space:nowrap}
-.ticker-inner{display:inline-block;padding:7px 0;animation:mq 24s linear infinite}
-.ticker-inner span{margin:0 24px}
-@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
 .top{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.top .wrap{display:flex;align-items:center;gap:10px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;user-select:none}
-.brand img,.brand .lg{width:44px;height:44px;border-radius:999px;object-fit:cover;border:2px solid var(--ac);background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:var(--ac-ink);font-weight:800;flex:none}
-.brand-txt{display:flex;flex-direction:column;min-width:0}
-.brand-txt b{font-size:1rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-txt small{font-size:.75rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.hdr-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:nowrap}
-.pill{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;min-width:0;user-select:none}
+.brand img,.brand .lg{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:var(--ac-ink)}
+nav{display:flex;gap:4px;margin-left:auto;align-items:center;overflow-x:auto;max-width:100%}
+nav button{background:none;border:0;padding:8px 11px;border-radius:12px;font-weight:600;white-space:nowrap}
+nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink)}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.84rem;font-weight:700;white-space:nowrap}
 .pill.ac{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:var(--ac-ink)}
-.utag{font-size:.8rem;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);padding:6px 10px;border-radius:999px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.menu-btn{width:40px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;font-size:1.1rem}
+.utag{font-size:.8rem;color:var(--ink);background:var(--card2);border:1px solid var(--line);padding:6px 10px;border-radius:999px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:4px;flex:none}
+.lang button{padding:5px 9px;font-size:.82rem;border-radius:0;background:none;border:0}
+.lang button.on{background:var(--ink);color:var(--bg)}
 
-.drawer{position:fixed;top:0;right:-320px;width:min(300px,86vw);height:100vh;background:var(--card);border-left:1px solid var(--line);z-index:60;padding:20px;display:flex;flex-direction:column;gap:8px;transition:right .22s ease}
-.drawer.open{right:0}
-.drawer-ov{position:fixed;inset:0;background:#0009;z-index:55;display:none}
-.drawer-ov.open{display:block}
-.drawer button{width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);padding:12px 14px;border-radius:12px;font-weight:700}
-.drawer .lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.drawer .lang button{text-align:center}
-.drawer .lang button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);border-color:transparent}
-
-.hero-wrap{padding:16px 0 6px}
-.hero{position:relative;border-radius:calc(var(--radius) + 4px);overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));background:var(--hero-bg);min-height:220px;display:flex;align-items:center}
-.hero.has{background-image:linear-gradient(95deg,color-mix(in srgb,var(--bg) 90%,transparent) 35%,color-mix(in srgb,var(--bg) 45%,transparent) 100%),var(--w);background-size:cover;background-position:center}
-.hero .inner{padding:28px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;width:100%}
-.hero .logo{width:104px;height:104px;border-radius:22px;border:2px solid var(--ac);object-fit:cover;background:var(--card2);display:grid;place-items:center;font-size:2.4rem;flex:none}
-.hero h1{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:800;line-height:1.2}
-.hero p{color:var(--mut);margin-top:6px;max-width:44ch}
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:#fff}
+.hero.has{background-image:linear-gradient(110deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--ac2) 55%,transparent)),var(--w);background-size:cover;background-position:center}
+.hero .wrap{display:flex;align-items:center;gap:26px;padding:34px 16px;justify-content:center;flex-wrap:wrap}
+.hero .logo{width:min(190px,46vw);aspect-ratio:1;border-radius:26px;border:3px solid #ffffffcc;object-fit:cover;background:var(--card2);display:grid;place-items:center;font-size:3.5rem;box-shadow:0 10px 30px #0006}
+.hero h1{font-size:clamp(1.5rem,4.4vw,2.3rem);line-height:1.2;font-weight:800;max-width:18ch}
+.hero p{margin-top:8px;opacity:.92;max-width:44ch}
 .hero .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
-.hb{padding:10px 18px;border-radius:12px;font-weight:800;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink)}
-.hb.o{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
-.dot{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;color:#22c55e;font-weight:700}
-.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:#22c55e}
+.hb{padding:11px 18px;border-radius:14px;font-weight:700;border:2px solid #fff;background:#fff;color:var(--bg)}
+.hb.o{background:none;color:#fff}
+.dot{display:inline-flex;gap:6px;align-items:center;font-size:.88rem}
+.dot::before{content:"";width:11px;height:11px;border-radius:50%;background:#3ddc84}
 
-.sec{padding:26px 0 6px;scroll-margin-top:78px}
-.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;border-left:4px solid var(--ac);padding-left:12px}
-.sh h2{font-size:1.3rem;font-weight:800}.sh span{color:var(--mut);font-size:.88rem}
-.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.sec{padding:28px 0 8px;scroll-margin-top:72px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.sh h2{font-size:1.45rem;font-weight:800}.sh span{color:var(--mut);font-size:.9rem}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
 .sbox input{flex:1;border:0;background:none;padding:11px 0;min-width:0}
 .sbox input:focus-visible{outline:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
-.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:8px 15px;border-radius:999px;font-weight:700;font-size:.88rem}
-.chips button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);border-color:transparent}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;font-weight:600}
+.chips button.on{border:2px solid var(--ac);color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
 .tools{display:flex;gap:10px;margin-top:10px}
-.tools select{flex:1;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.tools button{border:1px solid var(--line);background:var(--card);padding:10px 15px;border-radius:999px;white-space:nowrap;font-weight:700}
-.tools button.on{border-color:var(--ac);color:var(--ac)}
+.tools select{flex:1;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.tools button{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:999px;white-space:nowrap}
+.tools button.on{border:2px solid var(--ac);color:var(--ac)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;padding:16px 0 8px}
-.empty{grid-column:1/-1;text-align:center;padding:34px 12px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,border-color .15s ease}
-.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 65%,var(--line))}
-.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--card2),var(--bg2)) center/cover;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:var(--ac)}
-.card.sold .thumb{filter:grayscale(1);opacity:.65}
-.body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:18px 0 8px}
+.empty{grid-column:1/-1;text-align:center;padding:36px 12px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--card2),var(--bg2)) center/cover;display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--ac)}
+.card.sold .thumb{filter:grayscale(1);opacity:.7}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .row{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:7px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
-.chip.lv{background:color-mix(in srgb,var(--ac2) 16%,transparent);color:var(--ink)}
-.gid{font-size:1.12rem;font-weight:800}
-.note{font-size:.86rem;color:var(--mut)}
-.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
-.foot b{font-size:1.08rem;color:var(--ac)}
+.chip{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:8px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ink)}
+.chip.lv{background:color-mix(in srgb,var(--ac2) 22%,transparent);color:var(--ink)}
+.gid{font-size:1.2rem;font-weight:800}
+.note{font-size:.88rem;color:var(--mut)}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.foot b{font-size:1.12rem}
 
-.btn{border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);font-weight:800;padding:10px 16px;border-radius:12px}
+.btn{border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);font-weight:700;padding:10px 18px;border-radius:12px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
 .btn.bad{background:var(--bad);color:#fff}.btn.ok{background:var(--ok);color:#fff}
-.btn.sm{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.btn.sm{padding:7px 12px;font-size:.85rem;border-radius:10px}
 
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;display:block;width:100%}
-.sc h3{font-size:1rem;margin-bottom:4px;color:var(--ac)}.sc p{color:var(--mut);font-size:.88rem}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;display:block;width:100%}
+.sc h3{font-size:1.05rem;margin-bottom:4px}.sc p{color:var(--mut);font-size:.9rem}
 button.sc:hover{border-color:var(--ac)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.step i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);font-weight:800;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.step i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);font-weight:800;margin-bottom:8px}
 .links{display:flex;gap:10px;flex-wrap:wrap}
-.links a{text-decoration:none;color:var(--ac-ink);background:linear-gradient(135deg,var(--ac),var(--ac2));padding:11px 18px;border-radius:12px;font-weight:800}
-footer{text-align:center;color:var(--mut);font-size:.84rem;padding:34px 0 44px}
+.links a{text-decoration:none;color:var(--ac-ink);background:linear-gradient(135deg,var(--ac),var(--ac2));padding:12px 20px;border-radius:14px;font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:32px 0 40px}
 
-.help-fab{position:fixed;right:16px;bottom:16px;z-index:30;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);border:0;border-radius:999px;padding:11px 16px;font-weight:800;box-shadow:0 8px 24px #0006}
-
-label{display:block;font-weight:700;font-size:.86rem;margin:12px 0 4px;color:var(--mut)}
-input[type=text],input[type=email],input[type=number],input[type=password],input[type=color],select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 4px}
+input[type=text],input[type=email],input[type=number],input[type=password],input[type=color],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
 input[type=color]{height:44px;padding:4px}
-textarea{min-height:88px;resize:vertical}
+textarea{min-height:90px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:520px){.two,.three{grid-template-columns:1fr}}
 .prev{max-width:100%;max-height:150px;border-radius:12px;margin-top:8px;display:block}
 #modal:empty{display:none}
-.ov{position:fixed;inset:0;background:#000b;z-index:70;display:grid;place-items:center;padding:12px;overflow:auto}
-.dlg{background:var(--card);border-radius:20px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:22px;border:1px solid var(--line)}
-.dlg h3{font-size:1.2rem;margin-bottom:6px}
+.ov{position:fixed;inset:0;background:#0a0830aa;z-index:50;display:grid;place-items:center;padding:12px;overflow:auto}
+.dlg{background:var(--card);border-radius:22px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:22px;border:1px solid var(--line)}
+.dlg h3{font-size:1.25rem;margin-bottom:6px}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.sum{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.pay{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:6px;white-space:pre-wrap;font-size:.9rem}
+.sum{background:var(--card2);border-radius:14px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pay{background:var(--card2);border-radius:14px;padding:12px;margin-top:6px;white-space:pre-wrap;font-size:.92rem}
 .pay img{max-width:210px;display:block;margin:8px auto 0;border-radius:12px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:99;font-weight:700;box-shadow:0 8px 24px #0009}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;z-index:99;font-weight:600}
 
 .at{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px}
-.at button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:12px;font-weight:700}
+.at button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:11px 18px;border-radius:14px;font-weight:700}
 .at button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);border-color:transparent}
-.at em{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;font-size:.76rem;margin-left:6px}
+.at em{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;font-size:.78rem;margin-left:6px}
 .bar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
-.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
-.item .th{width:56px;height:56px;border-radius:10px;background:var(--card2) center/cover;flex:none}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+.item .th{width:56px;height:56px;border-radius:12px;background:var(--card2) center/cover;flex:none}
 .item .info{flex:1;min-width:160px}
 .item small{color:var(--mut);display:block}
 .ba{display:flex;gap:6px;flex-wrap:wrap}
-.st{font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:7px;color:#fff;display:inline-block}
-.st.available,.st.confirmed,.st.resolved{background:var(--ok)}.st.reserved,.st.pending,.st.open,.st.progress{background:var(--warn);color:#140a02}.st.sold,.st.cancelled{background:var(--bad)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.st{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:8px;color:#fff;display:inline-block}
+.st.available,.st.confirmed,.st.resolved{background:var(--ok)}.st.reserved,.st.pending,.st.open,.st.progress{background:var(--warn)}.st.sold,.st.cancelled{background:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
 .slip{max-width:150px;border-radius:10px;margin-top:6px;cursor:pointer}
-h4{margin:18px 0 8px;color:var(--ac)}
+h4{margin:18px 0 8px}
 .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:10px}
 .theme-card{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card2);text-align:left}
 .theme-card.on{border-color:var(--ac)}
@@ -155,8 +136,6 @@ h4{margin:18px 0 8px;color:var(--ac)}
 </head>
 <body>
 <div id="app"></div>
-<div id="drawerOv" class="drawer-ov"></div>
-<aside id="drawer" class="drawer" aria-label="Menu"></aside>
 <div id="modal"></div>
 
 <script>
@@ -167,17 +146,16 @@ const STORE_ID='euro-id-game';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const THEMES={
-  orange:{name:'Orange Flame',bg:'#0b0b0e',bg2:'#141210',card:'#141419',card2:'#1c1c24',ink:'#f5f5f7',mut:'#a5a5b5',line:'#2a2a36',ac:'#ff8a1e',ac2:'#ff5a1f',acInk:'#140a02',tickBg:'linear-gradient(90deg,#ff9a2e,#ff7417)',tickInk:'#170d04',heroBg:'linear-gradient(125deg,#2b1405,#141419 55%,#271104)',radius:'16px'},
-  neon:{name:'Cyber Neon',bg:'#060913',bg2:'#0c1529',card:'#0e1629',card2:'#16223d',ink:'#eef6ff',mut:'#8fa6c9',line:'#22355c',ac:'#00e5ff',ac2:'#3b82f6',acInk:'#04121a',tickBg:'linear-gradient(90deg,#00e5ff,#3b82f6)',tickInk:'#04121a',heroBg:'linear-gradient(125deg,#092442,#0d1529 55%,#1b1042)',radius:'14px'},
-  violet:{name:'Royal Violet',bg:'#0f0e2b',bg2:'#1b1742',card:'#1b1946',card2:'#27245c',ink:'#eeecff',mut:'#aaa8d4',line:'#373475',ac:'#8b5cf6',ac2:'#3b66e8',acInk:'#ffffff',tickBg:'linear-gradient(90deg,#7a3fe0,#3b63e8)',tickInk:'#ffffff',heroBg:'linear-gradient(125deg,#4c1d95,#1b1946 55%,#1e3a8a)',radius:'20px'},
-  emerald:{name:'Emerald Pro',bg:'#07120e',bg2:'#0d2119',card:'#0e1e18',card2:'#162e25',ink:'#ecfdf5',mut:'#94b8a8',line:'#224739',ac:'#10b981',ac2:'#059669',acInk:'#04140e',tickBg:'linear-gradient(90deg,#10b981,#34d399)',tickInk:'#04140e',heroBg:'linear-gradient(125deg,#064e3b,#0e1e18 55%,#134e4a)',radius:'16px'},
-  sakura:{name:'Sakura Light',bg:'#fdf2f8',bg2:'#f5e8ff',card:'#ffffff',card2:'#f9eff7',ink:'#2a1630',mut:'#6e5575',line:'#ead6e8',ac:'#db2777',ac2:'#8b5cf6',acInk:'#ffffff',tickBg:'linear-gradient(90deg,#ec4899,#8b5cf6)',tickInk:'#ffffff',heroBg:'linear-gradient(125deg,#be185d,#6d28d9 60%,#4338ca)',radius:'20px'},
-  custom:{name:'Custom Theme',bg:'#0b0b0e',bg2:'#141419',card:'#141419',card2:'#1c1c24',ink:'#f5f5f7',mut:'#a5a5b5',line:'#2a2a36',ac:'#ff8a1e',ac2:'#ff5a1f',acInk:'#140a02',tickBg:'linear-gradient(90deg,#ff8a1e,#ff5a1f)',tickInk:'#140a02',heroBg:'linear-gradient(125deg,#2b1405,#141419 55%,#271104)',radius:'16px'}
+  violet:{name:'Royal Violet',bg:'#0f0e2b',bg2:'#1b1742',card:'#1b1946',card2:'#27245c',ink:'#eeecff',mut:'#aaa8d4',line:'#373475',ac:'#8b5cf6',ac2:'#3b66e8',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#4c1d95,#1b1946 55%,#1e3a8a)',radius:'20px'},
+  orange:{name:'Orange Flame',bg:'#0b0b0e',bg2:'#141210',card:'#141419',card2:'#1c1c24',ink:'#f5f5f7',mut:'#a5a5b5',line:'#2a2a36',ac:'#ff8a1e',ac2:'#ff5a1f',acInk:'#140a02',heroBg:'linear-gradient(125deg,#2b1405,#141419 55%,#271104)',radius:'16px'},
+  neon:{name:'Cyber Neon',bg:'#060913',bg2:'#0c1529',card:'#0e1629',card2:'#16223d',ink:'#eef6ff',mut:'#8fa6c9',line:'#22355c',ac:'#00e5ff',ac2:'#3b82f6',acInk:'#04121a',heroBg:'linear-gradient(125deg,#092442,#0d1529 55%,#1b1042)',radius:'14px'},
+  emerald:{name:'Emerald Pro',bg:'#07120e',bg2:'#0d2119',card:'#0e1e18',card2:'#162e25',ink:'#ecfdf5',mut:'#94b8a8',line:'#224739',ac:'#10b981',ac2:'#059669',acInk:'#04140e',heroBg:'linear-gradient(125deg,#064e3b,#0e1e18 55%,#134e4a)',radius:'16px'},
+  sakura:{name:'Sakura Light',bg:'#fdf2f8',bg2:'#f5e8ff',card:'#ffffff',card2:'#f9eff7',ink:'#2a1630',mut:'#6e5575',line:'#ead6e8',ac:'#db2777',ac2:'#8b5cf6',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#be185d,#6d28d9 60%,#4338ca)',radius:'20px'},
+  custom:{name:'Custom Theme',bg:'#0f0e2b',bg2:'#1b1742',card:'#1b1946',card2:'#27245c',ink:'#eeecff',mut:'#aaa8d4',line:'#373475',ac:'#8b5cf6',ac2:'#3b66e8',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#4c1d95,#1b1946 55%,#1e3a8a)',radius:'20px'}
 };
 
 const T={
-th:{shop:'หน้าร้าน',svc:'บริการ',how:'วิธีซื้อ',contact:'ติดต่อ',admin:'หลังบ้าน',online:'ร้านออนไลน์',seeAll:'ดูไอดีทั้งหมด',chat:'ทักแอดมิน',help:'ช่วยเหลือ',
-ticker:'ตรวจสอบไอดีก่อนสั่งซื้อทุกครั้ง • สั่งซื้อและรับข้อมูลอัตโนมัติ • แอดมินตอบไวทุกวัน',
+th:{shop:'หน้าร้าน',svc:'บริการ',how:'วิธีซื้อ',contact:'ติดต่อ',admin:'หลังบ้าน',online:'ร้านออนไลน์',seeAll:'ดูไอดีทั้งหมด',chat:'ทักแอดมิน',
 ready:'ไอดีพร้อมขาย',readyN:'ไอดีพร้อมขาย',search:'ค้นหาไอดี หรือชื่อเกม',allGames:'ทุกเกม',newest:'ไอดีล่าสุด',cheap:'ราคาถูกสุด',pricey:'ราคาแพงสุด',soldBtn:'ไอดีที่ขายแล้ว',soldTitle:'ไอดีที่ขายแล้ว',empty:'ยังไม่มีรายการ',
 available:'ยังว่าง',reserved:'รอตรวจสอบ',sold:'ขายแล้ว',buy:'สั่งซื้อ',
 svcT:'บริการของร้าน',s1:'ชำระผ่าน QR / แอปธนาคาร',s1d:'สแกน QR จ่ายง่าย แล้วแนบสลิปในหน้าสั่งซื้อ',s2:'ตรวจสอบออเดอร์',s2d:'ดูสถานะและรับข้อมูลไอดีหลังชำระเงิน',s3:'แจ้งเคลมหลังซื้อ',s3d:'มีการรับประกันหลังการซื้อขาย แจ้งปัญหาได้ที่นี่',
@@ -194,11 +172,10 @@ add:'เพิ่ม',addId:'เพิ่มไอดี',addBulk:'เพิ่�
 category:'หมวดเกม',accId:'ไอดีเกม',level:'เลเวล',price:'ราคา',status:'สถานะ',note:'รายละเอียดเพิ่มเติม',image:'รูปภาพ',deliver:'ข้อมูลที่ส่งให้ลูกค้า (ล็อกอิน/รหัส)',
 bulkHelp:'พิมพ์ 1 ไอดีต่อ 1 บรรทัด รูปแบบ: ไอดี, เลเวล, ราคา (ราคาเว้นได้)',defPrice:'ราคาเริ่มต้น',bulkOk:'เพิ่มแล้ว',
 nameTh:'ชื่อภาษาไทย',nameLo:'ชื่อภาษาลาว',reasons:'หมวดหมู่เคลม',catsGame:'หมวดเกม',
-shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'แบนเนอร์/วอลเปเปอร์',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
+shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'วอลเปเปอร์หัวเว็บ',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
 cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cLine:'Line (ลิงก์)',
 markSold:'ยืนยันชำระแล้ว',cancelOrder:'ยกเลิกออเดอร์',customer:'ลูกค้า',demo:'เชื่อมต่อ Supabase Realtime แล้ว',back:'กลับหน้าร้าน'},
-lo:{shop:'ໜ້າຮ້ານ',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮ້ານອອນລາຍ',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',help:'ຊ່ວຍເຫຼືອ',
-ticker:'ກວດສອບໄອດີກ່ອນສັ່ງຊື້ທຸກຄັ້ງ • ສັ່ງຊື້ ແລະ ຮັບຂໍ້ມູນອັດຕະໂນມັດ • ແອດມິນຕອບໄວທຸກມື້',
+lo:{shop:'ໜ້າຮ້ານ',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮ້ານອອນລາຍ',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',
 ready:'ໄອດີພ້ອມຂາຍ',readyN:'ໄອດີພ້ອມຂາຍ',search:'ຄົ້ນຫາໄອດີ ຫຼື ຊື່ເກມ',allGames:'ທຸກເກມ',newest:'ໄອດີຫຼ້າສຸດ',cheap:'ລາຄາຖືກສຸດ',pricey:'ລາຄາແພງສຸດ',soldBtn:'ໄອດີທີ່ຂາຍແລ້ວ',soldTitle:'ໄອດີທີ່ຂາຍແລ້ວ',empty:'ຍັງບໍ່ມີລາຍການ',
 available:'ຍັງວ່າງ',reserved:'ລໍຖ້າກວດສອບ',sold:'ຂາຍແລ້ວ',buy:'ສັ່ງຊື້',
 svcT:'ບໍລິການຂອງຮ້ານ',s1:'ຊຳລະຜ່ານ QR / ແອັບທະນາຄານ',s1d:'ສະແກນ QR ຈ່າຍງ່າຍ ແລ້ວແນບສະລິບໃນໜ້າສັ່ງຊື້',s2:'ກວດສອບອໍເດີ',s2d:'ເບິ່ງສະຖານະ ແລະ ຮັບຂໍ້ມູນໄອດີຫຼັງຊຳລະເງິນ',s3:'ແຈ້ງເຄລມຫຼັງຊື້',s3d:'ມີການຮັບປະກັນຫຼັງການຊື້ຂາຍ ແຈ້ງບັນຫາໄດ້ບ່ອນນີ້',
@@ -215,7 +192,7 @@ add:'ເພີ່ມ',addId:'ເພີ່ມໄອດີ',addBulk:'ເພີ່�
 category:'ໝວດເກມ',accId:'ໄອດີເກມ',level:'ເລເວນ',price:'ລາຄາ',status:'ສະຖານະ',note:'ລາຍລະອຽດເພີ່ມເຕີມ',image:'ຮູບພາບ',deliver:'ຂໍ້ມູນທີ່ສົ່ງໃຫ້ລູກຄ້າ (ລັອກອິນ/ລະຫັດ)',
 bulkHelp:'ພິມ 1 ໄອດີຕໍ່ 1 ແຖວ ຮູບແບບ: ໄອດີ, ເລເວນ, ລາຄາ (ລາຄາເວັ້ນໄດ້)',defPrice:'ລາຄາເລີ່ມຕົ້ນ',bulkOk:'ເພີ່ມແລ້ວ',
 nameTh:'ຊື່ພາສາໄທ',nameLo:'ຊື່ພາສາລາວ',reasons:'ໝວດໝູ່ເຄລມ',catsGame:'ໝວດເກມ',
-shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',wall:'ແບນເນີ/ພາບພື້ນຫຼັງ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',qr:'QR ຮັບເງິນ',
+shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',wall:'ພາບພື້ນຫຼັງຫົວເວັບ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',qr:'QR ຮັບເງິນ',
 cPhone:'ເບີໂທ',cWa:'WhatsApp (ເບີ)',cFb:'Facebook (ລິ້ງ)',cLine:'Line (ລິ້ງ)',
 markSold:'ຢືນຢັນຊຳລະແລ້ວ',cancelOrder:'ຍົກເລີກອໍເດີ',customer:'ລູກຄ້າ',demo:'ເຊື່ອມຕໍ່ Supabase Realtime ແລ້ວ',back:'ກັບໜ້າຮ້ານ'}
 };
@@ -234,7 +211,7 @@ const DEF=()=>({
   bank:'BCEL One: 010120000240073001\nName: LAMPHOUN PHIMMACHAK',
   qr:''
  },
- theme:{preset:'orange',custom:{...THEMES.custom}},
+ theme:{preset:'violet',custom:{...THEMES.custom}},
  cats:[{id:'c1',th:'Free Fire',lo:'Free Fire'}],
  reasons:[{id:'r1',th:'เข้าสู่ระบบไม่ได้',lo:'ເຂົ້າສູ່ລະບົບບໍ່ໄດ້'},{id:'r2',th:'ข้อมูลไอดีไม่ตรง',lo:'ຂໍ້ມູນໄອດີບໍ່ຕົງ'},{id:'r3',th:'ไอดีถูกแบน',lo:'ໄອດີຖືກແບນ'}],
  prods:[],orders:[],claims:[],seq:{o:1,c:1,p:1,k:10}
@@ -245,8 +222,8 @@ let secretTap=0,secretTimer=null;
 const isAdmin=()=>currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
 
 function applyTheme(){
- const th=S.theme||{preset:'orange',custom:{...THEMES.custom}};
- const cfg=th.preset==='custom'?{...THEMES.custom,...(th.custom||{})}:(THEMES[th.preset]||THEMES.orange);
+ const th=S.theme||{preset:'violet',custom:{...THEMES.custom}};
+ const cfg=th.preset==='custom'?{...THEMES.custom,...(th.custom||{})}:(THEMES[th.preset]||THEMES.violet);
  const r=document.documentElement.style;
  r.setProperty('--bg',cfg.bg);
  r.setProperty('--bg2',cfg.bg2);
@@ -258,8 +235,6 @@ function applyTheme(){
  r.setProperty('--ac',cfg.ac);
  r.setProperty('--ac2',cfg.ac2);
  r.setProperty('--ac-ink',cfg.acInk);
- r.setProperty('--tick-bg',cfg.tickBg);
- r.setProperty('--tick-ink',cfg.tickInk);
  r.setProperty('--hero-bg',cfg.heroBg);
  r.setProperty('--radius',cfg.radius);
 }
@@ -311,40 +286,19 @@ function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><
 function closeModal(){$('#modal').innerHTML='';tmp={}}
 function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
 
-function toggleDrawer(open){
- $('#drawer').classList.toggle('open',open);
- $('#drawerOv').classList.toggle('open',open);
-}
-
-function renderDrawer(){
- const s=S.settings;
- $('#drawer').innerHTML=`
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>${h(s.name)}</b><button class="btn ghost sm" data-act="drawer" data-o="0">✕</button></div>
-  <button data-act="dscroll" data-s="shop">${t('shop')}</button>
-  <button data-act="dscroll" data-s="svc">${t('svc')}</button>
-  <button data-act="dscroll" data-s="how">${t('how')}</button>
-  <button data-act="dscroll" data-s="contact">${t('contact')}</button>
-  <button data-act="trackm">${t('trackT')}</button>
-  <button data-act="claimm">${t('claimT')}</button>
-  ${isAdmin()?`<button data-act="go" data-r="admin">⚙️ ${t('admin')}</button>`:''}
-  <div class="lang">
-   <button class="${lang==='lo'?'on':''}" data-act="lang" data-l="lo">ລາວ</button>
-   <button class="${lang==='th'?'on':''}" data-act="lang" data-l="th">ไทย</button>
-  </div>`;
-}
-
 function header(){
  const s=S.settings;
  const logo=s.logo?`<img src="${s.logo}" alt="">`:`<div class="lg">🎮</div>`;
  const authHtml=currentUser
   ?`<span class="utag" title="${h(currentUser.email)}">👤 ${h(currentUser.email.split('@')[0])}</span><button class="pill" data-act="logout">${t('logout')}</button>`
   :`<button class="pill ac" data-act="authm">${t('login')}</button><button class="pill" data-act="signupm">${t('signup')}</button>`;
- const backBtn=route==='admin'?`<button class="pill" data-act="go" data-r="shop">${t('back')}</button>`:'';
+ const navItems=route==='admin'
+  ?`<button data-act="go" data-r="shop">${t('back')}</button><button class="on">⚙️ ${t('admin')}</button>`
+  :['shop','svc','how','contact'].map(x=>`<button data-act="scroll" data-s="${x}">${t(x)}</button>`).join('');
  return `
-  <div class="ticker"><div class="ticker-inner"><span>${h(t('ticker'))}</span><span>${h(t('ticker'))}</span><span>${h(t('ticker'))}</span><span>${h(t('ticker'))}</span></div></div>
   <header class="top"><div class="wrap">
-   <div class="brand" data-act="secret" title="${h(s.name)}">${logo}<div class="brand-txt"><b>${h(s.name)}</b><small>${h(lang==='lo'?s.sub_lo:s.sub_th)}</small></div></div>
-   <div class="hdr-right">${backBtn}${authHtml}<button class="menu-btn" data-act="drawer" data-o="1" aria-label="Menu">☰</button></div>
+   <div class="brand" data-act="secret" title="${h(s.name)}">${logo}<span>${h(s.name)}</span></div>
+   <nav>${navItems}${authHtml}<div class="lang"><button class="${lang==='lo'?'on':''}" data-act="lang" data-l="lo">ລາວ</button><button class="${lang==='th'?'on':''}" data-act="lang" data-l="th">ไทย</button></div></nav>
   </div></header>`;
 }
 
@@ -352,7 +306,6 @@ function render(){
  applyTheme();
  document.documentElement.lang=lang;
  $('#app').innerHTML=header()+'<div id="view"></div>';
- renderDrawer();
  if(route==='admin'&&isAdmin())adminView();else{route='shop';shopView()}
 }
 
@@ -361,10 +314,10 @@ function shopView(){
  const wall=s.wall?` has" style="--w:url('${s.wall}')`:'';
  const contacts=contactLinks();
  $('#view').innerHTML=`
- <div class="wrap hero-wrap"><section class="hero${wall}"><div class="inner">
+ <section class="hero${wall}"><div class="wrap">
   ${s.logo?`<img class="logo" src="${s.logo}" alt="">`:`<div class="logo">🎮</div>`}
   <div><h1>${h(lang==='lo'?s.hero_lo:s.hero_th)}</h1><p>${h(lang==='lo'?s.sub_lo:s.sub_th)}</p>
-  <div class="btns"><button class="hb" data-act="scroll" data-s="shop">${t('seeAll')}</button><button class="hb o" data-act="scroll" data-s="contact">${t('chat')}</button><span class="dot">${t('online')}</span></div></div></div></section></div>
+  <div class="btns"><button class="hb" data-act="scroll" data-s="shop">${t('seeAll')}</button><button class="hb o" data-act="scroll" data-s="contact">${t('chat')}</button><span class="dot">${t('online')}</span></div></div></div></section>
  <main class="wrap">
  <section class="sec" id="s-shop"><div class="sh"><h2 id="ttl"></h2><span id="cnt"></span></div>
   <div class="sbox"><span aria-hidden="true">🔍</span><input id="q" type="text" value="${h(q)}" placeholder="${t('search')}" aria-label="${t('search')}"></div>
@@ -377,8 +330,7 @@ function shopView(){
   <button class="sc" data-act="claimm"><h3>${t('s3')}</h3><p>${t('s3d')}</p></button></div></section>
  <section class="sec" id="s-how"><div class="sh"><h2>${t('howT')}</h2></div><div class="steps">${[1,2,3].map(i=>`<div class="sc step"><i>${i}</i><h3>${t('h'+i)}</h3><p>${t('h'+i+'d')}</p></div>`).join('')}</div></section>
  <section class="sec" id="s-contact"><div class="sh"><h2>${t('contactT')}</h2></div><div class="links">${contacts||'—'}</div></section>
- <footer>© ${h(s.name)}</footer></main>
- <button class="help-fab" data-act="scroll" data-s="contact">🎧 ${t('help')}</button>`;
+ <footer>© ${h(s.name)}</footer></main>`;
  $('#sort').value=sort;
  $('#q').addEventListener('input',e=>{q=e.target.value;list()});
  $('#sort').addEventListener('change',e=>{sort=e.target.value;list()});
@@ -503,7 +455,7 @@ function adminView(){
 }
 
 function aTheme(){
- const th=S.theme||{preset:'orange',custom:{...THEMES.custom}};
+ const th=S.theme||{preset:'violet',custom:{...THEMES.custom}};
  const c=th.custom||{...THEMES.custom};
  const cards=Object.entries(THEMES).map(([k,v])=>`
   <button class="theme-card ${th.preset===k?'on':''}" data-act="setpreset" data-p="${k}">
@@ -523,7 +475,7 @@ function aTheme(){
     <div><label>Text</label><input id="th-ink" type="color" value="${h(c.ink)}"></div>
     <div><label>Accent 1</label><input id="th-ac" type="color" value="${h(c.ac)}"></div>
     <div><label>Accent 2</label><input id="th-ac2" type="color" value="${h(c.ac2)}"></div>
-    <div><label>Radius</label><select id="th-rad"><option value="10px" ${c.radius==='10px'?'selected':''}>Sharp</option><option value="16px" ${c.radius==='16px'?'selected':''}>Rounded</option><option value="22px" ${c.radius==='22px'?'selected':''}>Soft</option></select></div>
+    <div><label>Radius</label><select id="th-rad"><option value="10px" ${c.radius==='10px'?'selected':''}>Sharp</option><option value="16px" ${c.radius==='16px'?'selected':''}>Rounded</option><option value="20px" ${c.radius==='20px'?'selected':''}>Soft</option></select></div>
    </div>
    <div class="acts"><button class="btn" data-act="savecustomtheme">${t('save')}</button></div>
   </div>`;
@@ -624,7 +576,6 @@ function openAdminGate(){
  authModal('login','',true);
 }
 
-$('#drawerOv').addEventListener('click',()=>toggleDrawer(false));
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();openAdminGate();}
 });
@@ -643,21 +594,18 @@ document.addEventListener('click',e=>{
    secretTimer=setTimeout(()=>{secretTap=0;},3000);
    if(secretTap>=5){secretTap=0;openAdminGate();}
   },
-  drawer:()=>toggleDrawer(d.o==='1'),
-  dscroll:()=>{toggleDrawer(false);document.getElementById('s-'+d.s)?.scrollIntoView();},
-  go:()=>{toggleDrawer(false);if(d.r==='admin'&&!isAdmin())return openAdminGate();route=d.r;render();scrollTo(0,0)},
+  go:()=>{if(d.r==='admin'&&!isAdmin())return openAdminGate();route=d.r;render();scrollTo(0,0)},
   scroll:()=>document.getElementById('s-'+d.s)?.scrollIntoView(),
-  lang:()=>{lang=d.l;try{localStorage.setItem('euro-id-lang',lang)}catch(_){}toggleDrawer(false);render()},
+  lang:()=>{lang=d.l;try{localStorage.setItem('euro-id-lang',lang)}catch(_){}render()},
   filter:()=>{filter=d.f;list()},soldtoggle:()=>{showSold=!showSold;list()},
   buy:()=>buyModal(d.id),order:()=>placeOrder(d.id),close:closeModal,
-  trackm:()=>{toggleDrawer(false);trackModal()},claimm:()=>{toggleDrawer(false);claimModal()},
-  track,sendclaim:sendClaim,
+  trackm:trackModal,claimm:claimModal,track,sendclaim:sendClaim,
   authm:()=>authModal('login'),signupm:()=>authModal('signup'),
   doauth:()=>doAuth(d.m,d.buy,d.admin==='1'),
-  logout:async()=>{await sb.auth.signOut();currentUser=null;route='shop';toggleDrawer(false);render()},
+  logout:async()=>{await sb.auth.signOut();currentUser=null;route='shop';render()},
   tab:()=>{tab=d.t;render()},
   setpreset:()=>{
-   S.theme=S.theme||{preset:'orange',custom:{...THEMES.custom}};
+   S.theme=S.theme||{preset:'violet',custom:{...THEMES.custom}};
    S.theme.preset=d.p;
    applyTheme();save();render();
   },
@@ -665,7 +613,7 @@ document.addEventListener('click',e=>{
    const bg=$('#th-bg').value,card=$('#th-card').value,ink=$('#th-ink').value,ac=$('#th-ac').value,ac2=$('#th-ac2').value,rad=$('#th-rad').value;
    S.theme={
     preset:'custom',
-    custom:{...THEMES.custom,bg,bg2:bg,card,card2:card,ink,ac,ac2,tickBg:`linear-gradient(90deg,${ac},${ac2})`,heroBg:`linear-gradient(125deg,${ac}55,${card} 60%,${ac2}55)`,radius:rad}
+    custom:{...THEMES.custom,bg,bg2:bg,card,card2:card,ink,ac,ac2,heroBg:`linear-gradient(125deg,${ac}55,${card} 60%,${ac2}55)`,radius:rad}
    };
    applyTheme();save();render();
   },
