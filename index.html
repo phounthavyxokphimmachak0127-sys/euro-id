@@ -3,10 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EURO ID GAME</title>
+<title>Lamphoun Shop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://rqsydifjnhfdmwfvbahb.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <style>
 :root{
   --bg:#0f0e2b;--bg2:#1b1742;--card:#1b1946;--card2:#27245c;
@@ -26,8 +28,8 @@ button{cursor:pointer}
 
 .top{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;min-width:0;user-select:none}
-.brand img,.brand .lg{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:var(--ac-ink)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;min-width:0;user-select:none}
+.brand img,.brand .lg{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:var(--ac-ink)}
 nav{display:flex;gap:4px;margin-left:auto;align-items:center;overflow-x:auto;max-width:100%}
 nav button{background:none;border:0;padding:8px 11px;border-radius:12px;font-weight:600;white-space:nowrap}
 nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink)}
@@ -38,45 +40,54 @@ nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(
 .lang button{padding:5px 9px;font-size:.82rem;border-radius:0;background:none;border:0}
 .lang button.on{background:var(--ink);color:var(--bg)}
 
-.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:#fff}
-.hero.has{background-image:linear-gradient(110deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--ac2) 55%,transparent)),var(--w);background-size:cover;background-position:center}
-.hero .wrap{display:flex;align-items:center;gap:26px;padding:34px 16px;justify-content:center;flex-wrap:wrap}
-.hero .logo{width:min(190px,46vw);aspect-ratio:1;border-radius:26px;border:3px solid #ffffffcc;object-fit:cover;background:var(--card2);display:grid;place-items:center;font-size:3.5rem;box-shadow:0 10px 30px #0006}
-.hero h1{font-size:clamp(1.5rem,4.4vw,2.3rem);line-height:1.2;font-weight:800;max-width:18ch}
-.hero p{margin-top:8px;opacity:.92;max-width:44ch}
-.hero .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
-.hb{padding:11px 18px;border-radius:14px;font-weight:700;border:2px solid #fff;background:#fff;color:var(--bg)}
-.hb.o{background:none;color:#fff}
-.dot{display:inline-flex;gap:6px;align-items:center;font-size:.88rem}
-.dot::before{content:"";width:11px;height:11px;border-radius:50%;background:#3ddc84}
+/* Banner Slider Widget */
+.banner-sec{padding:18px 0 6px}
+.slider{position:relative;border-radius:calc(var(--radius) + 4px);overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));background:var(--hero-bg);box-shadow:0 12px 32px #0004}
+.slides{display:flex;transition:transform .45s cubic-bezier(.22,.8,.26,1);will-change:transform}
+.slide{min-width:100%;min-height:220px;display:flex;align-items:center;gap:24px;padding:28px 26px;position:relative;background-size:cover;background-position:center;flex-wrap:wrap}
+.slide.has-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,color-mix(in srgb,var(--bg) 88%,transparent) 30%,color-mix(in srgb,var(--bg) 40%,transparent) 100%);pointer-events:none}
+.slide>*{position:relative;z-index:1}
+.slide .slogo{width:104px;height:104px;border-radius:22px;border:3px solid #ffffffbb;object-fit:cover;background:var(--card2);display:grid;place-items:center;font-size:2.4rem;flex:none;box-shadow:0 8px 24px #0005}
+.slide h1,.slide h2{font-size:clamp(1.4rem,4vw,2.15rem);line-height:1.2;font-weight:800;color:#fff}
+.slide p{margin-top:6px;color:#e4e2ff;max-width:46ch;font-size:.96rem}
+.slide .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.hb{padding:10px 18px;border-radius:12px;font-weight:700;border:0;background:#fff;color:#1b1946}
+.hb.o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.dot-live{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;color:#86efac;font-weight:700}
+.dot-live::before{content:"";width:10px;height:10px;border-radius:50%;background:#3ddc84}
+.s-nav{position:absolute;bottom:12px;right:16px;display:flex;gap:6px;z-index:2}
+.s-dot{width:10px;height:8px;border-radius:99px;border:0;background:#ffffff55;padding:0;transition:all .25s}
+.s-dot.on{width:26px;background:var(--ac)}
 
-.sec{padding:28px 0 8px;scroll-margin-top:72px}
+.sec{padding:26px 0 8px;scroll-margin-top:74px}
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
-.sh h2{font-size:1.45rem;font-weight:800}.sh span{color:var(--mut);font-size:.9rem}
+.sh h2{font-size:1.38rem;font-weight:800}.sh span{color:var(--mut);font-size:.88rem}
 .sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
 .sbox input{flex:1;border:0;background:none;padding:11px 0;min-width:0}
 .sbox input:focus-visible{outline:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
-.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;font-weight:600;font-size:.9rem}
 .chips button.on{border:2px solid var(--ac);color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
 .tools{display:flex;gap:10px;margin-top:10px}
 .tools select{flex:1;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
-.tools button{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:999px;white-space:nowrap}
+.tools button{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:999px;white-space:nowrap;font-weight:600}
 .tools button.on{border:2px solid var(--ac);color:var(--ac)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:18px 0 8px}
-.empty{grid-column:1/-1;text-align:center;padding:36px 12px;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--card2),var(--bg2)) center/cover;display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--ac)}
-.card.sold .thumb{filter:grayscale(1);opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:16px 0 8px}
+.empty{grid-column:1/-1;text-align:center;padding:36px 12px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--ac)}
+.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--card2),var(--bg2));overflow:hidden;display:grid;place-items:center;font-size:1.8rem;font-weight:800;color:var(--ac)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card.sold .thumb{filter:grayscale(1);opacity:.65}
 .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .row{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:8px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ink)}
+.chip{font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:8px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ink)}
 .chip.lv{background:color-mix(in srgb,var(--ac2) 22%,transparent);color:var(--ink)}
-.gid{font-size:1.2rem;font-weight:800}
-.note{font-size:.88rem;color:var(--mut)}
+.gid{font-size:1.15rem;font-weight:800}
+.note{font-size:.86rem;color:var(--mut)}
 .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.foot b{font-size:1.12rem}
+.foot b{font-size:1.1rem}
 
 .btn{border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);font-weight:700;padding:10px 18px;border-radius:12px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -84,15 +95,31 @@ nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(
 .btn.bad{background:var(--bad);color:#fff}.btn.ok{background:var(--ok);color:#fff}
 .btn.sm{padding:7px 12px;font-size:.85rem;border-radius:10px}
 
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;display:block;width:100%}
-.sc h3{font-size:1.05rem;margin-bottom:4px}.sc p{color:var(--mut);font-size:.9rem}
+.sc h3{font-size:1.03rem;margin-bottom:4px}.sc p{color:var(--mut);font-size:.88rem}
 button.sc:hover{border-color:var(--ac)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .step i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);font-weight:800;margin-bottom:8px}
-.links{display:flex;gap:10px;flex-wrap:wrap}
-.links a{text-decoration:none;color:var(--ac-ink);background:linear-gradient(135deg,var(--ac),var(--ac2));padding:12px 20px;border-radius:14px;font-weight:700}
-footer{text-align:center;color:var(--mut);font-size:.85rem;padding:32px 0 40px}
+
+/* Modern Pro Footer */
+.site-footer{margin-top:38px;background:color-mix(in srgb,var(--card) 96%,transparent);border-top:1px solid var(--line);padding:34px 0 22px}
+.ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:24px}
+@media(max-width:760px){.ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ft-grid{grid-template-columns:1fr}}
+.ft-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ft-brand img,.ft-brand .lg{width:46px;height:46px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:var(--ac-ink);font-size:1.3rem}
+.ft-desc{color:var(--mut);font-size:.88rem;max-width:34ch}
+.ft-soc{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ft-soc a{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:700}
+.ft-soc a:hover{border-color:var(--ac);color:var(--ac)}
+.ft-col h4{margin:0 0 10px;font-size:.96rem;color:var(--ink)}
+.ft-col button,.ft-col a{display:block;background:none;border:0;padding:4px 0;color:var(--mut);text-decoration:none;font-size:.88rem;text-align:left}
+.ft-col button:hover,.ft-col a:hover{color:var(--ac)}
+.ft-info{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:.88rem}
+.ft-ico{width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac);display:grid;place-items:center;flex:none;font-size:.9rem}
+.ft-info small{display:block;color:var(--mut);font-size:.78rem}
+.ft-bot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:.82rem}
 
 label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 4px}
 input[type=text],input[type=email],input[type=number],input[type=password],input[type=color],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
@@ -143,13 +170,19 @@ const SUPABASE_URL='https://rqsydifjnhfdmwfvbahb.supabase.co';
 const SUPABASE_KEY='sb_publishable_FotxkqnMN1AAAfVBe0jk2Q_AYq0qjPz';
 const ADMIN_EMAIL='phounthavyxokphimmachak0127@gmail.com';
 const STORE_ID='euro-id-game';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const CACHE_KEY='euro-id-cache-v1';
+
+let sb=null;
+function initSB(){
+  if(!sb&&window.supabase)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  return sb;
+}
 
 const THEMES={
   violet:{name:'Royal Violet',bg:'#0f0e2b',bg2:'#1b1742',card:'#1b1946',card2:'#27245c',ink:'#eeecff',mut:'#aaa8d4',line:'#373475',ac:'#8b5cf6',ac2:'#3b66e8',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#4c1d95,#1b1946 55%,#1e3a8a)',radius:'20px'},
-  orange:{name:'Orange Flame',bg:'#0b0b0e',bg2:'#141210',card:'#141419',card2:'#1c1c24',ink:'#f5f5f7',mut:'#a5a5b5',line:'#2a2a36',ac:'#ff8a1e',ac2:'#ff5a1f',acInk:'#140a02',heroBg:'linear-gradient(125deg,#2b1405,#141419 55%,#271104)',radius:'16px'},
   neon:{name:'Cyber Neon',bg:'#060913',bg2:'#0c1529',card:'#0e1629',card2:'#16223d',ink:'#eef6ff',mut:'#8fa6c9',line:'#22355c',ac:'#00e5ff',ac2:'#3b82f6',acInk:'#04121a',heroBg:'linear-gradient(125deg,#092442,#0d1529 55%,#1b1042)',radius:'14px'},
   emerald:{name:'Emerald Pro',bg:'#07120e',bg2:'#0d2119',card:'#0e1e18',card2:'#162e25',ink:'#ecfdf5',mut:'#94b8a8',line:'#224739',ac:'#10b981',ac2:'#059669',acInk:'#04140e',heroBg:'linear-gradient(125deg,#064e3b,#0e1e18 55%,#134e4a)',radius:'16px'},
+  orange:{name:'Orange Flame',bg:'#0b0b0e',bg2:'#141210',card:'#141419',card2:'#1c1c24',ink:'#f5f5f7',mut:'#a5a5b5',line:'#2a2a36',ac:'#ff8a1e',ac2:'#ff5a1f',acInk:'#140a02',heroBg:'linear-gradient(125deg,#2b1405,#141419 55%,#271104)',radius:'16px'},
   sakura:{name:'Sakura Light',bg:'#fdf2f8',bg2:'#f5e8ff',card:'#ffffff',card2:'#f9eff7',ink:'#2a1630',mut:'#6e5575',line:'#ead6e8',ac:'#db2777',ac2:'#8b5cf6',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#be185d,#6d28d9 60%,#4338ca)',radius:'20px'},
   custom:{name:'Custom Theme',bg:'#0f0e2b',bg2:'#1b1742',card:'#1b1946',card2:'#27245c',ink:'#eeecff',mut:'#aaa8d4',line:'#373475',ac:'#8b5cf6',ac2:'#3b66e8',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#4c1d95,#1b1946 55%,#1e3a8a)',radius:'20px'}
 };
@@ -160,7 +193,7 @@ ready:'ไอดีพร้อมขาย',readyN:'ไอดีพร้อม
 available:'ยังว่าง',reserved:'รอตรวจสอบ',sold:'ขายแล้ว',buy:'สั่งซื้อ',
 svcT:'บริการของร้าน',s1:'ชำระผ่าน QR / แอปธนาคาร',s1d:'สแกน QR จ่ายง่าย แล้วแนบสลิปในหน้าสั่งซื้อ',s2:'ตรวจสอบออเดอร์',s2d:'ดูสถานะและรับข้อมูลไอดีหลังชำระเงิน',s3:'แจ้งเคลมหลังซื้อ',s3d:'มีการรับประกันหลังการซื้อขาย แจ้งปัญหาได้ที่นี่',
 howT:'วิธีซื้อ',h1:'เลือกไอดี',h1d:'ดูเลเวลและราคา แล้วกดสั่งซื้อ',h2:'โอนเงิน',h2d:'โอนตามบัญชีหรือสแกน QR แนบสลิป',h3:'รับไอดี',h3d:'แอดมินตรวจสอบ แล้วส่งข้อมูลไอดีให้ในเมนู "ตรวจสอบออเดอร์"',
-contactT:'ติดต่อเรา',
+contactT:'ติดต่อเรา',mainMenu:'เมนูหลัก',myAccount:'บัญชีของฉัน',ftAbout:'ร้านซื้อขายไอดีเกมคุณภาพ คัดกรองก่อนลงขายทุกไอดี บริการไว ปลอดภัย พร้อมดูแลหลังการขาย',ftHours:'เวลาทำการ',ftHoursVal:'เปิดทุกวัน 08:00 - 23:00',ftEmail:'อีเมล',ftPhone:'เบอร์โทร',rights:'สงวนลิขสิทธิ์',
 orderT:'สั่งซื้อไอดี',yName:'ชื่อของคุณ',yContact:'เบอร์โทร / WhatsApp',payT:'ชำระเงิน',slip:'แนบสลิปโอนเงิน',cancel:'ยกเลิก',confirmOrder:'ยืนยันสั่งซื้อ',noPay:'ร้านยังไม่ได้ตั้งค่าช่องทางชำระเงิน ติดต่อแอดมิน',
 needInfo:'กรอกชื่อและเบอร์ติดต่อให้ครบ',orderOk:'สั่งซื้อแล้ว! เลขออเดอร์ของคุณคือ',keepNo:'จดเลขนี้ไว้เพื่อตรวจสถานะ',
 trackT:'ตรวจสอบออเดอร์',orderNo:'เลขออเดอร์ / เลขเคลม',phone:'เบอร์ที่ใช้สั่งซื้อ',check:'ตรวจสอบ',notFound:'ไม่พบข้อมูล ตรวจเลขและเบอร์อีกครั้ง',delivered:'ข้อมูลไอดีของคุณ',waitAdmin:'แอดมินกำลังตรวจสอบการชำระเงิน',
@@ -172,15 +205,15 @@ add:'เพิ่ม',addId:'เพิ่มไอดี',addBulk:'เพิ่�
 category:'หมวดเกม',accId:'ไอดีเกม',level:'เลเวล',price:'ราคา',status:'สถานะ',note:'รายละเอียดเพิ่มเติม',image:'รูปภาพ',deliver:'ข้อมูลที่ส่งให้ลูกค้า (ล็อกอิน/รหัส)',
 bulkHelp:'พิมพ์ 1 ไอดีต่อ 1 บรรทัด รูปแบบ: ไอดี, เลเวล, ราคา (ราคาเว้นได้)',defPrice:'ราคาเริ่มต้น',bulkOk:'เพิ่มแล้ว',
 nameTh:'ชื่อภาษาไทย',nameLo:'ชื่อภาษาลาว',reasons:'หมวดหมู่เคลม',catsGame:'หมวดเกม',
-shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'วอลเปเปอร์หัวเว็บ',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
-cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cLine:'Line (ลิงก์)',
+shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'แบนเนอร์/วอลเปเปอร์',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
+cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cLine:'Line (ลิงก์)',cEmail:'อีเมลติดต่อ',cHours:'เวลาทำการ',
 markSold:'ยืนยันชำระแล้ว',cancelOrder:'ยกเลิกออเดอร์',customer:'ลูกค้า',demo:'เชื่อมต่อ Supabase Realtime แล้ว',back:'กลับหน้าร้าน'},
 lo:{shop:'ໜ້າຮ້ານ',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮ້ານອອນລາຍ',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',
 ready:'ໄອດີພ້ອມຂາຍ',readyN:'ໄອດີພ້ອມຂາຍ',search:'ຄົ້ນຫາໄອດີ ຫຼື ຊື່ເກມ',allGames:'ທຸກເກມ',newest:'ໄອດີຫຼ້າສຸດ',cheap:'ລາຄາຖືກສຸດ',pricey:'ລາຄາແພງສຸດ',soldBtn:'ໄອດີທີ່ຂາຍແລ້ວ',soldTitle:'ໄອດີທີ່ຂາຍແລ້ວ',empty:'ຍັງບໍ່ມີລາຍການ',
 available:'ຍັງວ່າງ',reserved:'ລໍຖ້າກວດສອບ',sold:'ຂາຍແລ້ວ',buy:'ສັ່ງຊື້',
 svcT:'ບໍລິການຂອງຮ້ານ',s1:'ຊຳລະຜ່ານ QR / ແອັບທະນາຄານ',s1d:'ສະແກນ QR ຈ່າຍງ່າຍ ແລ້ວແນບສະລິບໃນໜ້າສັ່ງຊື້',s2:'ກວດສອບອໍເດີ',s2d:'ເບິ່ງສະຖານະ ແລະ ຮັບຂໍ້ມູນໄອດີຫຼັງຊຳລະເງິນ',s3:'ແຈ້ງເຄລມຫຼັງຊື້',s3d:'ມີການຮັບປະກັນຫຼັງການຊື້ຂາຍ ແຈ້ງບັນຫາໄດ້ບ່ອນນີ້',
 howT:'ວິທີຊື້',h1:'ເລືອກໄອດີ',h1d:'ເບິ່ງເລເວນ ແລະ ລາຄາ ແລ້ວກົດສັ່ງຊື້',h2:'ໂອນເງິນ',h2d:'ໂອນຕາມບັນຊີ ຫຼື ສະແກນ QR ແນບສະລິບ',h3:'ຮັບໄອດີ',h3d:'ແອດມິນກວດສອບ ແລ້ວສົ່ງຂໍ້ມູນໄອດີໃຫ້ໃນເມນູ "ກວດສອບອໍເດີ"',
-contactT:'ຕິດຕໍ່ພວກເຮົາ',
+contactT:'ຕິດຕໍ່ພວກເຮົາ',mainMenu:'ເມນູຫຼັກ',myAccount:'ບັນຊີຂອງຂ້ອຍ',ftAbout:'ຮ້ານຊື້ຂາຍໄອດີເກມຄຸນນະພາບ ກວດສອບກ່ອນຂາຍທຸກໄອດີ ບໍລິການໄວ ປອດໄພ ພ້ອມດູແລຫຼັງການຂາຍ',ftHours:'ເວລາເຮັດວຽກ',ftHoursVal:'ເປີດທຸກມື້ 08:00 - 23:00',ftEmail:'ອີເມວ',ftPhone:'ເບີໂທ',rights:'ສະຫງວນລິຂະສິດ',
 orderT:'ສັ່ງຊື້ໄອດີ',yName:'ຊື່ຂອງທ່ານ',yContact:'ເບີໂທ / WhatsApp',payT:'ຊຳລະເງິນ',slip:'ແນບສະລິບໂອນເງິນ',cancel:'ຍົກເລີກ',confirmOrder:'ຢືນຢັນສັ່ງຊື້',noPay:'ຮ້ານຍັງບໍ່ໄດ້ຕັ້ງຄ່າຊ່ອງທາງຊຳລະເງິນ ຕິດຕໍ່ແອດມິນ',
 needInfo:'ກະລຸນາໃສ່ຊື່ ແລະ ເບີຕິດຕໍ່ໃຫ້ຄົບ',orderOk:'ສັ່ງຊື້ແລ້ວ! ເລກອໍເດີຂອງທ່ານແມ່ນ',keepNo:'ຈົດເລກນີ້ໄວ້ເພື່ອກວດສະຖານະ',
 trackT:'ກວດສອບອໍເດີ',orderNo:'ເລກອໍເດີ / ເລກເຄລມ',phone:'ເບີທີ່ໃຊ້ສັ່ງຊື້',check:'ກວດສອບ',notFound:'ບໍ່ພົບຂໍ້ມູນ ກວດເລກ ແລະ ເບີອີກຄັ້ງ',delivered:'ຂໍ້ມູນໄອດີຂອງທ່ານ',waitAdmin:'ແອດມິນກຳລັງກວດສອບການຊຳລະເງິນ',
@@ -192,8 +225,8 @@ add:'ເພີ່ມ',addId:'ເພີ່ມໄອດີ',addBulk:'ເພີ່�
 category:'ໝວດເກມ',accId:'ໄອດີເກມ',level:'ເລເວນ',price:'ລາຄາ',status:'ສະຖານະ',note:'ລາຍລະອຽດເພີ່ມເຕີມ',image:'ຮູບພາບ',deliver:'ຂໍ້ມູນທີ່ສົ່ງໃຫ້ລູກຄ້າ (ລັອກອິນ/ລະຫັດ)',
 bulkHelp:'ພິມ 1 ໄອດີຕໍ່ 1 ແຖວ ຮູບແບບ: ໄອດີ, ເລເວນ, ລາຄາ (ລາຄາເວັ້ນໄດ້)',defPrice:'ລາຄາເລີ່ມຕົ້ນ',bulkOk:'ເພີ່ມແລ້ວ',
 nameTh:'ຊື່ພາສາໄທ',nameLo:'ຊື່ພາສາລາວ',reasons:'ໝວດໝູ່ເຄລມ',catsGame:'ໝວດເກມ',
-shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',wall:'ພາບພື້ນຫຼັງຫົວເວັບ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',qr:'QR ຮັບເງິນ',
-cPhone:'ເບີໂທ',cWa:'WhatsApp (ເບີ)',cFb:'Facebook (ລິ້ງ)',cLine:'Line (ລິ້ງ)',
+shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',wall:'ແບນເນີ/ພາບພື້ນຫຼັງ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',qr:'QR ຮັບເງິນ',
+cPhone:'ເບີໂທ',cWa:'WhatsApp (ເບີ)',cFb:'Facebook (ລິ້ງ)',cLine:'Line (ລິ້ງ)',cEmail:'ອີເມວຕິດຕໍ່',cHours:'ເວລາເຮັດວຽກ',
 markSold:'ຢືນຢັນຊຳລະແລ້ວ',cancelOrder:'ຍົກເລີກອໍເດີ',customer:'ລູກຄ້າ',demo:'ເຊື່ອມຕໍ່ Supabase Realtime ແລ້ວ',back:'ກັບໜ້າຮ້ານ'}
 };
 
@@ -206,6 +239,7 @@ const DEF=()=>({
   sub_lo:'ໄອດີພ້ອມສົ່ງທັນທີ ລາຄາຖືກ ທັກຖາມໄດ້ເລີຍ',
   logo:'',wall:'',cur:'₭',
   phone:'02095206558',wa:'2095206558',
+  email:ADMIN_EMAIL,hours:'',
   fb:'https://www.facebook.com/share/1FAUF6Q2eq/?mibextid=wwXIfr',
   line:'https://line.me/ti/p/a7yj-YxaGW',
   bank:'BCEL One: 010120000240073001\nName: LAMPHOUN PHIMMACHAK',
@@ -218,25 +252,19 @@ const DEF=()=>({
 });
 
 let S=DEF(),lang='lo',route='shop',tab='prods',filter='all',q='',sort='new',showSold=false,currentUser=null,tmp={};
-let secretTap=0,secretTimer=null;
+let secretTap=0,secretTimer=null,slideIdx=0,slideTimer=null;
 const isAdmin=()=>currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
 
 function applyTheme(){
  const th=S.theme||{preset:'violet',custom:{...THEMES.custom}};
  const cfg=th.preset==='custom'?{...THEMES.custom,...(th.custom||{})}:(THEMES[th.preset]||THEMES.violet);
  const r=document.documentElement.style;
- r.setProperty('--bg',cfg.bg);
- r.setProperty('--bg2',cfg.bg2);
- r.setProperty('--card',cfg.card);
- r.setProperty('--card2',cfg.card2);
- r.setProperty('--ink',cfg.ink);
- r.setProperty('--mut',cfg.mut);
- r.setProperty('--line',cfg.line);
- r.setProperty('--ac',cfg.ac);
- r.setProperty('--ac2',cfg.ac2);
- r.setProperty('--ac-ink',cfg.acInk);
- r.setProperty('--hero-bg',cfg.heroBg);
- r.setProperty('--radius',cfg.radius);
+ r.setProperty('--bg',cfg.bg);r.setProperty('--bg2',cfg.bg2);
+ r.setProperty('--card',cfg.card);r.setProperty('--card2',cfg.card2);
+ r.setProperty('--ink',cfg.ink);r.setProperty('--mut',cfg.mut);
+ r.setProperty('--line',cfg.line);r.setProperty('--ac',cfg.ac);
+ r.setProperty('--ac2',cfg.ac2);r.setProperty('--ac-ink',cfg.acInk);
+ r.setProperty('--hero-bg',cfg.heroBg);r.setProperty('--radius',cfg.radius);
 }
 
 function mergeState(d){
@@ -248,29 +276,42 @@ function mergeState(d){
   cats:d?.cats||def.cats,reasons:d?.reasons||def.reasons,prods:d?.prods||[],orders:d?.orders||[],claims:d?.claims||[]};
 }
 
+function writeCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(S));}catch(_){}}
+
 async function load(){
- try{const ll=localStorage.getItem('euro-id-lang');if(ll)lang=ll;}catch(_){}
- const {data:sess}=await sb.auth.getSession();
+ try{
+  const ll=localStorage.getItem('euro-id-lang');if(ll)lang=ll;
+  const cached=localStorage.getItem(CACHE_KEY);
+  if(cached){S=mergeState(JSON.parse(cached));applyTheme();render();}
+ }catch(_){}
+
+ // Wait briefly for deferred supabase script if needed
+ if(!window.supabase)await new Promise(r=>{const iv=setInterval(()=>{if(window.supabase){clearInterval(iv);r();}},30);setTimeout(()=>{clearInterval(iv);r();},2500);});
+ const client=initSB();
+ if(!client){render();return;}
+
+ const {data:sess}=await client.auth.getSession();
  currentUser=sess?.session?.user||null;
- sb.auth.onAuthStateChange((_,s)=>{currentUser=s?.user||null;if(!isAdmin()&&route==='admin')route='shop';render();});
+ client.auth.onAuthStateChange((_,s)=>{currentUser=s?.user||null;if(!isAdmin()&&route==='admin')route='shop';render();});
 
- const {data,error}=await sb.from('store_state').select('data').eq('id',STORE_ID).maybeSingle();
- if(!error&&data?.data)S=mergeState(data.data);
- applyTheme();
+ const {data,error}=await client.from('store_state').select('data').eq('id',STORE_ID).maybeSingle();
+ if(!error&&data?.data){S=mergeState(data.data);writeCache();applyTheme();render();}
 
- sb.channel('store_state_rt')
+ client.channel('store_state_rt')
   .on('postgres_changes',{event:'*',schema:'public',table:'store_state',filter:`id=eq.${STORE_ID}`},payload=>{
-   if(payload.new?.data){S=mergeState(payload.new.data);applyTheme();render();}
+   if(payload.new?.data){S=mergeState(payload.new.data);writeCache();applyTheme();render();}
   }).subscribe();
 }
 
 let st;function save(){
+ writeCache();
  clearTimeout(st);
  st=setTimeout(async()=>{
-  const {error}=await sb.from('store_state').upsert({id:STORE_ID,data:S,updated_at:new Date().toISOString()});
+  const client=initSB();if(!client)return;
+  const {error}=await client.from('store_state').upsert({id:STORE_ID,data:S,updated_at:new Date().toISOString()});
   if(error){toast('Save error: '+error.message);console.error(error);}
   else toast(t('saved'));
- },250);
+ },200);
 }
 
 const t=k=>(T[lang][k]??T.th[k]??k);
@@ -281,14 +322,14 @@ const catOf=id=>S.cats.find(c=>c.id===id);
 const money=n=>Number(n||0).toLocaleString('en-US')+' '+S.settings.cur;
 const fmtDate=d=>new Date(d).toLocaleString(lang==='lo'?'lo-LA':'th-TH',{dateStyle:'short',timeStyle:'short'});
 const val=id=>($('#'+id)?.value||'').trim();
-function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2800)}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2600)}
 function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><div class="dlg" role="dialog" aria-modal="true">${html}</div></div>`}
 function closeModal(){$('#modal').innerHTML='';tmp={}}
-function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
+function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)})}
 
 function header(){
  const s=S.settings;
- const logo=s.logo?`<img src="${s.logo}" alt="">`:`<div class="lg">🎮</div>`;
+ const logo=s.logo?`<img src="${s.logo}" alt="" decoding="async">`:`<div class="lg">🎮</div>`;
  const authHtml=currentUser
   ?`<span class="utag" title="${h(currentUser.email)}">👤 ${h(currentUser.email.split('@')[0])}</span><button class="pill" data-act="logout">${t('logout')}</button>`
   :`<button class="pill ac" data-act="authm">${t('login')}</button><button class="pill" data-act="signupm">${t('signup')}</button>`;
@@ -302,6 +343,38 @@ function header(){
   </div></header>`;
 }
 
+function bannerSlides(){
+ const s=S.settings;
+ return [
+  {
+   bg:s.wall||'',
+   logo:s.logo||'',
+   title:lang==='lo'?s.hero_lo:s.hero_th,
+   sub:lang==='lo'?s.sub_lo:s.sub_th,
+   cta1:t('seeAll'),act1:'shop',cta2:t('chat'),act2:'contact',live:true
+  },
+  {
+   bg:'',
+   logo:'',
+   title:t('s1'),
+   sub:t('s1d'),
+   cta1:t('trackT'),act1:'trackm',cta2:t('claimT'),act2:'claimm',live:false,isModal:true
+  }
+ ];
+}
+
+function goSlide(i){
+ const slides=bannerSlides();
+ slideIdx=(i+slides.length)%slides.length;
+ const tr=$('#slidesTrack');if(tr)tr.style.transform=`translateX(-${slideIdx*100}%)`;
+ document.querySelectorAll('.s-dot').forEach((d,idx)=>d.classList.toggle('on',idx===slideIdx));
+}
+
+function startSlideTimer(){
+ clearInterval(slideTimer);
+ slideTimer=setInterval(()=>{if(route==='shop'&&$('#slidesTrack'))goSlide(slideIdx+1);},5500);
+}
+
 function render(){
  applyTheme();
  document.documentElement.lang=lang;
@@ -311,39 +384,90 @@ function render(){
 
 function shopView(){
  const s=S.settings;
- const wall=s.wall?` has" style="--w:url('${s.wall}')`:'';
- const contacts=contactLinks();
+ const slides=bannerSlides();
+ const slidesHtml=slides.map((sl,i)=>`
+  <div class="slide${sl.bg?' has-bg':''}"${sl.bg?` style="background-image:url('${sl.bg}')"`:''}>
+   ${sl.logo?`<img class="slogo" src="${sl.logo}" alt="" decoding="async">`:`<div class="slogo">${i===0?'🎮':'💳'}</div>`}
+   <div>
+    ${i===0?`<h1>${h(sl.title)}</h1>`:`<h2>${h(sl.title)}</h2>`}
+    <p>${h(sl.sub)}</p>
+    <div class="btns">
+     <button class="hb" data-act="${sl.isModal?sl.act1:'scroll'}" data-s="${sl.act1}">${h(sl.cta1)}</button>
+     <button class="hb o" data-act="${sl.isModal?sl.act2:'scroll'}" data-s="${sl.act2}">${h(sl.cta2)}</button>
+     ${sl.live?`<span class="dot-live">${t('online')}</span>`:''}
+    </div>
+   </div>
+  </div>`).join('');
+
  $('#view').innerHTML=`
- <section class="hero${wall}"><div class="wrap">
-  ${s.logo?`<img class="logo" src="${s.logo}" alt="">`:`<div class="logo">🎮</div>`}
-  <div><h1>${h(lang==='lo'?s.hero_lo:s.hero_th)}</h1><p>${h(lang==='lo'?s.sub_lo:s.sub_th)}</p>
-  <div class="btns"><button class="hb" data-act="scroll" data-s="shop">${t('seeAll')}</button><button class="hb o" data-act="scroll" data-s="contact">${t('chat')}</button><span class="dot">${t('online')}</span></div></div></div></section>
  <main class="wrap">
+ <section class="banner-sec">
+  <div class="slider" id="bannerSlider">
+   <div class="slides" id="slidesTrack" style="transform:translateX(-${slideIdx*100}%)">${slidesHtml}</div>
+   <div class="s-nav">${slides.map((_,i)=>`<button class="s-dot${i===slideIdx?' on':''}" data-act="slide" data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>
+  </div>
+ </section>
+
  <section class="sec" id="s-shop"><div class="sh"><h2 id="ttl"></h2><span id="cnt"></span></div>
   <div class="sbox"><span aria-hidden="true">🔍</span><input id="q" type="text" value="${h(q)}" placeholder="${t('search')}" aria-label="${t('search')}"></div>
   <div class="chips" id="chips"></div>
   <div class="tools"><select id="sort" aria-label="sort"><option value="new">${t('newest')}</option><option value="cheap">${t('cheap')}</option><option value="pricey">${t('pricey')}</option></select><button id="soldb" data-act="soldtoggle"></button></div>
   <div class="grid" id="grid"></div></section>
+
  <section class="sec" id="s-svc"><div class="sh"><h2>${t('svcT')}</h2></div><div class="svc">
   <div class="sc"><h3>${t('s1')}</h3><p>${t('s1d')}</p></div>
   <button class="sc" data-act="trackm"><h3>${t('s2')}</h3><p>${t('s2d')}</p></button>
   <button class="sc" data-act="claimm"><h3>${t('s3')}</h3><p>${t('s3d')}</p></button></div></section>
+
  <section class="sec" id="s-how"><div class="sh"><h2>${t('howT')}</h2></div><div class="steps">${[1,2,3].map(i=>`<div class="sc step"><i>${i}</i><h3>${t('h'+i)}</h3><p>${t('h'+i+'d')}</p></div>`).join('')}</div></section>
- <section class="sec" id="s-contact"><div class="sh"><h2>${t('contactT')}</h2></div><div class="links">${contacts||'—'}</div></section>
- <footer>© ${h(s.name)}</footer></main>`;
+ </main>
+
+ <footer class="site-footer" id="s-contact"><div class="wrap">
+  <div class="ft-grid">
+   <div>
+    <div class="ft-brand">${s.logo?`<img src="${s.logo}" alt="" loading="lazy">`:`<div class="lg">🎮</div>`}<div><b>${h(s.name)}</b><div style="font-size:.8rem;color:var(--mut)">${h(lang==='lo'?s.sub_lo:s.sub_th)}</div></div></div>
+    <p class="ft-desc">${h(t('ftAbout'))}</p>
+    <div class="ft-soc">
+     ${s.fb?`<a href="${h(s.fb)}" target="_blank" rel="noopener" title="Facebook">f</a>`:''}
+     ${s.wa?`<a href="https://wa.me/${s.wa.replace(/\D/g,'')}" target="_blank" rel="noopener" title="WhatsApp">WA</a>`:''}
+     ${s.line?`<a href="${h(s.line)}" target="_blank" rel="noopener" title="Line">L</a>`:''}
+    </div>
+   </div>
+   <div class="ft-col">
+    <h4>${t('mainMenu')}</h4>
+    <button data-act="scroll" data-s="shop">${t('shop')}</button>
+    <button data-act="scroll" data-s="svc">${t('svc')}</button>
+    <button data-act="trackm">${t('trackT')}</button>
+    <button data-act="claimm">${t('claimT')}</button>
+   </div>
+   <div class="ft-col">
+    <h4>${t('myAccount')}</h4>
+    ${currentUser?`<button data-act="logout">${t('logout')}</button>`:`<button data-act="authm">${t('login')}</button><button data-act="signupm">${t('signup')}</button>`}
+    <button data-act="scroll" data-s="how">${t('how')}</button>
+   </div>
+   <div class="ft-col">
+    <h4>${t('contactT')}</h4>
+    ${s.phone?`<div class="ft-info"><span class="ft-ico">📞</span><div><small>${t('ftPhone')}</small><a href="tel:${h(s.phone)}">${h(s.phone)}</a></div></div>`:''}
+    ${s.email?`<div class="ft-info"><span class="ft-ico">✉️</span><div><small>${t('ftEmail')}</small><a href="mailto:${h(s.email)}">${h(s.email)}</a></div></div>`:''}
+    <div class="ft-info"><span class="ft-ico">🕒</span><div><small>${t('ftHours')}</small><span>${h(s.hours||t('ftHoursVal'))}</span></div></div>
+   </div>
+  </div>
+  <div class="ft-bot"><span>© 2026 ${h(s.name)} — ${t('rights')}</span><span>${h(s.name)}</span></div>
+ </div></footer>`;
+
  $('#sort').value=sort;
  $('#q').addEventListener('input',e=>{q=e.target.value;list()});
  $('#sort').addEventListener('change',e=>{sort=e.target.value;list()});
- list();
-}
 
-function contactLinks(){
- const s=S.settings,L=[];
- if(s.wa)L.push(`<a href="https://wa.me/${s.wa.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a>`);
- if(s.fb)L.push(`<a href="${h(s.fb)}" target="_blank" rel="noopener">Facebook</a>`);
- if(s.line)L.push(`<a href="${h(s.line)}" target="_blank" rel="noopener">Line</a>`);
- if(s.phone)L.push(`<a href="tel:${h(s.phone)}">${h(s.phone)}</a>`);
- return L.join('');
+ // Swipe support for banner
+ const bs=$('#bannerSlider');
+ if(bs){
+  let sx=0;
+  bs.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  bs.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)goSlide(slideIdx+(dx<0?1:-1));},{passive:true});
+ }
+ startSlideTimer();
+ list();
 }
 
 function list(){
@@ -361,7 +485,7 @@ function list(){
 
 function card(p){
  const n=nm(catOf(p.cat))||'?';
- return `<article class="card ${p.status}"><div class="thumb" ${p.img?`style="background-image:url('${p.img}')"`:''}>${p.img?'':h(n.slice(0,3))}</div>
+ return `<article class="card ${p.status}"><div class="thumb">${p.img?`<img src="${p.img}" alt="${h(p.gid)}" loading="lazy" decoding="async">`:h(n.slice(0,3))}</div>
  <div class="body"><div class="row"><span class="chip">${h(n)}</span><span class="chip lv">Lv. ${h(p.lv)}</span></div><div class="gid">ID ${h(p.gid)}</div>${p.note?`<p class="note">${h(p.note)}</p>`:''}
  <div class="foot"><b>${money(p.price)}</b><button class="btn" data-act="buy" data-id="${p.id}" ${p.status!=='available'?'disabled':''}>${p.status==='available'?t('buy'):t(p.status)}</button></div></div></article>`;
 }
@@ -379,9 +503,10 @@ function authModal(mode='login',afterBuyId='',adminOnly=false){
 }
 
 async function doAuth(mode,buyId,adminOnly){
+ const client=initSB();if(!client)return toast('Supabase loading...');
  const email=val('ae'),password=val('apw');
  if(!email||password.length<6)return toast('Email & password (min 6)');
- const fn=mode==='signup'?sb.auth.signUp({email,password}):sb.auth.signInWithPassword({email,password});
+ const fn=mode==='signup'?client.auth.signUp({email,password}):client.auth.signInWithPassword({email,password});
  const {data,error}=await fn;
  if(error)return toast(error.message);
  currentUser=data.user;closeModal();
@@ -463,12 +588,8 @@ function aTheme(){
    <b>${h(v.name)}</b>
   </button>`).join('');
  $('#ap').innerHTML=`
-  <div class="panel">
-   <b>Presets</b>
-   <div class="theme-grid">${cards}</div>
-  </div>
-  <div class="panel">
-   <b>${h(THEMES.custom.name)}</b>
+  <div class="panel"><b>Presets</b><div class="theme-grid">${cards}</div></div>
+  <div class="panel"><b>${h(THEMES.custom.name)}</b>
    <div class="three">
     <div><label>BG</label><input id="th-bg" type="color" value="${h(c.bg)}"></div>
     <div><label>Card</label><input id="th-card" type="color" value="${h(c.card)}"></div>
@@ -560,14 +681,15 @@ function aSettings(){
  <label>${t('subTh')}</label><input id="sst" type="text" value="${h(s.sub_th)}"><label>${t('subLo')}</label><input id="ssl" type="text" value="${h(s.sub_lo)}">
  <label>${t('cur')}</label><input id="sc" type="text" value="${h(s.cur)}">
  <label>${t('bank')}</label><textarea id="sb">${h(s.bank)}</textarea>
- <div class="two"><div><label>${t('cPhone')}</label><input id="sp" type="text" value="${h(s.phone)}"></div><div><label>${t('cWa')}</label><input id="sw" type="text" value="${h(s.wa)}"></div></div>
+ <div class="two"><div><label>${t('cPhone')}</label><input id="sp" type="text" value="${h(s.phone)}"></div><div><label>${t('cEmail')}</label><input id="se" type="email" value="${h(s.email)}"></div></div>
+ <div class="two"><div><label>${t('cWa')}</label><input id="sw" type="text" value="${h(s.wa)}"></div><div><label>${t('cHours')}</label><input id="shr" type="text" value="${h(s.hours)}"></div></div>
  <div class="two"><div><label>${t('cFb')}</label><input id="sf" type="text" value="${h(s.fb)}"></div><div><label>${t('cLine')}</label><input id="sl" type="text" value="${h(s.line)}"></div></div>
  <div class="acts"><button class="btn" data-act="ssave">${t('save')}</button></div><p class="note" style="margin-top:10px">${t('demo')}</p></div>`;
 }
 
 function ssave(){
  const s=S.settings;
- Object.assign(s,{name:val('sn')||s.name,hero_th:val('sht'),hero_lo:val('shl'),sub_th:val('sst'),sub_lo:val('ssl'),cur:val('sc')||'₭',bank:$('#sb').value,phone:val('sp'),wa:val('sw'),fb:val('sf'),line:val('sl')});
+ Object.assign(s,{name:val('sn')||s.name,hero_th:val('sht'),hero_lo:val('shl'),sub_th:val('sst'),sub_lo:val('ssl'),cur:val('sc')||'₭',bank:$('#sb').value,phone:val('sp'),email:val('se'),wa:val('sw'),hours:val('shr'),fb:val('sf'),line:val('sl')});
  save();render();
 }
 
@@ -594,6 +716,7 @@ document.addEventListener('click',e=>{
    secretTimer=setTimeout(()=>{secretTap=0;},3000);
    if(secretTap>=5){secretTap=0;openAdminGate();}
   },
+  slide:()=>goSlide(Number(d.i)),
   go:()=>{if(d.r==='admin'&&!isAdmin())return openAdminGate();route=d.r;render();scrollTo(0,0)},
   scroll:()=>document.getElementById('s-'+d.s)?.scrollIntoView(),
   lang:()=>{lang=d.l;try{localStorage.setItem('euro-id-lang',lang)}catch(_){}render()},
@@ -602,12 +725,11 @@ document.addEventListener('click',e=>{
   trackm:trackModal,claimm:claimModal,track,sendclaim:sendClaim,
   authm:()=>authModal('login'),signupm:()=>authModal('signup'),
   doauth:()=>doAuth(d.m,d.buy,d.admin==='1'),
-  logout:async()=>{await sb.auth.signOut();currentUser=null;route='shop';render()},
+  logout:async()=>{const c=initSB();if(c)await c.auth.signOut();currentUser=null;route='shop';render()},
   tab:()=>{tab=d.t;render()},
   setpreset:()=>{
    S.theme=S.theme||{preset:'violet',custom:{...THEMES.custom}};
-   S.theme.preset=d.p;
-   applyTheme();save();render();
+   S.theme.preset=d.p;applyTheme();save();render();
   },
   savecustomtheme:()=>{
    const bg=$('#th-bg').value,card=$('#th-card').value,ink=$('#th-ink').value,ac=$('#th-ac').value,ac2=$('#th-ac2').value,rad=$('#th-rad').value;
@@ -633,15 +755,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',async e=>{
  const el=e.target;if(!el.dataset.up||!el.files[0])return;
  const k=el.dataset.up;
- if(k.startsWith('set-')){const key=k.slice(4);S.settings[key]=await readImg(el.files[0],key==='wall'?1600:key==='logo'?400:600);save();render();return}
- const url=await readImg(el.files[0],k==='slip'?900:700);tmp[k]=url;
+ if(k.startsWith('set-')){const key=k.slice(4);S.settings[key]=await readImg(el.files[0],key==='wall'?1400:key==='logo'?360:560);save();render();return}
+ const url=await readImg(el.files[0],k==='slip'?850:680);tmp[k]=url;
  const pv=$('#pv-'+k);if(pv){pv.src=url;pv.hidden=false}
 });
 
-load().then(()=>{
- render();
- if(location.hash==='#admin-euro')openAdminGate();
-});
+load().then(()=>{if(location.hash==='#admin-euro')openAdminGate();});
 </script>
 </body>
 </html>
