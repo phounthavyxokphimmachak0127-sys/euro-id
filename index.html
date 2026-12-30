@@ -6,6 +6,7 @@
 <title>EURO ID GAME</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#1f1b4d;--mut:#6a6794;--card:#fff;--line:#e0e1f7;--a:#6d4be0;--b:#3b66e8;--ok:#12a36b;--warn:#e08a00;--bad:#e5484d;--page:linear-gradient(160deg,#dfe7ff,#e8defc 60%,#ddd8fb);color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--ink:#eeecff;--mut:#aaa8d4;--card:#1b1946;--line:#312f6a;--page:linear-gradient(160deg,#0f0e2b,#17133a);color-scheme:dark}}
@@ -79,7 +80,7 @@ button.sc:hover{border-color:var(--a)}
 .links a{text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));padding:12px 20px;border-radius:14px;font-weight:700}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:32px 0 40px}
 label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 4px}
-input[type=text],input[type=number],input[type=password],input[type=email],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+input[type=text],input[type=email],input[type=number],input[type=password],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 textarea{min-height:90px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:520px){.two{grid-template-columns:1fr}}
@@ -108,264 +109,385 @@ textarea{min-height:90px;resize:vertical}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
 .slip{max-width:150px;border-radius:10px;margin-top:6px;cursor:pointer}
 h4{margin:18px 0 8px}
+.utag{font-size:.82rem;background:#6d4be018;color:var(--a);padding:5px 10px;border-radius:99px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="modal"></div>
 
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+<script>
+const SUPABASE_URL='https://rqsydifjnhfdmwfvbahb.supabase.co';
+const SUPABASE_KEY='sb_publishable_FotxkqnMN1AAAfVBe0jk2Q_AYq0qjPz';
+const ADMIN_EMAIL='phounthavyxokphimmachak0127@gmail.com';
+const STORE_ID='euro-id-game';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL = 'https://rqsydifjnhfdmwfvbahb.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_FotxkqnMN1AAAfVBe0jk2Q_AYq0qjPz';
-const DOC_ID = 'euro-id-game';
-
-const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-const T = {
-  th:{shop:'หน้าร้าน',svc:'บริการ',how:'วิธีซื้อ',contact:'ติดต่อ',admin:'หลังบ้าน',online:'เรียลไทม์',seeAll:'ดูไอดีทั้งหมด',chat:'ทักแอดมิน',
-    ready:'ไอดีพร้อมขาย',readyN:'ไอดีพร้อมขาย',search:'ค้นหาไอดี หรือชื่อเกม',allGames:'ทุกเกม',newest:'ไอดีล่าสุด',cheap:'ราคาถูกสุด',pricey:'ราคาแพงสุด',soldBtn:'ไอดีที่ขายแล้ว',soldTitle:'ไอดีที่ขายแล้ว',empty:'ยังไม่มีรายการ',
-    available:'ยังว่าง',reserved:'รอตรวจสอบ',sold:'ขายแล้ว',buy:'สั่งซื้อ',
-    svcT:'บริการของร้าน',s1:'ชำระผ่าน QR / แอปธนาคาร',s1d:'สแกน QR จ่ายง่าย แล้วแนบสลิปในหน้าสั่งซื้อ',s2:'ตรวจสอบออเดอร์',s2d:'ดูสถานะและรับข้อมูลไอดีหลังชำระเงิน',s3:'แจ้งเคลมหลังซื้อ',s3d:'มีการรับประกันหลังการซื้อขาย แจ้งปัญหาได้ที่นี่',
-    howT:'วิธีซื้อ',h1:'เลือกไอดี',h1d:'ดูเลเวลและราคา แล้วกดสั่งซื้อ',h2:'โอนเงิน',h2d:'โอนตามบัญชีหรือสแกน QR แนบสลิป',h3:'รับไอดี',h3d:'แอดมินตรวจสอบ แล้วส่งข้อมูลไอดีให้ในเมนู "ตรวจสอบออเดอร์"',
-    contactT:'ติดต่อเรา',orderT:'สั่งซื้อไอดี',yName:'ชื่อของคุณ',yContact:'เบอร์โทร / WhatsApp',payT:'ชำระเงิน',slip:'แนบสลิปโอนเงิน',cancel:'ยกเลิก',confirmOrder:'ยืนยันสั่งซื้อ',noPay:'ร้านยังไม่ได้ตั้งค่าช่องทางชำระเงิน ติดต่อแอดมิน',
-    needInfo:'กรอกชื่อและเบอร์ติดต่อให้ครบ',orderOk:'บันทึกแล้ว (โหมดแอดมิน)',keepNo:'จดเลขนี้ไว้',trackT:'ตรวจสอบออเดอร์',orderNo:'เลขออเดอร์ / เลขเคลม',phone:'เบอร์ที่ใช้สั่งซื้อ',check:'ตรวจสอบ',notFound:'ไม่พบข้อมูล',delivered:'ข้อมูลไอดีของคุณ',waitAdmin:'รอแอดมินตรวจสอบ',
-    claimT:'แจ้งเคลม',reason:'เหตุผล',detail:'รายละเอียด',sendClaim:'ส่งเรื่องเคลม',claimOk:'ส่งเรื่องเคลมแล้ว',claimNeed:'กรอกข้อมูลให้ครบ',orderBad:'ไม่พบออเดอร์ที่ยืนยันแล้ว',
-    pending:'รอตรวจสอบ',confirmed:'ยืนยันแล้ว',cancelled:'ยกเลิก',open:'รอดำเนินการ',progress:'กำลังตรวจสอบ',resolved:'แก้ไขแล้ว',reply:'ข้อความจากแอดมิน',
-    login:'เข้าสู่ระบบแอดมิน (Supabase)',email:'อีเมลแอดมิน',pass:'รหัสผ่าน',enter:'เข้าสู่ระบบ',authFail:'เข้าสู่ระบบไม่สำเร็จ',logout:'ออกจากระบบ',
-    prods:'ไอดีเกม',cats:'หมวดหมู่',orders:'ออเดอร์',claims:'เคลม',settings:'ตั้งค่าร้าน',
-    add:'เพิ่ม',addId:'เพิ่มไอดี',addBulk:'เพิ่มหลายไอดีพร้อมกัน',edit:'แก้ไข',del:'ลบ',save:'บันทึก',saved:'บันทึกเรียลไทม์แล้ว',confirmDel:'ยืนยันการลบ?',
-    category:'หมวดเกม',accId:'ไอดีเกม',level:'เลเวล',price:'ราคา',status:'สถานะ',note:'รายละเอียดเพิ่มเติม',image:'รูปภาพ',deliver:'ข้อมูลที่ส่งให้ลูกค้า (ล็อกอิน/รหัส)',
-    bulkHelp:'พิมพ์ 1 ไอดีต่อ 1 บรรทัด: ไอดี, เลเวล, ราคา',defPrice:'ราคาเริ่มต้น',bulkOk:'เพิ่มแล้ว',nameTh:'ชื่อภาษาไทย',nameLo:'ชื่อภาษาลาว',reasons:'หมวดหมู่เคลม',catsGame:'หมวดเกม',
-    shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'วอลเปเปอร์หัวเว็บ',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
-    cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cLine:'Line (ลิงก์)',markSold:'ยืนยันชำระแล้ว',cancelOrder:'ยกเลิกออเดอร์',customer:'ลูกค้า',demo:'Supabase Realtime',back:'กลับหน้าร้าน'},
-  lo:{shop:'ໜ້າຮ້ານ',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮຽວໄທມ໌',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',
-    ready:'ໄອດີພ້ອມຂາຍ',readyN:'ໄອດີພ້ອມຂາຍ',search:'ຄົ້ນຫາໄອດີ ຫຼື ຊື່ເກມ',allGames:'ທຸກເກມ',newest:'ໄອດີຫຼ້າສຸດ',cheap:'ລາຄາຖືກສຸດ',pricey:'ລາຄາແພງສຸດ',soldBtn:'ໄອດີທີ່ຂາຍແລ້ວ',soldTitle:'ໄອດີທີ່ຂາຍແລ້ວ',empty:'ຍັງບໍ່ມີລາຍການ',
-    available:'ຍັງວ່າງ',reserved:'ລໍຖ້າກວດສອບ',sold:'ຂາຍແລ້ວ',buy:'ສັ່ງຊື້',
-    svcT:'ບໍລິການຂອງຮ້ານ',s1:'ຊຳລະຜ່ານ QR / ແອັບທະນາຄານ',s1d:'ສະແກນ QR ຈ່າຍງ່າຍ ແລ້ວແນບສະລິບໃນໜ້າສັ່ງຊື້',s2:'ກວດສອບອໍເດີ',s2d:'ເບິ່ງສະຖານະ ແລະ ຮັບຂໍ້ມູນໄອດີຫຼັງຊຳລະເງິນ',s3:'ແຈ້ງເຄລມຫຼັງຊື້',s3d:'ມີການຮັບປະກັນຫຼັງການຊື້ຂາຍ ແຈ້ງບັນຫາໄດ້ບ່ອນນີ້',
-    howT:'ວິທີຊື້',h1:'ເລືອກໄອດີ',h1d:'ເບິ່ງເລເວນ ແລະ ລາຄາ ແລ້ວກົດສັ່ງຊື້',h2:'ໂອນເງິນ',h2d:'ໂອນຕາມບັນຊີ ຫຼື ສະແກນ QR ແນບສະລິບ',h3:'ຮັບໄອດີ',h3d:'ແອດມິນກວດສອບ ແລ້ວສົ່ງຂໍ້ມູນໄອດີໃຫ້ໃນເມນູ "ກວດສອບອໍເດີ"',
-    contactT:'ຕິດຕໍ່ພວກເຮົາ',orderT:'ສັ່ງຊື້ໄອດີ',yName:'ຊື່ຂອງທ່ານ',yContact:'ເບີໂທ / WhatsApp',payT:'ຊຳລະເງິນ',slip:'ແນບສະລິບໂອນເງິນ',cancel:'ຍົກເລີກ',confirmOrder:'ຢືນຢັນສັ່ງຊື້',noPay:'ຍັງບໍ່ໄດ້ຕັ້ງຄ່າຊ່ອງທາງຊຳລະເງິນ',
-    needInfo:'ກະລຸນາໃສ່ຊື່ ແລະ ເບີຕິດຕໍ່',orderOk:'ບັນທຶກແລ້ວ',keepNo:'ຈົດເລກນີ້ໄວ້',trackT:'ກວດສອບອໍເດີ',orderNo:'ເລກອໍເດີ / ເລກເຄລມ',phone:'ເບີທີ່ໃຊ້ສັ່ງຊື້',check:'ກວດສອບ',notFound:'ບໍ່ພົບຂໍ້ມູນ',delivered:'ຂໍ້ມູນໄອດີຂອງທ່ານ',waitAdmin:'ລໍຖ້າແອດມິນກວດສອບ',
-    claimT:'ແຈ້ງເຄລມ',reason:'ເຫດຜົນ',detail:'ລາຍລະອຽດ',sendClaim:'ສົ່ງເລື່ອງເຄລມ',claimOk:'ສົ່ງເລື່ອງເຄລມແລ້ວ',claimNeed:'ໃສ່ຂໍ້ມູນໃຫ້ຄົບ',orderBad:'ບໍ່ພົບອໍເດີທີ່ຢືນຢັນແລ້ວ',
-    pending:'ລໍຖ້າກວດສອບ',confirmed:'ຢືນຢັນແລ້ວ',cancelled:'ຍົກເລີກ',open:'ລໍຖ້າດຳເນີນການ',progress:'ກຳລັງກວດສອບ',resolved:'ແກ້ໄຂແລ້ວ',reply:'ຂໍ້ຄວາມຈາກແອດມິນ',
-    login:'ເຂົ້າສູ່ລະບົບແອດມິນ',email:'ອີເມວແອດມິນ',pass:'ລະຫັດຜ່ານ',enter:'ເຂົ້າສູ່ລະບົບ',authFail:'ເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ',logout:'ອອກຈາກລະບົບ',
-    prods:'ໄອດີເກມ',cats:'ໝວດໝູ່',orders:'ອໍເດີ',claims:'ເຄລມ',settings:'ຕັ້ງຄ່າຮ້ານ',
-    add:'ເພີ່ມ',addId:'ເພີ່ມໄອດີ',addBulk:'ເພີ່ມຫຼາຍໄອດີພ້ອມກັນ',edit:'ແກ້ໄຂ',del:'ລຶບ',save:'ບັນທຶກ',saved:'ບັນທຶກຮຽວໄທມ໌ແລ້ວ',confirmDel:'ຢືນຢັນການລຶບ?',
-    category:'ໝວດເກມ',accId:'ໄອດີເກມ',level:'ເລເວນ',price:'ລາຄາ',status:'ສະຖານະ',note:'ລາຍລະອຽດເພີ່ມເຕີມ',image:'ຮູບພາບ',deliver:'ຂໍ້ມູນທີ່ສົ່ງໃຫ້ລູກຄ້າ (ລັອກອິນ/ລະຫັດ)',
-    bulkHelp:'1 ໄອດີຕໍ່ 1 ແຖວ: ໄອດີ, ເລເວນ, ລາຄາ',defPrice:'ລາຄາເລີ່ມຕົ້ນ',bulkOk:'ເພີ່ມແລ້ວ',nameTh:'ຊື່ພາສາໄທ',nameLo:'ຊື່ພາສາລາວ',reasons:'ໝວດໝູ່ເຄລມ',catsGame:'ໝວດເກມ',
-    shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',wall:'ພາບພື້ນຫຼັງຫົວເວັບ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',qr:'QR ຮັບເງິນ',
-    cPhone:'ເບີໂທ',cWa:'WhatsApp (ເບີ)',cFb:'Facebook (ລິ້ງ)',cLine:'Line (ລິ້ງ)',markSold:'ຢືນຢັນຊຳລະແລ້ວ',cancelOrder:'ຍົກເລີກອໍເດີ',customer:'ລູກຄ້າ',demo:'Supabase Realtime',back:'ກັບໜ້າຮ້ານ'}
+const T={
+th:{shop:'หน้าร้าน',svc:'บริการ',how:'วิธีซื้อ',contact:'ติดต่อ',admin:'หลังบ้าน',online:'ร้านออนไลน์',seeAll:'ดูไอดีทั้งหมด',chat:'ทักแอดมิน',
+ready:'ไอดีพร้อมขาย',readyN:'ไอดีพร้อมขาย',search:'ค้นหาไอดี หรือชื่อเกม',allGames:'ทุกเกม',newest:'ไอดีล่าสุด',cheap:'ราคาถูกสุด',pricey:'ราคาแพงสุด',soldBtn:'ไอดีที่ขายแล้ว',soldTitle:'ไอดีที่ขายแล้ว',empty:'ยังไม่มีรายการ',
+available:'ยังว่าง',reserved:'รอตรวจสอบ',sold:'ขายแล้ว',buy:'สั่งซื้อ',
+svcT:'บริการของร้าน',s1:'ชำระผ่าน QR / แอปธนาคาร',s1d:'สแกน QR จ่ายง่าย แล้วแนบสลิปในหน้าสั่งซื้อ',s2:'ตรวจสอบออเดอร์',s2d:'ดูสถานะและรับข้อมูลไอดีหลังชำระเงิน',s3:'แจ้งเคลมหลังซื้อ',s3d:'มีการรับประกันหลังการซื้อขาย แจ้งปัญหาได้ที่นี่',
+howT:'วิธีซื้อ',h1:'เลือกไอดี',h1d:'ดูเลเวลและราคา แล้วกดสั่งซื้อ',h2:'โอนเงิน',h2d:'โอนตามบัญชีหรือสแกน QR แนบสลิป',h3:'รับไอดี',h3d:'แอดมินตรวจสอบ แล้วส่งข้อมูลไอดีให้ในเมนู "ตรวจสอบออเดอร์"',
+contactT:'ติดต่อเรา',
+orderT:'สั่งซื้อไอดี',yName:'ชื่อของคุณ',yContact:'เบอร์โทร / WhatsApp',payT:'ชำระเงิน',slip:'แนบสลิปโอนเงิน',cancel:'ยกเลิก',confirmOrder:'ยืนยันสั่งซื้อ',noPay:'ร้านยังไม่ได้ตั้งค่าช่องทางชำระเงิน ติดต่อแอดมิน',
+needInfo:'กรอกชื่อและเบอร์ติดต่อให้ครบ',orderOk:'สั่งซื้อแล้ว! เลขออเดอร์ของคุณคือ',keepNo:'จดเลขนี้ไว้เพื่อตรวจสถานะ',
+trackT:'ตรวจสอบออเดอร์',orderNo:'เลขออเดอร์ / เลขเคลม',phone:'เบอร์ที่ใช้สั่งซื้อ',check:'ตรวจสอบ',notFound:'ไม่พบข้อมูล ตรวจเลขและเบอร์อีกครั้ง',delivered:'ข้อมูลไอดีของคุณ',waitAdmin:'แอดมินกำลังตรวจสอบการชำระเงิน',
+claimT:'แจ้งเคลม',reason:'เหตุผล',detail:'รายละเอียด',sendClaim:'ส่งเรื่องเคลม',claimOk:'ส่งเรื่องเคลมแล้ว เลขเคลมคือ',claimNeed:'กรอกเลขออเดอร์ เบอร์ และรายละเอียด',orderBad:'เลขออเดอร์หรือเบอร์ไม่ตรง (เคลมได้เฉพาะออเดอร์ที่ยืนยันแล้ว)',
+pending:'รอตรวจสอบ',confirmed:'ยืนยันแล้ว',cancelled:'ยกเลิก',open:'รอดำเนินการ',progress:'กำลังตรวจสอบ',resolved:'แก้ไขแล้ว',reply:'ข้อความจากแอดมิน',
+login:'เข้าสู่ระบบ',signup:'สมัครสมาชิก',email:'อีเมล',pass:'รหัสผ่าน',enter:'เข้าสู่ระบบ',wrongPass:'อีเมลหรือรหัสผ่านไม่ถูกต้อง',logout:'ออกจากระบบ',needAuth:'กรุณาเข้าสู่ระบบก่อนสั่งซื้อ',
+prods:'ไอดีเกม',cats:'หมวดหมู่',orders:'ออเดอร์',claims:'เคลม',settings:'ตั้งค่าร้าน',
+add:'เพิ่ม',addId:'เพิ่มไอดี',addBulk:'เพิ่มหลายไอดีพร้อมกัน',edit:'แก้ไข',del:'ลบ',save:'บันทึก',saved:'บันทึกแล้ว',confirmDel:'ยืนยันการลบ?',
+category:'หมวดเกม',accId:'ไอดีเกม',level:'เลเวล',price:'ราคา',status:'สถานะ',note:'รายละเอียดเพิ่มเติม',image:'รูปภาพ',deliver:'ข้อมูลที่ส่งให้ลูกค้า (ล็อกอิน/รหัส)',
+bulkHelp:'พิมพ์ 1 ไอดีต่อ 1 บรรทัด รูปแบบ: ไอดี, เลเวล, ราคา (ราคาเว้นได้)',defPrice:'ราคาเริ่มต้น',bulkOk:'เพิ่มแล้ว',
+nameTh:'ชื่อภาษาไทย',nameLo:'ชื่อภาษาลาว',reasons:'หมวดหมู่เคลม',catsGame:'หมวดเกม',
+shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'วอลเปเปอร์หัวเว็บ',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
+cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cLine:'Line (ลิงก์)',
+markSold:'ยืนยันชำระแล้ว',cancelOrder:'ยกเลิกออเดอร์',customer:'ลูกค้า',demo:'เชื่อมต่อ Supabase Realtime แล้ว',back:'กลับหน้าร้าน'},
+lo:{shop:'ໜ້າຮ້ານ',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮ້ານອອນລາຍ',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',
+ready:'ໄອດີພ້ອມຂາຍ',readyN:'ໄອດີພ້ອມຂາຍ',search:'ຄົ້ນຫາໄອດີ ຫຼື ຊື່ເກມ',allGames:'ທຸກເກມ',newest:'ໄອດີຫຼ້າສຸດ',cheap:'ລາຄາຖືກສຸດ',pricey:'ລາຄາແພງສຸດ',soldBtn:'ໄອດີທີ່ຂາຍແລ້ວ',soldTitle:'ໄອດີທີ່ຂາຍແລ້ວ',empty:'ຍັງບໍ່ມີລາຍການ',
+available:'ຍັງວ່າງ',reserved:'ລໍຖ້າກວດສອບ',sold:'ຂາຍແລ້ວ',buy:'ສັ່ງຊື້',
+svcT:'ບໍລິການຂອງຮ້ານ',s1:'ຊຳລະຜ່ານ QR / ແອັບທະນາຄານ',s1d:'ສະແກນ QR ຈ່າຍງ່າຍ ແລ້ວແນບສະລິບໃນໜ້າສັ່ງຊື້',s2:'ກວດສອບອໍເດີ',s2d:'ເບິ່ງສະຖານະ ແລະ ຮັບຂໍ້ມູນໄອດີຫຼັງຊຳລະເງິນ',s3:'ແຈ້ງເຄລມຫຼັງຊື້',s3d:'ມີການຮັບປະກັນຫຼັງການຊື້ຂາຍ ແຈ້ງບັນຫາໄດ້ບ່ອນນີ້',
+howT:'ວິທີຊື້',h1:'ເລືອກໄອດີ',h1d:'ເບິ່ງເລເວນ ແລະ ລາຄາ ແລ້ວກົດສັ່ງຊື້',h2:'ໂອນເງິນ',h2d:'ໂອນຕາມບັນຊີ ຫຼື ສະແກນ QR ແນບສະລິບ',h3:'ຮັບໄອດີ',h3d:'ແອດມິນກວດສອບ ແລ້ວສົ່ງຂໍ້ມູນໄອດີໃຫ້ໃນເມນູ "ກວດສອບອໍເດີ"',
+contactT:'ຕິດຕໍ່ພວກເຮົາ',
+orderT:'ສັ່ງຊື້ໄອດີ',yName:'ຊື່ຂອງທ່ານ',yContact:'ເບີໂທ / WhatsApp',payT:'ຊຳລະເງິນ',slip:'ແນບສະລິບໂອນເງິນ',cancel:'ຍົກເລີກ',confirmOrder:'ຢືນຢັນສັ່ງຊື້',noPay:'ຮ້ານຍັງບໍ່ໄດ້ຕັ້ງຄ່າຊ່ອງທາງຊຳລະເງິນ ຕິດຕໍ່ແອດມິນ',
+needInfo:'ກະລຸນາໃສ່ຊື່ ແລະ ເບີຕິດຕໍ່ໃຫ້ຄົບ',orderOk:'ສັ່ງຊື້ແລ້ວ! ເລກອໍເດີຂອງທ່ານແມ່ນ',keepNo:'ຈົດເລກນີ້ໄວ້ເພື່ອກວດສະຖານະ',
+trackT:'ກວດສອບອໍເດີ',orderNo:'ເລກອໍເດີ / ເລກເຄລມ',phone:'ເບີທີ່ໃສ່ສັ່ງຊື້',check:'ກວດສອບ',notFound:'ບໍ່ພົບຂໍ້ມູນ ກວດເລກ ແລະ ເບີອີກຄັ້ງ',delivered:'ຂໍ້ມູນໄອດີຂອງທ່ານ',waitAdmin:'ແອດມິນກຳລັງກວດສອບການຊຳລະເງິນ',
+claimT:'ແຈ້ງເຄລມ',reason:'ເຫດຜົນ',detail:'ລາຍລະອຽດ',sendClaim:'ສົ່ງເລື່ອງເຄລມ',claimOk:'ສົ່ງເລື່ອງເຄລມແລ້ວ ເລກເຄລມແມ່ນ',claimNeed:'ໃສ່ເລກອໍເດີ ເບີ ແລະ ລາຍລະອຽດ',orderBad:'ເລກອໍເດີ ຫຼື ເບີບໍ່ຕົງກັນ (ເຄລມໄດ້ສະເພາະອໍເດີທີ່ຢືນຢັນແລ້ວ)',
+pending:'ລໍຖ້າກວດສອບ',confirmed:'ຢືນຢັນແລ້ວ',cancelled:'ຍົກເລີກ',open:'ລໍຖ້າດຳເນີນການ',progress:'ກຳລັງກວດສອບ',resolved:'ແກ້ໄຂແລ້ວ',reply:'ຂໍ້ຄວາມຈາກແອດມິນ',
+login:'ເຂົ້າສູ່ລະບົບ',signup:'ສະໝັກສະມາຊິກ',email:'ອີເມວ',pass:'ລະຫັດຜ່ານ',enter:'ເຂົ້າສູ່ລະບົບ',wrongPass:'ອີເມວ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ',logout:'ອອກຈາກລະບົບ',needAuth:'ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນສັ່ງຊື້',
+prods:'ໄອດີເກມ',cats:'ໝວດໝູ່',orders:'ອໍເດີ',claims:'ເຄລມ',settings:'ຕັ້ງຄ່າຮ້ານ',
+add:'ເພີ່ມ',addId:'ເພີ່ມໄອດີ',addBulk:'ເພີ່ມຫຼາຍໄອດີພ້ອມກັນ',edit:'ແກ້ໄຂ',del:'ລຶບ',save:'ບັນທຶກ',saved:'ບັນທຶກແລ້ວ',confirmDel:'ຢືນຢັນການລຶບ?',
+category:'ໝວດເກມ',accId:'ໄອດີເກມ',level:'ເລເວນ',price:'ລາຄາ',status:'ສະຖານະ',note:'ລາຍລະອຽດເພີ່ມເຕີມ',image:'ຮູບພາບ',deliver:'ຂໍ້ມູນທີ່ສົ່ງໃຫ້ລູກຄ້າ (ລັອກອິນ/ລະຫັດ)',
+bulkHelp:'ພິມ 1 ໄອດີຕໍ່ 1 ແຖວ ຮູບແບບ: ໄອດີ, ເລເວນ, ລາຄາ (ລາຄາເວັ້ນໄດ້)',defPrice:'ລາຄາເລີ່ມຕົ້ນ',bulkOk:'ເພີ່ມແລ້ວ',
+nameTh:'ຊື່ພາສາໄທ',nameLo:'ຊື່ພາສາລາວ',reasons:'ໝວດໝູ່ເຄລມ',catsGame:'ໝວດເກມ',
+shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',wall:'ພາບພື້ນຫຼັງຫົວເວັບ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',qr:'QR ຮັບເງິນ',
+cPhone:'ເບີໂທ',cWa:'WhatsApp (ເບີ)',cFb:'Facebook (ລິ້ງ)',cLine:'Line (ລິ້ງ)',
+markSold:'ຢືນຢັນຊຳລະແລ້ວ',cancelOrder:'ຍົກເລີກອໍເດີ',customer:'ລູກຄ້າ',demo:'ເຊື່ອມຕໍ່ Supabase Realtime ແລ້ວ',back:'ກັບໜ້າຮ້ານ'}
 };
 
-const DEF = () => ({
-  settings:{name:'EURO ID GAME',hero_th:'ไอดีเกมคุณภาพ สั่งซื้อได้ทันที',hero_lo:'ໄອດີເກມຄຸນນະພາບ ສັ່ງຊື້ໄດ້ທັນທີ',sub_th:'ไอดีพร้อมส่งทันที ราคาถูก ทักสอบถามได้เลย',sub_lo:'ໄອດີພ້ອມສົ່ງທັນທີ ລາຄາຖືກ ທັກຖາມໄດ້ເລີຍ',logo:'',wall:'',cur:'₭',phone:'02095206558',wa:'2095206558',fb:'https://www.facebook.com/share/1FAUF6Q2eq/?mibextid=wwXIfr',line:'https://line.me/ti/p/a7yj-YxaGW',bank:'BCEL One: 010120000240073001\nName: LAMPHOUN PHIMMACHAK',qr:''},
-  cats:[{id:'c1',th:'Free Fire',lo:'Free Fire'}],
-  reasons:[{id:'r1',th:'เข้าสู่ระบบไม่ได้',lo:'ເຂົ້າສູ່ລະບົບບໍ່ໄດ້'},{id:'r2',th:'ข้อมูลไอดีไม่ตรง',lo:'ຂໍ້ມູນໄອດີບໍ່ຕົງ'},{id:'r3',th:'ไอดีถูกแบน',lo:'ໄອດີຖືກແບນ'}],
-  prods:[],orders:[],claims:[],seq:{o:1,c:1,p:1,k:10}
+const DEF=()=>({
+ settings:{
+  name:'Lamphoun Shop',
+  hero_th:'ไอดีเกมคุณภาพ สั่งซื้อได้ทันที',
+  hero_lo:'ໄອດີເກມຄຸນນະພາບ ສັ່ງຊື້ໄດ້ທັນທີ',
+  sub_th:'ไอดีพร้อมส่งทันที ราคาถูก ทักสอบถามได้เลย',
+  sub_lo:'ໄອດີພ້ອມສົ່ງທັນທີ ລາຄາຖືກ ທັກຖາມໄດ້ເລີຍ',
+  logo:'',wall:'',cur:'₭',
+  phone:'02095206558',wa:'2095206558',
+  fb:'https://www.facebook.com/share/1FAUF6Q2eq/?mibextid=wwXIfr',
+  line:'https://line.me/ti/p/a7yj-YxaGW',
+  bank:'BCEL One: 010120000240073001\nName: LAMPHOUN PHIMMACHAK',
+  qr:''
+ },
+ cats:[{id:'c1',th:'Free Fire',lo:'Free Fire'}],
+ reasons:[{id:'r1',th:'เข้าสู่ระบบไม่ได้',lo:'ເຂົ້າສູ່ລະບົບບໍ່ໄດ້'},{id:'r2',th:'ข้อมูลไอดีไม่ตรง',lo:'ຂໍ້ມູນໄອດີບໍ່ຕົງ'},{id:'r3',th:'ไอดีถูกแบน',lo:'ໄອດີຖືກແບນ'}],
+ prods:[],orders:[],claims:[],seq:{o:1,c:1,p:1,k:10}
 });
 
-let S = DEF(), lang = 'lo', route = 'shop', tab = 'prods', filter = 'all', q = '', sort = 'new', showSold = false, user = null, tmp = {};
-const t = k => (T[lang][k] ?? T.th[k] ?? k);
-const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $ = s => document.querySelector(s);
-const nm = o => o ? (o[lang] || o.th || '') : '';
-const catOf = id => S.cats.find(c => c.id === id);
-const money = n => Number(n || 0).toLocaleString('en-US') + ' ' + S.settings.cur;
-const fmtDate = d => new Date(d).toLocaleString(lang === 'lo' ? 'lo-LA' : 'th-TH', {dateStyle:'short',timeStyle:'short'});
-const val = id => ($(`#${id}`)?.value || '').trim();
-function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2400)}
-function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><div class="dlg" role="dialog" aria-modal="true">${html}</div></div>`}
-function closeModal(){$('#modal').innerHTML='';tmp={}}
-function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(file)})}
+let S=DEF(),lang='lo',route='shop',tab='prods',filter='all',q='',sort='new',showSold=false,currentUser=null,tmp={};
+const isAdmin=()=>currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
 
-async function loadState(){
-  const { data, error } = await sb.from('store_state').select('data').eq('id', DOC_ID).maybeSingle();
-  if (!error && data?.data) S = Object.assign(DEF(), data.data);
+function mergeState(d){
+ const def=DEF();
+ return {...def,...d,settings:{...def.settings,...(d?.settings||{})},seq:{...def.seq,...(d?.seq||{})},cats:d?.cats||def.cats,reasons:d?.reasons||def.reasons,prods:d?.prods||[],orders:d?.orders||[],claims:d?.claims||[]};
 }
-async function saveState(){
-  if (!user) return toast(t('authFail'));
-  const { error } = await sb.from('store_state').upsert({ id: DOC_ID, data: S, updated_at: new Date().toISOString() });
-  if (error) return toast('Save error');
-  toast(t('saved'));
-}
-function subscribeRealtime(){
-  sb.channel('store-live').on('postgres_changes', { event:'*', schema:'public', table:'store_state', filter:`id=eq.${DOC_ID}` }, payload => {
-    const next = payload.new?.data;
-    if (!next) return;
-    S = Object.assign(DEF(), next);
-    if (route === 'admin' && user) adminView(); else list();
+
+async function load(){
+ try{const ll=localStorage.getItem('euro-id-lang');if(ll)lang=ll;}catch(_){}
+ const {data:sess}=await sb.auth.getSession();
+ currentUser=sess?.session?.user||null;
+ sb.auth.onAuthStateChange((_,s)=>{currentUser=s?.user||null;if(!isAdmin()&&route==='admin')route='shop';render();});
+
+ const {data,error}=await sb.from('store_state').select('data').eq('id',STORE_ID).maybeSingle();
+ if(!error&&data?.data)S=mergeState(data.data);
+
+ sb.channel('store_state_rt')
+  .on('postgres_changes',{event:'*',schema:'public',table:'store_state',filter:`id=eq.${STORE_ID}`},payload=>{
+   if(payload.new?.data){S=mergeState(payload.new.data);render();}
   }).subscribe();
 }
 
+let st;function save(){
+ clearTimeout(st);
+ st=setTimeout(async()=>{
+  const {error}=await sb.from('store_state').upsert({id:STORE_ID,data:S,updated_at:new Date().toISOString()});
+  if(error){toast('Save error: '+error.message);console.error(error);}
+  else toast(t('saved'));
+ },250);
+}
+
+const t=k=>(T[lang][k]??T.th[k]??k);
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const nm=o=>o?(o[lang]||o.th||''):'';
+const catOf=id=>S.cats.find(c=>c.id===id);
+const money=n=>Number(n||0).toLocaleString('en-US')+' '+S.settings.cur;
+const fmtDate=d=>new Date(d).toLocaleString(lang==='lo'?'lo-LA':'th-TH',{dateStyle:'short',timeStyle:'short'});
+const val=id=>($('#'+id)?.value||'').trim();
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2800)}
+function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><div class="dlg" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){$('#modal').innerHTML='';tmp={}}
+function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)})}
+
 function header(){
-  const s = S.settings;
-  const logo = s.logo ? `<img src="${s.logo}" alt="">` : `<div class="lg">🎮</div>`;
-  const items = route === 'admin'
-    ? `<button data-act="go" data-r="shop">${t('back')}</button><button class="on">⚙️ ${t('admin')}</button>`
-    : ['shop','svc','how','contact'].map(x=>`<button data-act="scroll" data-s="${x}">${t(x)}</button>`).join('') + `<button data-act="go" data-r="admin">⚙️ ${t('admin')}</button>`;
-  return `<header class="top"><div class="wrap"><div class="brand">${logo}<span>${h(s.name)}</span></div><nav>${items}<div class="lang"><button class="${lang==='lo'?'on':''}" data-act="lang" data-l="lo">ລາວ</button><button class="${lang==='th'?'on':''}" data-act="lang" data-l="th">ไทย</button></div></nav></div></header>`;
+ const s=S.settings;
+ const logo=s.logo?`<img src="${s.logo}" alt="">`:`<div class="lg">🎮</div>`;
+ const authBtn=currentUser
+  ?`<span class="utag" title="${h(currentUser.email)}">👤 ${h(currentUser.email.split('@')[0])}</span><button data-act="logout">${t('logout')}</button>`
+  :`<button data-act="authm">${t('login')}</button>`;
+ const items=route==='admin'
+  ?`<button data-act="go" data-r="shop">${t('back')}</button><button class="on">⚙️ ${t('admin')}</button>${authBtn}`
+  :['shop','svc','how','contact'].map(x=>`<button data-act="scroll" data-s="${x}">${t(x)}</button>`).join('')+`<button data-act="go" data-r="admin">⚙️ ${t('admin')}</button>${authBtn}`;
+ return `<header class="top"><div class="wrap"><div class="brand">${logo}<span>${h(s.name)}</span></div><nav>${items}<div class="lang"><button class="${lang==='lo'?'on':''}" data-act="lang" data-l="lo">ລາວ</button><button class="${lang==='th'?'on':''}" data-act="lang" data-l="th">ไทย</button></div></nav></div></header>`;
 }
 function render(){
-  document.documentElement.lang = lang;
-  $('#app').innerHTML = header() + '<div id="view"></div>';
-  if (route === 'admin' && user) adminView(); else { route = 'shop'; shopView(); }
+ document.documentElement.lang=lang;
+ $('#app').innerHTML=header()+'<div id="view"></div>';
+ if(route==='admin'&&isAdmin())adminView();else{route='shop';shopView()}
 }
+
 function shopView(){
-  const s = S.settings, wall = s.wall ? ` has" style="--w:url('${s.wall}')` : '';
-  const contacts = [s.wa&&`<a href="https://wa.me/${s.wa.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a>`, s.fb&&`<a href="${h(s.fb)}" target="_blank" rel="noopener">Facebook</a>`, s.line&&`<a href="${h(s.line)}" target="_blank" rel="noopener">Line</a>`, s.phone&&`<a href="tel:${h(s.phone)}">${h(s.phone)}</a>`].filter(Boolean).join('');
-  $('#view').innerHTML = `<section class="hero${wall}"><div class="wrap">
-    ${s.logo?`<img class="logo" src="${s.logo}" alt="">`:`<div class="logo">🎮</div>`}
-    <div><h1>${h(lang==='lo'?s.hero_lo:s.hero_th)}</h1><p>${h(lang==='lo'?s.sub_lo:s.sub_th)}</p>
-    <div class="btns"><button class="hb" data-act="scroll" data-s="shop">${t('seeAll')}</button><button class="hb o" data-act="scroll" data-s="contact">${t('chat')}</button><span class="dot">${t('online')}</span></div></div></div></section>
-    <main class="wrap"><section class="sec" id="s-shop"><div class="sh"><h2 id="ttl"></h2><span id="cnt"></span></div>
-    <div class="sbox"><span aria-hidden="true">🔍</span><input id="q" type="text" value="${h(q)}" placeholder="${t('search')}"></div>
-    <div class="chips" id="chips"></div>
-    <div class="tools"><select id="sort"><option value="new">${t('newest')}</option><option value="cheap">${t('cheap')}</option><option value="pricey">${t('pricey')}</option></select><button id="soldb" data-act="soldtoggle"></button></div>
-    <div class="grid" id="grid"></div></section>
-    <section class="sec" id="s-svc"><div class="sh"><h2>${t('svcT')}</h2></div><div class="svc">
-      <div class="sc"><h3>${t('s1')}</h3><p>${t('s1d')}</p></div>
-      <button class="sc" data-act="trackm"><h3>${t('s2')}</h3><p>${t('s2d')}</p></button>
-      <button class="sc" data-act="claimm"><h3>${t('s3')}</h3><p>${t('s3d')}</p></button></div></section>
-    <section class="sec" id="s-how"><div class="sh"><h2>${t('howT')}</h2></div><div class="steps">${[1,2,3].map(i=>`<div class="sc step"><i>${i}</i><h3>${t('h'+i)}</h3><p>${t('h'+i+'d')}</p></div>`).join('')}</div></section>
-    <section class="sec" id="s-contact"><div class="sh"><h2>${t('contactT')}</h2></div><div class="links">${contacts||'—'}</div></section>
-    <footer>© ${h(s.name)}</footer></main>`;
-  $('#sort').value = sort;
-  $('#q').addEventListener('input', e => { q = e.target.value; list(); });
-  $('#sort').addEventListener('change', e => { sort = e.target.value; list(); });
-  list();
+ const s=S.settings;
+ const wall=s.wall?` has" style="--w:url('${s.wall}')`:'';
+ const contacts=contactLinks();
+ $('#view').innerHTML=`<section class="hero${wall}"><div class="wrap">
+  ${s.logo?`<img class="logo" src="${s.logo}" alt="">`:`<div class="logo">🎮</div>`}
+  <div><h1>${h(lang==='lo'?s.hero_lo:s.hero_th)}</h1><p>${h(lang==='lo'?s.sub_lo:s.sub_th)}</p>
+  <div class="btns"><button class="hb" data-act="scroll" data-s="shop">${t('seeAll')}</button><button class="hb o" data-act="scroll" data-s="contact">${t('chat')}</button><span class="dot">${t('online')}</span></div></div></div></section>
+ <main class="wrap">
+ <section class="sec" id="s-shop"><div class="sh"><h2 id="ttl"></h2><span id="cnt"></span></div>
+  <div class="sbox"><span aria-hidden="true">🔍</span><input id="q" type="text" value="${h(q)}" placeholder="${t('search')}" aria-label="${t('search')}"></div>
+  <div class="chips" id="chips"></div>
+  <div class="tools"><select id="sort" aria-label="sort"><option value="new">${t('newest')}</option><option value="cheap">${t('cheap')}</option><option value="pricey">${t('pricey')}</option></select><button id="soldb" data-act="soldtoggle"></button></div>
+  <div class="grid" id="grid"></div></section>
+ <section class="sec" id="s-svc"><div class="sh"><h2>${t('svcT')}</h2></div><div class="svc">
+  <div class="sc"><h3>${t('s1')}</h3><p>${t('s1d')}</p></div>
+  <button class="sc" data-act="trackm"><h3>${t('s2')}</h3><p>${t('s2d')}</p></button>
+  <button class="sc" data-act="claimm"><h3>${t('s3')}</h3><p>${t('s3d')}</p></button></div></section>
+ <section class="sec" id="s-how"><div class="sh"><h2>${t('howT')}</h2></div><div class="steps">${[1,2,3].map(i=>`<div class="sc step"><i>${i}</i><h3>${t('h'+i)}</h3><p>${t('h'+i+'d')}</p></div>`).join('')}</div></section>
+ <section class="sec" id="s-contact"><div class="sh"><h2>${t('contactT')}</h2></div><div class="links">${contacts||'—'}</div></section>
+ <footer>© ${h(s.name)}</footer></main>`;
+ $('#sort').value=sort;
+ $('#q').addEventListener('input',e=>{q=e.target.value;list()});
+ $('#sort').addEventListener('change',e=>{sort=e.target.value;list()});
+ list();
+}
+function contactLinks(){
+ const s=S.settings,L=[];
+ if(s.wa)L.push(`<a href="https://wa.me/${s.wa.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a>`);
+ if(s.fb)L.push(`<a href="${h(s.fb)}" target="_blank" rel="noopener">Facebook</a>`);
+ if(s.line)L.push(`<a href="${h(s.line)}" target="_blank" rel="noopener">Line</a>`);
+ if(s.phone)L.push(`<a href="tel:${h(s.phone)}">${h(s.phone)}</a>`);
+ return L.join('');
 }
 function list(){
-  const availCount = c => S.prods.filter(p => p.status !== 'sold' && (c === 'all' || p.cat === c)).length;
-  const soldN = S.prods.filter(p => p.status === 'sold').length;
-  $('#chips').innerHTML = `<button class="${filter==='all'?'on':''}" data-act="filter" data-f="all">🎮 ${t('allGames')} (${availCount('all')})</button>` + S.cats.map(c => `<button class="${filter===c.id?'on':''}" data-act="filter" data-f="${c.id}">${h(nm(c))} (${availCount(c.id)})</button>`).join('');
-  $('#ttl').textContent = showSold ? t('soldTitle') : t('ready');
-  $('#cnt').textContent = showSold ? soldN : availCount('all') + ' ' + t('readyN');
-  const sb = $('#soldb'); sb.textContent = `${t('soldBtn')} (${soldN})`; sb.className = showSold ? 'on' : '';
-  const k = q.toLowerCase();
-  let L = S.prods.filter(p => (filter==='all'||p.cat===filter) && (showSold?p.status==='sold':p.status!=='sold') && (!k||String(p.gid).toLowerCase().includes(k)||nm(catOf(p.cat)).toLowerCase().includes(k)));
-  if (sort==='cheap') L.sort((a,b)=>a.price-b.price); if (sort==='pricey') L.sort((a,b)=>b.price-a.price);
-  $('#grid').innerHTML = L.length ? L.map(p => {
-    const n = nm(catOf(p.cat)) || '?';
-    return `<article class="card ${p.status}"><div class="thumb" ${p.img?`style="background-image:url('${p.img}')"`:''}>${p.img?'':h(n.slice(0,3))}</div>
-    <div class="body"><div class="row"><span class="chip">${h(n)}</span><span class="chip lv">Lv. ${h(p.lv)}</span></div><div class="gid">ID ${h(p.gid)}</div>${p.note?`<p class="note">${h(p.note)}</p>`:''}
-    <div class="foot"><b>${money(p.price)}</b><button class="btn" data-act="buy" data-id="${p.id}" ${p.status!=='available'?'disabled':''}>${p.status==='available'?t('buy'):t(p.status)}</button></div></div></article>`;
-  }).join('') : `<div class="empty">${t('empty')}</div>`;
+ const availCount=c=>S.prods.filter(p=>p.status!=='sold'&&(c==='all'||p.cat===c)).length;
+ const soldN=S.prods.filter(p=>p.status==='sold').length;
+ $('#chips').innerHTML=`<button class="${filter==='all'?'on':''}" data-act="filter" data-f="all">🎮 ${t('allGames')} (${availCount('all')})</button>`+S.cats.map(c=>`<button class="${filter===c.id?'on':''}" data-act="filter" data-f="${c.id}">${h(nm(c))} (${availCount(c.id)})</button>`).join('');
+ $('#ttl').textContent=showSold?t('soldTitle'):t('ready');
+ $('#cnt').textContent=showSold?soldN:availCount('all')+' '+t('readyN');
+ const sbEl=$('#soldb');sbEl.textContent=`${t('soldBtn')} (${soldN})`;sbEl.className=showSold?'on':'';
+ const k=q.toLowerCase();
+ let L=S.prods.filter(p=>(filter==='all'||p.cat===filter)&&(showSold?p.status==='sold':p.status!=='sold')&&(!k||String(p.gid).toLowerCase().includes(k)||nm(catOf(p.cat)).toLowerCase().includes(k)));
+ if(sort==='cheap')L.sort((a,b)=>a.price-b.price);if(sort==='pricey')L.sort((a,b)=>b.price-a.price);
+ $('#grid').innerHTML=L.length?L.map(card).join(''):`<div class="empty">${t('empty')}</div>`;
+}
+function card(p){
+ const n=nm(catOf(p.cat))||'?';
+ return `<article class="card ${p.status}"><div class="thumb" ${p.img?`style="background-image:url('${p.img}')"`:''}>${p.img?'':h(n.slice(0,3))}</div>
+ <div class="body"><div class="row"><span class="chip">${h(n)}</span><span class="chip lv">Lv. ${h(p.lv)}</span></div><div class="gid">ID ${h(p.gid)}</div>${p.note?`<p class="note">${h(p.note)}</p>`:''}
+ <div class="foot"><b>${money(p.price)}</b><button class="btn" data-act="buy" data-id="${p.id}" ${p.status!=='available'?'disabled':''}>${p.status==='available'?t('buy'):t(p.status)}</button></div></div></article>`;
+}
+function authModal(mode='login',afterBuyId=''){
+ modal(`<h3>${mode==='signup'?t('signup'):t('login')}</h3>
+ <label for="ae">${t('email')}</label><input id="ae" type="email" autocomplete="email">
+ <label for="apw">${t('pass')}</label><input id="apw" type="password" autocomplete="current-password">
+ <div class="acts">
+  <button class="btn ghost sm" data-act="${mode==='signup'?'authm':'signupm'}">${mode==='signup'?t('login'):t('signup')}</button>
+  <button class="btn ghost" data-act="close">${t('cancel')}</button>
+  <button class="btn" data-act="doauth" data-m="${mode}" data-buy="${afterBuyId}">${mode==='signup'?t('signup'):t('enter')}</button>
+ </div>`);
+ setTimeout(()=>$('#ae')?.focus(),0);
+}
+async function doAuth(mode,buyId){
+ const email=val('ae'),password=val('apw');
+ if(!email||password.length<6)return toast('Email & password (min 6)');
+ const fn=mode==='signup'?sb.auth.signUp({email,password}):sb.auth.signInWithPassword({email,password});
+ const {data,error}=await fn;
+ if(error)return toast(error.message);
+ currentUser=data.user;closeModal();render();
+ if(buyId)buyModal(buyId);
+ else if(isAdmin()&&mode==='login')toast('Admin OK');
 }
 function buyModal(id){
-  const p = S.prods.find(x => x.id === id); if (!p || p.status !== 'available') return;
-  const s = S.settings;
-  modal(`<h3>${t('orderT')}</h3><div class="sum"><div><b>${h(nm(catOf(p.cat)))} · ID ${h(p.gid)}</b><br><small>Lv. ${h(p.lv)}</small></div><b>${money(p.price)}</b></div>
-    <label>${t('payT')}</label><div class="pay">${s.bank||s.qr?h(s.bank)+(s.qr?`<img src="${s.qr}" alt="QR">`:''):t('noPay')}</div>
-    <p class="note" style="margin-top:10px">${t('chat')}: ${h(s.phone||s.wa||'')}</p>
-    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button></div>`);
+ if(!currentUser){toast(t('needAuth'));return authModal('login',id);}
+ const p=S.prods.find(x=>x.id===id);if(!p||p.status!=='available')return;
+ const s=S.settings;
+ modal(`<h3>${t('orderT')}</h3><div class="sum"><div><b>${h(nm(catOf(p.cat)))} · ID ${h(p.gid)}</b><br><small>Lv. ${h(p.lv)}</small></div><b>${money(p.price)}</b></div>
+ <label for="bn">${t('yName')}</label><input id="bn" type="text">
+ <label for="bc">${t('yContact')}</label><input id="bc" type="text" inputmode="tel">
+ <label>${t('payT')}</label><div class="pay">${s.bank||s.qr?h(s.bank)+(s.qr?`<img src="${s.qr}" alt="QR">`:''):t('noPay')}</div>
+ <label for="bs">${t('slip')}</label><input id="bs" type="file" accept="image/*" data-up="slip"><img id="pv-slip" class="prev" hidden alt="">
+ <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="order" data-id="${p.id}">${t('confirmOrder')}</button></div>`);
+}
+function placeOrder(id){
+ const p=S.prods.find(x=>x.id===id);const n=val('bn'),c=val('bc');
+ if(!n||!c)return toast(t('needInfo'));
+ const no='OD'+String(S.seq.o++).padStart(4,'0');
+ S.orders.unshift({id:no,pid:p.id,label:`${nm(catOf(p.cat))} ID ${p.gid}`,price:p.price,name:n,contact:c,email:currentUser?.email||'',slip:tmp.slip||'',status:'pending',date:Date.now()});
+ p.status='reserved';save();
+ modal(`<h3>✅ ${t('orderOk')}</h3><div class="sum"><b style="font-size:1.6rem">${no}</b></div><p class="note">${t('keepNo')}</p><div class="acts"><button class="btn" data-act="trackm">${t('trackT')}</button><button class="btn ghost" data-act="close">OK</button></div>`);
+ list();
 }
 function trackModal(){
-  modal(`<h3>${t('trackT')}</h3><label for="tn">${t('orderNo')}</label><input id="tn" type="text"><label for="tp">${t('phone')}</label><input id="tp" type="text">
-    <div id="tr"></div><div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="track">${t('check')}</button></div>`);
+ modal(`<h3>${t('trackT')}</h3><label for="tn">${t('orderNo')}</label><input id="tn" type="text"><label for="tp">${t('phone')}</label><input id="tp" type="text" inputmode="tel">
+ <div id="tr"></div><div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="track">${t('check')}</button></div>`);
 }
 function track(){
-  const n = val('tn').toUpperCase(), p = val('tp'), box = $('#tr');
-  const o = S.orders.find(x => x.id === n && x.contact === p);
-  if (!o) return box.innerHTML = `<p class="note" style="margin-top:12px">${t('notFound')}</p>`;
-  box.innerHTML = `<div class="sum"><div><b>${h(o.label)}</b><br><small>${fmtDate(o.date)}</small></div><span class="st ${o.status}">${t(o.status)}</span></div>` +
-    (o.status==='confirmed' ? `<label>${t('delivered')}</label><div class="pay">${h(S.prods.find(x=>x.id===o.pid)?.deliver||'—')}</div>` : `<p class="note">${t('waitAdmin')}</p>`);
+ const n=val('tn').toUpperCase(),p=val('tp'),box=$('#tr');
+ const o=S.orders.find(x=>x.id===n&&x.contact===p),c=S.claims.find(x=>x.id===n&&x.contact===p);
+ if(o){box.innerHTML=`<div class="sum"><div><b>${h(o.label)}</b><br><small>${fmtDate(o.date)}</small></div><span class="st ${o.status}">${t(o.status)}</span></div>`+
+  (o.status==='confirmed'?`<label>${t('delivered')}</label><div class="pay">${h(S.prods.find(x=>x.id===o.pid)?.deliver||'—')}</div>`:o.status==='pending'?`<p class="note">${t('waitAdmin')}</p>`:'')}
+ else if(c){box.innerHTML=`<div class="sum"><div><b>${t('claimT')} ${c.id}</b><br><small>${h(c.detail)}</small></div><span class="st ${c.status}">${t(c.status)}</span></div>`+(c.reply?`<label>${t('reply')}</label><div class="pay">${h(c.reply)}</div>`:'')}
+ else box.innerHTML=`<p class="note" style="margin-top:12px">${t('notFound')}</p>`;
 }
 function claimModal(){
-  modal(`<h3>${t('claimT')}</h3><p class="note">${t('chat')}: ${h(S.settings.phone||S.settings.wa||'')}</p><div class="acts"><button class="btn" data-act="close">OK</button></div>`);
+ modal(`<h3>${t('claimT')}</h3><label for="cn">${t('orderNo')}</label><input id="cn" type="text"><label for="cp">${t('phone')}</label><input id="cp" type="text" inputmode="tel">
+ <label for="cr">${t('reason')}</label><select id="cr">${S.reasons.map(r=>`<option value="${r.id}">${h(nm(r))}</option>`).join('')}</select>
+ <label for="cd">${t('detail')}</label><textarea id="cd"></textarea><div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="sendclaim">${t('sendClaim')}</button></div>`);
 }
-function loginModal(){
-  modal(`<h3>${t('login')}</h3><label for="em">${t('email')}</label><input id="em" type="email"><label for="pw">${t('pass')}</label><input id="pw" type="password">
-    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="login">${t('enter')}</button></div>`);
+function sendClaim(){
+ const n=val('cn').toUpperCase(),p=val('cp'),d=val('cd');
+ if(!n||!p||!d)return toast(t('claimNeed'));
+ if(!S.orders.find(x=>x.id===n&&x.contact===p&&x.status==='confirmed'))return toast(t('orderBad'));
+ const id='CL'+String(S.seq.c++).padStart(4,'0');
+ S.claims.unshift({id,oid:n,contact:p,reason:$('#cr').value,detail:d,status:'open',reply:'',date:Date.now()});save();
+ modal(`<h3>✅ ${t('claimOk')}</h3><div class="sum"><b style="font-size:1.6rem">${id}</b></div><div class="acts"><button class="btn" data-act="close">OK</button></div>`);
 }
-async function doLogin(){
-  const { data, error } = await sb.auth.signInWithPassword({ email: val('em'), password: $('#pw')?.value || '' });
-  if (error) return toast(t('authFail'));
-  user = data.user; route = 'admin'; closeModal(); render();
-}
+
 function adminView(){
-  const pend = S.orders.filter(o=>o.status==='pending').length, oc = S.claims.filter(c=>c.status!=='resolved').length;
-  const badge = n => n ? `<em>${n}</em>` : '';
-  const tabs = [['prods',''],['cats',''],['orders',badge(pend)],['claims',badge(oc)],['settings','']];
-  $('#view').innerHTML = `<div class="wrap"><div class="at">${tabs.map(([x,b])=>`<button class="${tab===x?'on':''}" data-act="tab" data-t="${x}">${t(x)}${b}</button>`).join('')}<button data-act="logout">${t('logout')}</button></div><div id="ap"></div></div>`;
-  ({prods:aProds,cats:aCats,orders:aOrders,claims:aClaims,settings:aSettings})[tab]();
+ const pend=S.orders.filter(o=>o.status==='pending').length,oc=S.claims.filter(c=>c.status!=='resolved').length;
+ const badge=n=>n?`<em>${n}</em>`:'';
+ const tabs=[['prods',''],['cats',''],['orders',badge(pend)],['claims',badge(oc)],['settings','']];
+ $('#view').innerHTML=`<div class="wrap"><div class="at">${tabs.map(([x,b])=>`<button class="${tab===x?'on':''}" data-act="tab" data-t="${x}">${t(x)}${b}</button>`).join('')}</div><div id="ap"></div></div>`;
+ ({prods:aProds,cats:aCats,orders:aOrders,claims:aClaims,settings:aSettings})[tab]();
 }
 function aProds(){
-  $('#ap').innerHTML = `<div class="bar"><button class="btn" data-act="pform">+ ${t('addId')}</button><button class="btn ghost" data-act="bulk">+ ${t('addBulk')}</button></div>` +
-    (S.prods.map(p=>`<div class="item"><div class="th" ${p.img?`style="background-image:url('${p.img}')"`:''}></div><div class="info"><b>ID ${h(p.gid)}</b> <span class="st ${p.status}">${t(p.status)}</span><small>${h(nm(catOf(p.cat)))} · Lv. ${h(p.lv)} · ${money(p.price)}</small></div><div class="ba"><button class="btn ghost sm" data-act="pform" data-id="${p.id}">${t('edit')}</button><button class="btn bad sm" data-act="pdel" data-id="${p.id}">${t('del')}</button></div></div>`).join('') || `<p class="note">${t('empty')}</p>`);
+ $('#ap').innerHTML=`<div class="bar"><button class="btn" data-act="pform">+ ${t('addId')}</button><button class="btn ghost" data-act="bulk">+ ${t('addBulk')}</button></div>`+
+ (S.prods.map(p=>`<div class="item"><div class="th" ${p.img?`style="background-image:url('${p.img}')"`:''}></div><div class="info"><b>ID ${h(p.gid)}</b> <span class="st ${p.status}">${t(p.status)}</span><small>${h(nm(catOf(p.cat)))} · Lv. ${h(p.lv)} · ${money(p.price)}</small></div><div class="ba"><button class="btn ghost sm" data-act="pform" data-id="${p.id}">${t('edit')}</button><button class="btn bad sm" data-act="pdel" data-id="${p.id}">${t('del')}</button></div></div>`).join('')||`<p class="note">${t('empty')}</p>`);
 }
 function pform(id){
-  const p = S.prods.find(x=>x.id===id) || {cat:S.cats[0]?.id,gid:'',lv:'',price:'',status:'available',note:'',img:'',deliver:''};
-  tmp.img = p.img;
-  modal(`<h3>${id?t('edit'):t('addId')}</h3><label>${t('category')}</label><select id="pc">${S.cats.map(c=>`<option value="${c.id}" ${c.id===p.cat?'selected':''}>${h(nm(c))}</option>`).join('')}</select>
-    <div class="two"><div><label>${t('accId')}</label><input id="pg" type="text" value="${h(p.gid)}"></div><div><label>${t('level')}</label><input id="pl" type="number" value="${h(p.lv)}"></div></div>
-    <div class="two"><div><label>${t('price')}</label><input id="pp" type="number" value="${h(p.price)}"></div><div><label>${t('status')}</label><select id="ps">${['available','reserved','sold'].map(x=>`<option value="${x}" ${x===p.status?'selected':''}>${t(x)}</option>`).join('')}</select></div></div>
-    <label>${t('image')}</label><input type="file" accept="image/*" data-up="img"><img id="pv-img" class="prev" ${p.img?`src="${p.img}"`:'hidden'} alt="">
-    <label>${t('note')}</label><input id="pn" type="text" value="${h(p.note)}"><label>${t('deliver')}</label><textarea id="pd">${h(p.deliver)}</textarea>
-    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="psave" data-id="${id||''}">${t('save')}</button></div>`);
+ const p=S.prods.find(x=>x.id===id)||{cat:S.cats[0]?.id,gid:'',lv:'',price:'',status:'available',note:'',img:'',deliver:''};
+ tmp.img=p.img;
+ modal(`<h3>${id?t('edit'):t('addId')}</h3><label>${t('category')}</label><select id="pc">${S.cats.map(c=>`<option value="${c.id}" ${c.id===p.cat?'selected':''}>${h(nm(c))}</option>`).join('')}</select>
+ <div class="two"><div><label>${t('accId')}</label><input id="pg" type="text" value="${h(p.gid)}"></div><div><label>${t('level')}</label><input id="pl" type="number" value="${h(p.lv)}"></div></div>
+ <div class="two"><div><label>${t('price')}</label><input id="pp" type="number" value="${h(p.price)}"></div><div><label>${t('status')}</label><select id="ps">${['available','reserved','sold'].map(x=>`<option value="${x}" ${x===p.status?'selected':''}>${t(x)}</option>`).join('')}</select></div></div>
+ <label>${t('image')}</label><input type="file" accept="image/*" data-up="img"><img id="pv-img" class="prev" ${p.img?`src="${p.img}"`:'hidden'} alt="">
+ <label>${t('note')}</label><input id="pn" type="text" value="${h(p.note)}"><label>${t('deliver')}</label><textarea id="pd">${h(p.deliver)}</textarea>
+ <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="psave" data-id="${id||''}">${t('save')}</button></div>`);
 }
-async function psave(id){
-  const o = {cat:$('#pc').value,gid:val('pg'),lv:val('pl'),price:Number(val('pp'))||0,status:$('#ps').value,note:val('pn'),deliver:$('#pd').value,img:tmp.img||''};
-  if (!o.gid) return;
-  if (id) Object.assign(S.prods.find(x=>x.id===id), o); else S.prods.unshift({id:'p'+(S.seq.p++), ...o});
-  await saveState(); closeModal(); render();
+function psave(id){
+ const o={cat:$('#pc').value,gid:val('pg'),lv:val('pl'),price:Number(val('pp'))||0,status:$('#ps').value,note:val('pn'),deliver:$('#pd').value,img:tmp.img||''};
+ if(!o.gid)return;
+ if(id)Object.assign(S.prods.find(x=>x.id===id),o);else S.prods.unshift({id:'p'+(S.seq.p++),...o});
+ save();closeModal();render();
 }
 function bulkForm(){
-  modal(`<h3>${t('addBulk')}</h3><label>${t('category')}</label><select id="bc2">${S.cats.map(c=>`<option value="${c.id}">${h(nm(c))}</option>`).join('')}</select>
-    <label>${t('defPrice')}</label><input id="bp" type="number"><label>${t('bulkHelp')}</label><textarea id="bt" style="min-height:140px"></textarea>
-    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="bsave">${t('save')}</button></div>`);
+ modal(`<h3>${t('addBulk')}</h3><label>${t('category')}</label><select id="bc2">${S.cats.map(c=>`<option value="${c.id}">${h(nm(c))}</option>`).join('')}</select>
+ <label>${t('defPrice')}</label><input id="bp" type="number"><label>${t('bulkHelp')}</label><textarea id="bt" style="min-height:160px" placeholder="1851701902, 78, 3450000"></textarea>
+ <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="bsave">${t('save')}</button></div>`);
 }
-async function bulkSave(){
-  const dp = Number(val('bp')) || 0; let n = 0;
-  $('#bt').value.split('\n').forEach(line => { const a = line.split(/[,\t]/).map(x=>x.trim()); if(!a[0]) return; S.prods.unshift({id:'p'+(S.seq.p++),cat:$('#bc2').value,gid:a[0],lv:a[1]||'',price:Number(a[2])||dp,status:'available',note:'',img:'',deliver:''}); n++; });
-  await saveState(); closeModal(); toast(t('bulkOk')+' '+n); render();
+function bulkSave(){
+ const dp=Number(val('bp'))||0;let n=0;
+ $('#bt').value.split('\n').forEach(line=>{const a=line.split(/[,\t]/).map(x=>x.trim());if(!a[0])return;
+  S.prods.unshift({id:'p'+(S.seq.p++),cat:$('#bc2').value,gid:a[0],lv:a[1]||'',price:Number(a[2])||dp,status:'available',note:'',img:'',deliver:''});n++});
+ save();closeModal();toast(t('bulkOk')+' '+n);render();
 }
-function aCats(){ $('#ap').innerHTML = `<h4>${t('catsGame')}</h4>` + S.cats.map(c=>`<div class="item"><div class="info"><b>${h(c.th)}</b><small>${h(c.lo)}</small></div></div>`).join(''); }
-function aOrders(){ $('#ap').innerHTML = S.orders.map(o=>`<div class="item"><div class="info"><b>${o.id} · ${h(o.label)}</b> <span class="st ${o.status}">${t(o.status)}</span><small>${h(o.name)} · ${h(o.contact)}</small></div></div>`).join('') || `<p class="note">${t('empty')}</p>`; }
-function aClaims(){ $('#ap').innerHTML = S.claims.map(c=>`<div class="item"><div class="info"><b>${c.id} · ${c.oid}</b> <span class="st ${c.status}">${t(c.status)}</span></div></div>`).join('') || `<p class="note">${t('empty')}</p>`; }
+function listEditor(key,title){
+ return `<h4>${title}</h4>`+S[key].map(c=>`<div class="item"><div class="info"><b>${h(c.th)}</b><small>${h(c.lo)}</small></div><div class="ba"><button class="btn ghost sm" data-act="cform" data-k="${key}" data-id="${c.id}">${t('edit')}</button><button class="btn bad sm" data-act="cdel" data-k="${key}" data-id="${c.id}">${t('del')}</button></div></div>`).join('')+`<button class="btn sm" data-act="cform" data-k="${key}">+ ${t('add')}</button>`;
+}
+function aCats(){$('#ap').innerHTML=listEditor('cats',t('catsGame'))+listEditor('reasons',t('reasons'))}
+function cform(k,id){
+ const c=S[k].find(x=>x.id===id)||{th:'',lo:''};
+ modal(`<h3>${id?t('edit'):t('add')}</h3><label>${t('nameTh')}</label><input id="cth" type="text" value="${h(c.th)}"><label>${t('nameLo')}</label><input id="clo" type="text" value="${h(c.lo)}">
+ <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="csave" data-k="${k}" data-id="${id||''}">${t('save')}</button></div>`);
+}
+function csave(k,id){
+ const th=val('cth'),lo=val('clo')||th;if(!th)return;
+ if(id)Object.assign(S[k].find(x=>x.id===id),{th,lo});else S[k].push({id:'k'+(S.seq.k++),th,lo});
+ save();closeModal();render();
+}
+function aOrders(){
+ $('#ap').innerHTML=S.orders.map(o=>`<div class="item"><div class="info"><b>${o.id} · ${h(o.label)}</b> <span class="st ${o.status}">${t(o.status)}</span><small>${t('customer')}: ${h(o.name)} · ${h(o.contact)}${o.email?` (${h(o.email)})`:''}</small><small>${money(o.price)} · ${fmtDate(o.date)}</small>${o.slip?`<img class="slip" src="${o.slip}" data-act="zoom" alt="slip">`:''}</div>
+ ${o.status==='pending'?`<div class="ba"><button class="btn ok sm" data-act="oconf" data-id="${o.id}">${t('markSold')}</button><button class="btn bad sm" data-act="ocancel" data-id="${o.id}">${t('cancelOrder')}</button></div>`:''}</div>`).join('')||`<p class="note" style="padding-top:12px">${t('empty')}</p>`;
+}
+function aClaims(){
+ $('#ap').innerHTML=S.claims.map(c=>`<div class="item"><div class="info"><b>${c.id} · ${c.oid}</b> <span class="st ${c.status}">${t(c.status)}</span><small>${h(nm(S.reasons.find(r=>r.id===c.reason)))} · ${h(c.contact)}</small><small>${h(c.detail)}</small>${c.reply?`<small>↳ ${h(c.reply)}</small>`:''}</div><div class="ba"><button class="btn ghost sm" data-act="clform" data-id="${c.id}">${t('edit')}</button></div></div>`).join('')||`<p class="note" style="padding-top:12px">${t('empty')}</p>`;
+}
+function clform(id){
+ const c=S.claims.find(x=>x.id===id);
+ modal(`<h3>${c.id}</h3><p class="note">${h(c.detail)}</p><label>${t('status')}</label><select id="cs">${['open','progress','resolved'].map(x=>`<option value="${x}" ${x===c.status?'selected':''}>${t(x)}</option>`).join('')}</select>
+ <label>${t('reply')}</label><textarea id="crp">${h(c.reply)}</textarea><div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="clsave" data-id="${id}">${t('save')}</button></div>`);
+}
+function imgField(key,label){
+ const v=S.settings[key];
+ return `<div class="panel"><b>${label}</b><br><input type="file" accept="image/*" data-up="set-${key}" style="margin-top:8px">${v?`<img class="prev" src="${v}" alt=""><button class="btn bad sm" style="margin-top:8px" data-act="rmimg" data-k="${key}">${t('removeImg')}</button>`:''}</div>`;
+}
 function aSettings(){
-  const s = S.settings;
-  $('#ap').innerHTML = `<div class="panel"><label>${t('shopName')}</label><input id="sn" type="text" value="${h(s.name)}">
-    <label>${t('cur')}</label><input id="sc" type="text" value="${h(s.cur)}"><label>${t('bank')}</label><textarea id="sb">${h(s.bank)}</textarea>
-    <div class="acts"><button class="btn" data-act="ssave">${t('save')}</button></div></div>`;
+ const s=S.settings;
+ $('#ap').innerHTML=imgField('logo',t('logo'))+imgField('wall',t('wall'))+imgField('qr',t('qr'))+`<div class="panel"><label>${t('shopName')}</label><input id="sn" type="text" value="${h(s.name)}">
+ <label>${t('heroTh')}</label><input id="sht" type="text" value="${h(s.hero_th)}"><label>${t('heroLo')}</label><input id="shl" type="text" value="${h(s.hero_lo)}">
+ <label>${t('subTh')}</label><input id="sst" type="text" value="${h(s.sub_th)}"><label>${t('subLo')}</label><input id="ssl" type="text" value="${h(s.sub_lo)}">
+ <label>${t('cur')}</label><input id="sc" type="text" value="${h(s.cur)}">
+ <label>${t('bank')}</label><textarea id="sb">${h(s.bank)}</textarea>
+ <div class="two"><div><label>${t('cPhone')}</label><input id="sp" type="text" value="${h(s.phone)}"></div><div><label>${t('cWa')}</label><input id="sw" type="text" value="${h(s.wa)}"></div></div>
+ <div class="two"><div><label>${t('cFb')}</label><input id="sf" type="text" value="${h(s.fb)}"></div><div><label>${t('cLine')}</label><input id="sl" type="text" value="${h(s.line)}"></div></div>
+ <div class="acts"><button class="btn" data-act="ssave">${t('save')}</button></div><p class="note" style="margin-top:10px">${t('demo')}</p></div>`;
 }
-async function ssave(){ Object.assign(S.settings, {name:val('sn')||S.settings.name, cur:val('sc')||'₭', bank:$('#sb').value}); await saveState(); render(); }
+function ssave(){
+ const s=S.settings;
+ Object.assign(s,{name:val('sn')||s.name,hero_th:val('sht'),hero_lo:val('shl'),sub_th:val('sst'),sub_lo:val('ssl'),cur:val('sc')||'₭',bank:$('#sb').value,phone:val('sp'),wa:val('sw'),fb:val('sf'),line:val('sl')});
+ save();render();
+}
 
-document.addEventListener('click', async e => {
-  const el = e.target.closest('[data-act]'); if (!el) return;
-  const a = el.dataset.act, d = el.dataset;
-  if (a==='ovclose' && e.target===el) return closeModal();
-  if (a==='go'){ if(d.r==='admin' && !user) return loginModal(); route=d.r; render(); scrollTo(0,0); }
-  if (a==='scroll') document.getElementById('s-'+d.s)?.scrollIntoView();
-  if (a==='lang'){ lang=d.l; render(); }
-  if (a==='filter'){ filter=d.f; list(); }
-  if (a==='soldtoggle'){ showSold=!showSold; list(); }
-  if (a==='buy') buyModal(d.id);
-  if (a==='close') closeModal();
-  if (a==='trackm') trackModal();
-  if (a==='claimm') claimModal();
-  if (a==='track') track();
-  if (a==='login') await doLogin();
-  if (a==='logout'){ await sb.auth.signOut(); user=null; route='shop'; render(); }
-  if (a==='tab'){ tab=d.t; render(); }
-  if (a==='pform') pform(d.id);
-  if (a==='psave') await psave(d.id);
-  if (a==='bulk') bulkForm();
-  if (a==='bsave') await bulkSave();
-  if (a==='pdel' && confirm(t('confirmDel'))){ S.prods=S.prods.filter(p=>p.id!==d.id); await saveState(); render(); }
-  if (a==='ssave') await ssave();
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const a=el.dataset.act,d=el.dataset;
+ if(a==='ovclose'){if(e.target===el)closeModal();return}
+ if(a==='zoom'){modal(`<img src="${el.src}" style="width:100%;border-radius:12px" alt=""><div class="acts"><button class="btn" data-act="close">OK</button></div>`);return}
+ const A={
+  go:()=>{if(d.r==='admin'&&!isAdmin()){toast('Admin only');return authModal('login');}route=d.r;render();scrollTo(0,0)},
+  scroll:()=>document.getElementById('s-'+d.s)?.scrollIntoView(),
+  lang:()=>{lang=d.l;try{localStorage.setItem('euro-id-lang',lang)}catch(_){}render()},
+  filter:()=>{filter=d.f;list()},soldtoggle:()=>{showSold=!showSold;list()},
+  buy:()=>buyModal(d.id),order:()=>placeOrder(d.id),close:closeModal,
+  trackm:trackModal,claimm:claimModal,track,sendclaim:sendClaim,
+  authm:()=>authModal('login'),signupm:()=>authModal('signup'),
+  doauth:()=>doAuth(d.m,d.buy),
+  logout:async()=>{await sb.auth.signOut();currentUser=null;route='shop';render()},
+  tab:()=>{tab=d.t;render()},
+  pform:()=>pform(d.id),psave:()=>psave(d.id),bulk:bulkForm,bsave:bulkSave,
+  pdel:()=>{if(confirm(t('confirmDel'))){S.prods=S.prods.filter(p=>p.id!==d.id);save();render()}},
+  cform:()=>cform(d.k,d.id),csave:()=>csave(d.k,d.id),
+  cdel:()=>{if(confirm(t('confirmDel'))){S[d.k]=S[d.k].filter(c=>c.id!==d.id);save();render()}},
+  oconf:()=>{const o=S.orders.find(x=>x.id===d.id);o.status='confirmed';const p=S.prods.find(x=>x.id===o.pid);if(p)p.status='sold';save();render()},
+  ocancel:()=>{const o=S.orders.find(x=>x.id===d.id);o.status='cancelled';const p=S.prods.find(x=>x.id===o.pid);if(p)p.status='available';save();render()},
+  clform:()=>clform(d.id),
+  clsave:()=>{Object.assign(S.claims.find(x=>x.id===d.id),{status:$('#cs').value,reply:$('#crp').value});save();closeModal();render()},
+  ssave,rmimg:()=>{S.settings[d.k]='';save();render()}
+ };
+ A[a]?.();
 });
-document.addEventListener('change', async e => {
-  const el = e.target; if (!el.dataset.up || !el.files[0]) return;
-  const url = await readImg(el.files[0], 700); tmp[el.dataset.up] = url;
-  const pv = $(`#pv-${el.dataset.up}`); if (pv){ pv.src = url; pv.hidden = false; }
+document.addEventListener('change',async e=>{
+ const el=e.target;if(!el.dataset.up||!el.files[0])return;
+ const k=el.dataset.up;
+ if(k.startsWith('set-')){const key=k.slice(4);S.settings[key]=await readImg(el.files[0],key==='wall'?1600:key==='logo'?400:600);save();render();return}
+ const url=await readImg(el.files[0],k==='slip'?900:700);tmp[k]=url;
+ const pv=$('#pv-'+k);if(pv){pv.src=url;pv.hidden=false}
 });
 
-const { data: sess } = await sb.auth.getSession();
-user = sess?.session?.user || null;
-await loadState();
-subscribeRealtime();
-render();
+load().then(render);
 </script>
 </body>
 </html>
