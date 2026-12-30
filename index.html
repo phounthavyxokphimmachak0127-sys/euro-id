@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EURO ID GAME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f1b4d;--mut:#6a6794;--card:#fff;--line:#e0e1f7;--a:#6d4be0;--b:#3b66e8;--ok:#12a36b;--warn:#e08a00;--bad:#e5484d;--page:linear-gradient(160deg,#dfe7ff,#e8defc 60%,#ddd8fb);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#eeecff;--mut:#aaa8d4;--card:#1b1946;--line:#312f6a;--page:linear-gradient(160deg,#0f0e2b,#17133a);color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Lao','Noto Sans Thai',system-ui,sans-serif;background:var(--page) fixed;color:var(--ink);line-height:1.55;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--a);min-width:0}
+.brand img,.brand .lg{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#fff}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center;overflow-x:auto;max-width:100%}
+nav button{background:none;border:0;padding:9px 12px;border-radius:12px;font-weight:600;white-space:nowrap}
+nav button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:6px;flex:none}
+.lang button{padding:5px 10px;font-size:.85rem;border-radius:0}
+.lang button.on{background:var(--ink);color:var(--card)}
+.hero{background:linear-gradient(110deg,#7a3fe0,#3b63e8);color:#fff}
+.hero.has{background-image:linear-gradient(110deg,#5b2fc8d0,#2f53d8c0),var(--w);background-size:cover;background-position:center}
+.hero .wrap{display:flex;align-items:center;gap:28px;padding:36px 16px;justify-content:center;flex-wrap:wrap}
+.hero .logo{width:min(220px,50vw);aspect-ratio:1;border-radius:28px;border:4px solid #ffffffcc;object-fit:cover;background:linear-gradient(135deg,#a98bff,#59a2ff);display:grid;place-items:center;font-size:4rem;box-shadow:0 10px 30px #1a0f6a66}
+.hero h1{font-size:clamp(1.6rem,4.6vw,2.4rem);line-height:1.2;font-weight:800;max-width:18ch}
+.hero p{margin-top:8px;opacity:.92}
+.hero .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+.hb{padding:12px 20px;border-radius:14px;font-weight:700;border:2px solid #fff;background:#fff;color:var(--a)}
+.hb.o{background:none;color:#fff}
+.dot{display:inline-flex;gap:6px;align-items:center;font-size:.9rem}
+.dot::before{content:"";width:12px;height:12px;border-radius:50%;background:#3ddc84}
+.sec{padding:28px 0 8px;scroll-margin-top:70px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.sh h2{font-size:1.5rem;font-weight:800}.sh span{color:var(--mut);font-size:.9rem}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.sbox input{flex:1;border:0;background:none;padding:12px 0;min-width:0}
+.sbox input:focus-visible{outline:none}
+.sbox:focus-within{outline:3px solid var(--b)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;font-weight:600}
+.chips button.on{border:2px solid var(--a);color:var(--a);box-shadow:0 0 0 3px #6d4be033}
+.tools{display:flex;gap:10px;margin-top:10px}
+.tools select{flex:1;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.tools button{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:999px;white-space:nowrap}
+.tools button.on{border:2px solid var(--a);color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:18px 0 8px}
+.empty{grid-column:1/-1;text-align:center;padding:36px 12px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#d4e0ff,#e3d6ff) center/cover;display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--a)}
+.card.sold .thumb{filter:grayscale(1);opacity:.7}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:8px;background:#6d4be022;color:var(--a)}
+.chip.lv{background:#3b66e822;color:var(--b)}
+.gid{font-size:1.2rem;font-weight:800}
+.note{font-size:.88rem;color:var(--mut)}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.foot b{font-size:1.15rem}
+.btn{border:0;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:700;padding:10px 18px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.bad{background:var(--bad)}.btn.ok{background:var(--ok)}
+.btn.sm{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;display:block;width:100%}
+.sc h3{font-size:1.05rem;margin-bottom:4px}.sc p{color:var(--mut);font-size:.9rem}
+button.sc:hover{border-color:var(--a)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.step i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800;margin-bottom:8px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));padding:12px 20px;border-radius:14px;font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:32px 0 40px}
+label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=password],input[type=email],select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.prev{max-width:100%;max-height:150px;border-radius:12px;margin-top:8px;display:block}
+#modal:empty{display:none}
+.ov{position:fixed;inset:0;background:#0a0830aa;z-index:50;display:grid;place-items:center;padding:12px;overflow:auto}
+.dlg{background:var(--card);border-radius:22px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:22px;border:1px solid var(--line)}
+.dlg h3{font-size:1.25rem;margin-bottom:6px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.sum{background:#6d4be014;border-radius:14px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pay{background:#6d4be014;border-radius:14px;padding:12px;margin-top:6px;white-space:pre-wrap;font-size:.92rem}
+.pay img{max-width:210px;display:block;margin:8px auto 0;border-radius:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:14px;z-index:99;font-weight:600}
+.at{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px}
+.at button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:11px 18px;border-radius:14px;font-weight:700}
+.at button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.at em{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;font-size:.78rem;margin-left:6px}
+.bar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+.item .th{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#d4e0ff,#e3d6ff) center/cover;flex:none}
+.item .info{flex:1;min-width:160px}
+.item small{color:var(--mut);display:block}
+.ba{display:flex;gap:6px;flex-wrap:wrap}
+.st{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:8px;color:#fff;display:inline-block}
+.st.available,.st.confirmed,.st.resolved{background:var(--ok)}.st.reserved,.st.pending,.st.open,.st.progress{background:var(--warn)}.st.sold,.st.cancelled{background:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.slip{max-width:150px;border-radius:10px;margin-top:6px;cursor:pointer}
+h4{margin:18px 0 8px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://rqsydifjnhfdmwfvbahb.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_FotxkqnMN1AAAfVBe0jk2Q_AYq0qjPz';
+const DOC_ID = 'euro-id-game';
+
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const T = {
+  th:{shop:'หน้าร้าน',svc:'บริการ',how:'วิธีซื้อ',contact:'ติดต่อ',admin:'หลังบ้าน',online:'เรียลไทม์',seeAll:'ดูไอดีทั้งหมด',chat:'ทักแอดมิน',
+    ready:'ไอดีพร้อมขาย',readyN:'ไอดีพร้อมขาย',search:'ค้นหาไอดี หรือชื่อเกม',allGames:'ทุกเกม',newest:'ไอดีล่าสุด',cheap:'ราคาถูกสุด',pricey:'ราคาแพงสุด',soldBtn:'ไอดีที่ขายแล้ว',soldTitle:'ไอดีที่ขายแล้ว',empty:'ยังไม่มีรายการ',
+    available:'ยังว่าง',reserved:'รอตรวจสอบ',sold:'ขายแล้ว',buy:'สั่งซื้อ',
+    svcT:'บริการของร้าน',s1:'ชำระผ่าน QR / แอปธนาคาร',s1d:'สแกน QR จ่ายง่าย แล้วแนบสลิปในหน้าสั่งซื้อ',s2:'ตรวจสอบออเดอร์',s2d:'ดูสถานะและรับข้อมูลไอดีหลังชำระเงิน',s3:'แจ้งเคลมหลังซื้อ',s3d:'มีการรับประกันหลังการซื้อขาย แจ้งปัญหาได้ที่นี่',
+    howT:'วิธีซื้อ',h1:'เลือกไอดี',h1d:'ดูเลเวลและราคา แล้วกดสั่งซื้อ',h2:'โอนเงิน',h2d:'โอนตามบัญชีหรือสแกน QR แนบสลิป',h3:'รับไอดี',h3d:'แอดมินตรวจสอบ แล้วส่งข้อมูลไอดีให้ในเมนู "ตรวจสอบออเดอร์"',
+    contactT:'ติดต่อเรา',orderT:'สั่งซื้อไอดี',yName:'ชื่อของคุณ',yContact:'เบอร์โทร / WhatsApp',payT:'ชำระเงิน',slip:'แนบสลิปโอนเงิน',cancel:'ยกเลิก',confirmOrder:'ยืนยันสั่งซื้อ',noPay:'ร้านยังไม่ได้ตั้งค่าช่องทางชำระเงิน ติดต่อแอดมิน',
+    needInfo:'กรอกชื่อและเบอร์ติดต่อให้ครบ',orderOk:'บันทึกแล้ว (โหมดแอดมิน)',keepNo:'จดเลขนี้ไว้',trackT:'ตรวจสอบออเดอร์',orderNo:'เลขออเดอร์ / เลขเคลม',phone:'เบอร์ที่ใช้สั่งซื้อ',check:'ตรวจสอบ',notFound:'ไม่พบข้อมูล',delivered:'ข้อมูลไอดีของคุณ',waitAdmin:'รอแอดมินตรวจสอบ',
+    claimT:'แจ้งเคลม',reason:'เหตุผล',detail:'รายละเอียด',sendClaim:'ส่งเรื่องเคลม',claimOk:'ส่งเรื่องเคลมแล้ว',claimNeed:'กรอกข้อมูลให้ครบ',orderBad:'ไม่พบออเดอร์ที่ยืนยันแล้ว',
+    pending:'รอตรวจสอบ',confirmed:'ยืนยันแล้ว',cancelled:'ยกเลิก',open:'รอดำเนินการ',progress:'กำลังตรวจสอบ',resolved:'แก้ไขแล้ว',reply:'ข้อความจากแอดมิน',
+    login:'เข้าสู่ระบบแอดมิน (Supabase)',email:'อีเมลแอดมิน',pass:'รหัสผ่าน',enter:'เข้าสู่ระบบ',authFail:'เข้าสู่ระบบไม่สำเร็จ',logout:'ออกจากระบบ',
+    prods:'ไอดีเกม',cats:'หมวดหมู่',orders:'ออเดอร์',claims:'เคลม',settings:'ตั้งค่าร้าน',
+    add:'เพิ่ม',addId:'เพิ่มไอดี',addBulk:'เพิ่มหลายไอดีพร้อมกัน',edit:'แก้ไข',del:'ลบ',save:'บันทึก',saved:'บันทึกเรียลไทม์แล้ว',confirmDel:'ยืนยันการลบ?',
+    category:'หมวดเกม',accId:'ไอดีเกม',level:'เลเวล',price:'ราคา',status:'สถานะ',note:'รายละเอียดเพิ่มเติม',image:'รูปภาพ',deliver:'ข้อมูลที่ส่งให้ลูกค้า (ล็อกอิน/รหัส)',
+    bulkHelp:'พิมพ์ 1 ไอดีต่อ 1 บรรทัด: ไอดี, เลเวล, ราคา',defPrice:'ราคาเริ่มต้น',bulkOk:'เพิ่มแล้ว',nameTh:'ชื่อภาษาไทย',nameLo:'ชื่อภาษาลาว',reasons:'หมวดหมู่เคลม',catsGame:'หมวดเกม',
+    shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',wall:'วอลเปเปอร์หัวเว็บ',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',qr:'QR รับเงิน',
+    cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cLine:'Line (ลิงก์)',markSold:'ยืนยันชำระแล้ว',cancelOrder:'ยกเลิกออเดอร์',customer:'ลูกค้า',demo:'Supabase Realtime',back:'กลับหน้าร้าน'},
+  lo:{shop:'ໜ້າຮ້ານ',svc:'ບໍລິການ',how:'ວິທີຊື້',contact:'ຕິດຕໍ່',admin:'ຫຼັງບ້ານ',online:'ຮຽວໄທມ໌',seeAll:'ເບິ່ງໄອດີທັງໝົດ',chat:'ທັກແອດມິນ',
+    ready:'ໄອດີພ້ອມຂາຍ',readyN:'ໄອດີພ້ອມຂາຍ',search:'ຄົ້ນຫາໄອດີ ຫຼື ຊື່ເກມ',allGames:'ທຸກເກມ',newest:'ໄອດີຫຼ້າສຸດ',cheap:'ລາຄາຖືກສຸດ',pricey:'ລາຄາແພງສຸດ',soldBtn:'ໄອດີທີ່ຂາຍແລ້ວ',soldTitle:'ໄອດີທີ່ຂາຍແລ້ວ',empty:'ຍັງບໍ່ມີລາຍການ',
+    available:'ຍັງວ່າງ',reserved:'ລໍຖ້າກວດສອບ',sold:'ຂາຍແລ້ວ',buy:'ສັ່ງຊື້',
+    svcT:'ບໍລິການຂອງຮ້ານ',s1:'ຊຳລະຜ່ານ QR / ແອັບທະນາຄານ',s1d:'ສະແກນ QR ຈ່າຍງ່າຍ ແລ້ວແນບສະລິບໃນໜ້າສັ່ງຊື້',s2:'ກວດສອບອໍເດີ',s2d:'ເບິ່ງສະຖານະ ແລະ ຮັບຂໍ້ມູນໄອດີຫຼັງຊຳລະເງິນ',s3:'ແຈ້ງເຄລມຫຼັງຊື້',s3d:'ມີການຮັບປະກັນຫຼັງການຊື້ຂາຍ ແຈ້ງບັນຫາໄດ້ບ່ອນນີ້',
+    howT:'ວິທີຊື້',h1:'ເລືອກໄອດີ',h1d:'ເບິ່ງເລເວນ ແລະ ລາຄາ ແລ້ວກົດສັ່ງຊື້',h2:'ໂອນເງິນ',h2d:'ໂອນຕາມບັນຊີ ຫຼື ສະແກນ QR ແນບສະລິບ',h3:'ຮັບໄອດີ',h3d:'ແອດມິນກວດສອບ ແລ້ວສົ່ງຂໍ້ມູນໄອດີໃຫ້ໃນເມນູ "ກວດສອບອໍເດີ"',
+    contactT:'ຕິດຕໍ່ພວກເຮົາ',orderT:'ສັ່ງຊື້ໄອດີ',yName:'ຊື່ຂອງທ່ານ',yContact:'ເບີໂທ / WhatsApp',payT:'ຊຳລະເງິນ',slip:'ແນບສະລິບໂອນເງິນ',cancel:'ຍົກເລີກ',confirmOrder:'ຢືນຢັນສັ່ງຊື້',noPay:'ຍັງບໍ່ໄດ້ຕັ້ງຄ່າຊ່ອງທາງຊຳລະເງິນ',
+    needInfo:'ກະລຸນາໃສ່ຊື່ ແລະ ເບີຕິດຕໍ່',orderOk:'ບັນທຶກແລ້ວ',keepNo:'ຈົດເລກນີ້ໄວ້',trackT:'ກວດສອບອໍເດີ',orderNo:'ເລກອໍເດີ / ເລກເຄລມ',phone:'ເບີທີ່ໃຊ້ສັ່ງຊື້',check:'ກວດສອບ',notFound:'ບໍ່ພົບຂໍ້ມູນ',delivered:'ຂໍ້ມູນໄອດີຂອງທ່ານ',waitAdmin:'ລໍຖ້າແອດມິນກວດສອບ',
+    claimT:'ແຈ້ງເຄລມ',reason:'ເຫດຜົນ',detail:'ລາຍລະອຽດ',sendClaim:'ສົ່ງເລື່ອງເຄລມ',claimOk:'ສົ່ງເລື່ອງເຄລມແລ້ວ',claimNeed:'ໃສ່ຂໍ້ມູນໃຫ້ຄົບ',orderBad:'ບໍ່ພົບອໍເດີທີ່ຢືນຢັນແລ້ວ',
+    pending:'ລໍຖ້າກວດສອບ',confirmed:'ຢືນຢັນແລ້ວ',cancelled:'ຍົກເລີກ',open:'ລໍຖ້າດຳເນີນການ',progress:'ກຳລັງກວດສອບ',resolved:'ແກ້ໄຂແລ້ວ',reply:'ຂໍ້ຄວາມຈາກແອດມິນ',
+    login:'ເຂົ້າສູ່ລະບົບແອດມິນ',email:'ອີເມວແອດມິນ',pass:'ລະຫັດຜ່ານ',enter:'ເຂົ້າສູ່ລະບົບ',authFail:'ເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ',logout:'ອອກຈາກລະບົບ',
+    prods:'ໄອດີເກມ',cats:'ໝວດໝູ່',orders:'ອໍເດີ',claims:'ເຄລມ',settings:'ຕັ້ງຄ່າຮ້ານ',
+    add:'ເພີ່ມ',addId:'ເພີ່ມໄອດີ',addBulk:'ເພີ່ມຫຼາຍໄອດີພ້ອມກັນ',edit:'ແກ້ໄຂ',del:'ລຶບ',save:'ບັນທຶກ',saved:'ບັນທຶກຮຽວໄທມ໌ແລ້ວ',confirmDel:'ຢືນຢັນການລຶບ?',
+    category:'ໝວດເກມ',accId:'ໄອດີເກມ',level:'ເລເວນ',price:'ລາຄາ',status:'ສະຖານະ',note:'ລາຍລະອຽດເພີ່ມເຕີມ',image:'ຮູບພາບ',deliver:'ຂໍ້ມູນທີ່ສົ່ງໃຫ້ລູກຄ້າ (ລັອກອິນ/ລະຫັດ)',
+    bulkHelp:'1 ໄອດີຕໍ່ 1 ແຖວ: ໄອດີ, ເລເວນ, ລາຄາ',defPrice:'ລາຄາເລີ່ມຕົ້ນ',bulkOk:'ເພີ່ມແລ້ວ',nameTh:'ຊື່ພາສາໄທ',nameLo:'ຊື່ພາສາລາວ',reasons:'ໝວດໝູ່ເຄລມ',catsGame:'ໝວດເກມ',
+    shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',wall:'ພາບພື້ນຫຼັງຫົວເວັບ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',qr:'QR ຮັບເງິນ',
+    cPhone:'ເບີໂທ',cWa:'WhatsApp (ເບີ)',cFb:'Facebook (ລິ້ງ)',cLine:'Line (ລິ້ງ)',markSold:'ຢືນຢັນຊຳລະແລ້ວ',cancelOrder:'ຍົກເລີກອໍເດີ',customer:'ລູກຄ້າ',demo:'Supabase Realtime',back:'ກັບໜ້າຮ້ານ'}
+};
+
+const DEF = () => ({
+  settings:{name:'EURO ID GAME',hero_th:'ไอดีเกมคุณภาพ สั่งซื้อได้ทันที',hero_lo:'ໄອດີເກມຄຸນນະພາບ ສັ່ງຊື້ໄດ້ທັນທີ',sub_th:'ไอดีพร้อมส่งทันที ราคาถูก ทักสอบถามได้เลย',sub_lo:'ໄອດີພ້ອມສົ່ງທັນທີ ລາຄາຖືກ ທັກຖາມໄດ້ເລີຍ',logo:'',wall:'',cur:'₭',phone:'02095206558',wa:'2095206558',fb:'https://www.facebook.com/share/1FAUF6Q2eq/?mibextid=wwXIfr',line:'https://line.me/ti/p/a7yj-YxaGW',bank:'BCEL One: 010120000240073001\nName: LAMPHOUN PHIMMACHAK',qr:''},
+  cats:[{id:'c1',th:'Free Fire',lo:'Free Fire'}],
+  reasons:[{id:'r1',th:'เข้าสู่ระบบไม่ได้',lo:'ເຂົ້າສູ່ລະບົບບໍ່ໄດ້'},{id:'r2',th:'ข้อมูลไอดีไม่ตรง',lo:'ຂໍ້ມູນໄອດີບໍ່ຕົງ'},{id:'r3',th:'ไอดีถูกแบน',lo:'ໄອດີຖືກແບນ'}],
+  prods:[],orders:[],claims:[],seq:{o:1,c:1,p:1,k:10}
+});
+
+let S = DEF(), lang = 'lo', route = 'shop', tab = 'prods', filter = 'all', q = '', sort = 'new', showSold = false, user = null, tmp = {};
+const t = k => (T[lang][k] ?? T.th[k] ?? k);
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const nm = o => o ? (o[lang] || o.th || '') : '';
+const catOf = id => S.cats.find(c => c.id === id);
+const money = n => Number(n || 0).toLocaleString('en-US') + ' ' + S.settings.cur;
+const fmtDate = d => new Date(d).toLocaleString(lang === 'lo' ? 'lo-LA' : 'th-TH', {dateStyle:'short',timeStyle:'short'});
+const val = id => ($(`#${id}`)?.value || '').trim();
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2400)}
+function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><div class="dlg" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){$('#modal').innerHTML='';tmp={}}
+function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(file)})}
+
+async function loadState(){
+  const { data, error } = await sb.from('store_state').select('data').eq('id', DOC_ID).maybeSingle();
+  if (!error && data?.data) S = Object.assign(DEF(), data.data);
+}
+async function saveState(){
+  if (!user) return toast(t('authFail'));
+  const { error } = await sb.from('store_state').upsert({ id: DOC_ID, data: S, updated_at: new Date().toISOString() });
+  if (error) return toast('Save error');
+  toast(t('saved'));
+}
+function subscribeRealtime(){
+  sb.channel('store-live').on('postgres_changes', { event:'*', schema:'public', table:'store_state', filter:`id=eq.${DOC_ID}` }, payload => {
+    const next = payload.new?.data;
+    if (!next) return;
+    S = Object.assign(DEF(), next);
+    if (route === 'admin' && user) adminView(); else list();
+  }).subscribe();
+}
+
+function header(){
+  const s = S.settings;
+  const logo = s.logo ? `<img src="${s.logo}" alt="">` : `<div class="lg">🎮</div>`;
+  const items = route === 'admin'
+    ? `<button data-act="go" data-r="shop">${t('back')}</button><button class="on">⚙️ ${t('admin')}</button>`
+    : ['shop','svc','how','contact'].map(x=>`<button data-act="scroll" data-s="${x}">${t(x)}</button>`).join('') + `<button data-act="go" data-r="admin">⚙️ ${t('admin')}</button>`;
+  return `<header class="top"><div class="wrap"><div class="brand">${logo}<span>${h(s.name)}</span></div><nav>${items}<div class="lang"><button class="${lang==='lo'?'on':''}" data-act="lang" data-l="lo">ລາວ</button><button class="${lang==='th'?'on':''}" data-act="lang" data-l="th">ไทย</button></div></nav></div></header>`;
+}
+function render(){
+  document.documentElement.lang = lang;
+  $('#app').innerHTML = header() + '<div id="view"></div>';
+  if (route === 'admin' && user) adminView(); else { route = 'shop'; shopView(); }
+}
+function shopView(){
+  const s = S.settings, wall = s.wall ? ` has" style="--w:url('${s.wall}')` : '';
+  const contacts = [s.wa&&`<a href="https://wa.me/${s.wa.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp</a>`, s.fb&&`<a href="${h(s.fb)}" target="_blank" rel="noopener">Facebook</a>`, s.line&&`<a href="${h(s.line)}" target="_blank" rel="noopener">Line</a>`, s.phone&&`<a href="tel:${h(s.phone)}">${h(s.phone)}</a>`].filter(Boolean).join('');
+  $('#view').innerHTML = `<section class="hero${wall}"><div class="wrap">
+    ${s.logo?`<img class="logo" src="${s.logo}" alt="">`:`<div class="logo">🎮</div>`}
+    <div><h1>${h(lang==='lo'?s.hero_lo:s.hero_th)}</h1><p>${h(lang==='lo'?s.sub_lo:s.sub_th)}</p>
+    <div class="btns"><button class="hb" data-act="scroll" data-s="shop">${t('seeAll')}</button><button class="hb o" data-act="scroll" data-s="contact">${t('chat')}</button><span class="dot">${t('online')}</span></div></div></div></section>
+    <main class="wrap"><section class="sec" id="s-shop"><div class="sh"><h2 id="ttl"></h2><span id="cnt"></span></div>
+    <div class="sbox"><span aria-hidden="true">🔍</span><input id="q" type="text" value="${h(q)}" placeholder="${t('search')}"></div>
+    <div class="chips" id="chips"></div>
+    <div class="tools"><select id="sort"><option value="new">${t('newest')}</option><option value="cheap">${t('cheap')}</option><option value="pricey">${t('pricey')}</option></select><button id="soldb" data-act="soldtoggle"></button></div>
+    <div class="grid" id="grid"></div></section>
+    <section class="sec" id="s-svc"><div class="sh"><h2>${t('svcT')}</h2></div><div class="svc">
+      <div class="sc"><h3>${t('s1')}</h3><p>${t('s1d')}</p></div>
+      <button class="sc" data-act="trackm"><h3>${t('s2')}</h3><p>${t('s2d')}</p></button>
+      <button class="sc" data-act="claimm"><h3>${t('s3')}</h3><p>${t('s3d')}</p></button></div></section>
+    <section class="sec" id="s-how"><div class="sh"><h2>${t('howT')}</h2></div><div class="steps">${[1,2,3].map(i=>`<div class="sc step"><i>${i}</i><h3>${t('h'+i)}</h3><p>${t('h'+i+'d')}</p></div>`).join('')}</div></section>
+    <section class="sec" id="s-contact"><div class="sh"><h2>${t('contactT')}</h2></div><div class="links">${contacts||'—'}</div></section>
+    <footer>© ${h(s.name)}</footer></main>`;
+  $('#sort').value = sort;
+  $('#q').addEventListener('input', e => { q = e.target.value; list(); });
+  $('#sort').addEventListener('change', e => { sort = e.target.value; list(); });
+  list();
+}
+function list(){
+  const availCount = c => S.prods.filter(p => p.status !== 'sold' && (c === 'all' || p.cat === c)).length;
+  const soldN = S.prods.filter(p => p.status === 'sold').length;
+  $('#chips').innerHTML = `<button class="${filter==='all'?'on':''}" data-act="filter" data-f="all">🎮 ${t('allGames')} (${availCount('all')})</button>` + S.cats.map(c => `<button class="${filter===c.id?'on':''}" data-act="filter" data-f="${c.id}">${h(nm(c))} (${availCount(c.id)})</button>`).join('');
+  $('#ttl').textContent = showSold ? t('soldTitle') : t('ready');
+  $('#cnt').textContent = showSold ? soldN : availCount('all') + ' ' + t('readyN');
+  const sb = $('#soldb'); sb.textContent = `${t('soldBtn')} (${soldN})`; sb.className = showSold ? 'on' : '';
+  const k = q.toLowerCase();
+  let L = S.prods.filter(p => (filter==='all'||p.cat===filter) && (showSold?p.status==='sold':p.status!=='sold') && (!k||String(p.gid).toLowerCase().includes(k)||nm(catOf(p.cat)).toLowerCase().includes(k)));
+  if (sort==='cheap') L.sort((a,b)=>a.price-b.price); if (sort==='pricey') L.sort((a,b)=>b.price-a.price);
+  $('#grid').innerHTML = L.length ? L.map(p => {
+    const n = nm(catOf(p.cat)) || '?';
+    return `<article class="card ${p.status}"><div class="thumb" ${p.img?`style="background-image:url('${p.img}')"`:''}>${p.img?'':h(n.slice(0,3))}</div>
+    <div class="body"><div class="row"><span class="chip">${h(n)}</span><span class="chip lv">Lv. ${h(p.lv)}</span></div><div class="gid">ID ${h(p.gid)}</div>${p.note?`<p class="note">${h(p.note)}</p>`:''}
+    <div class="foot"><b>${money(p.price)}</b><button class="btn" data-act="buy" data-id="${p.id}" ${p.status!=='available'?'disabled':''}>${p.status==='available'?t('buy'):t(p.status)}</button></div></div></article>`;
+  }).join('') : `<div class="empty">${t('empty')}</div>`;
+}
+function buyModal(id){
+  const p = S.prods.find(x => x.id === id); if (!p || p.status !== 'available') return;
+  const s = S.settings;
+  modal(`<h3>${t('orderT')}</h3><div class="sum"><div><b>${h(nm(catOf(p.cat)))} · ID ${h(p.gid)}</b><br><small>Lv. ${h(p.lv)}</small></div><b>${money(p.price)}</b></div>
+    <label>${t('payT')}</label><div class="pay">${s.bank||s.qr?h(s.bank)+(s.qr?`<img src="${s.qr}" alt="QR">`:''):t('noPay')}</div>
+    <p class="note" style="margin-top:10px">${t('chat')}: ${h(s.phone||s.wa||'')}</p>
+    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button></div>`);
+}
+function trackModal(){
+  modal(`<h3>${t('trackT')}</h3><label for="tn">${t('orderNo')}</label><input id="tn" type="text"><label for="tp">${t('phone')}</label><input id="tp" type="text">
+    <div id="tr"></div><div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="track">${t('check')}</button></div>`);
+}
+function track(){
+  const n = val('tn').toUpperCase(), p = val('tp'), box = $('#tr');
+  const o = S.orders.find(x => x.id === n && x.contact === p);
+  if (!o) return box.innerHTML = `<p class="note" style="margin-top:12px">${t('notFound')}</p>`;
+  box.innerHTML = `<div class="sum"><div><b>${h(o.label)}</b><br><small>${fmtDate(o.date)}</small></div><span class="st ${o.status}">${t(o.status)}</span></div>` +
+    (o.status==='confirmed' ? `<label>${t('delivered')}</label><div class="pay">${h(S.prods.find(x=>x.id===o.pid)?.deliver||'—')}</div>` : `<p class="note">${t('waitAdmin')}</p>`);
+}
+function claimModal(){
+  modal(`<h3>${t('claimT')}</h3><p class="note">${t('chat')}: ${h(S.settings.phone||S.settings.wa||'')}</p><div class="acts"><button class="btn" data-act="close">OK</button></div>`);
+}
+function loginModal(){
+  modal(`<h3>${t('login')}</h3><label for="em">${t('email')}</label><input id="em" type="email"><label for="pw">${t('pass')}</label><input id="pw" type="password">
+    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="login">${t('enter')}</button></div>`);
+}
+async function doLogin(){
+  const { data, error } = await sb.auth.signInWithPassword({ email: val('em'), password: $('#pw')?.value || '' });
+  if (error) return toast(t('authFail'));
+  user = data.user; route = 'admin'; closeModal(); render();
+}
+function adminView(){
+  const pend = S.orders.filter(o=>o.status==='pending').length, oc = S.claims.filter(c=>c.status!=='resolved').length;
+  const badge = n => n ? `<em>${n}</em>` : '';
+  const tabs = [['prods',''],['cats',''],['orders',badge(pend)],['claims',badge(oc)],['settings','']];
+  $('#view').innerHTML = `<div class="wrap"><div class="at">${tabs.map(([x,b])=>`<button class="${tab===x?'on':''}" data-act="tab" data-t="${x}">${t(x)}${b}</button>`).join('')}<button data-act="logout">${t('logout')}</button></div><div id="ap"></div></div>`;
+  ({prods:aProds,cats:aCats,orders:aOrders,claims:aClaims,settings:aSettings})[tab]();
+}
+function aProds(){
+  $('#ap').innerHTML = `<div class="bar"><button class="btn" data-act="pform">+ ${t('addId')}</button><button class="btn ghost" data-act="bulk">+ ${t('addBulk')}</button></div>` +
+    (S.prods.map(p=>`<div class="item"><div class="th" ${p.img?`style="background-image:url('${p.img}')"`:''}></div><div class="info"><b>ID ${h(p.gid)}</b> <span class="st ${p.status}">${t(p.status)}</span><small>${h(nm(catOf(p.cat)))} · Lv. ${h(p.lv)} · ${money(p.price)}</small></div><div class="ba"><button class="btn ghost sm" data-act="pform" data-id="${p.id}">${t('edit')}</button><button class="btn bad sm" data-act="pdel" data-id="${p.id}">${t('del')}</button></div></div>`).join('') || `<p class="note">${t('empty')}</p>`);
+}
+function pform(id){
+  const p = S.prods.find(x=>x.id===id) || {cat:S.cats[0]?.id,gid:'',lv:'',price:'',status:'available',note:'',img:'',deliver:''};
+  tmp.img = p.img;
+  modal(`<h3>${id?t('edit'):t('addId')}</h3><label>${t('category')}</label><select id="pc">${S.cats.map(c=>`<option value="${c.id}" ${c.id===p.cat?'selected':''}>${h(nm(c))}</option>`).join('')}</select>
+    <div class="two"><div><label>${t('accId')}</label><input id="pg" type="text" value="${h(p.gid)}"></div><div><label>${t('level')}</label><input id="pl" type="number" value="${h(p.lv)}"></div></div>
+    <div class="two"><div><label>${t('price')}</label><input id="pp" type="number" value="${h(p.price)}"></div><div><label>${t('status')}</label><select id="ps">${['available','reserved','sold'].map(x=>`<option value="${x}" ${x===p.status?'selected':''}>${t(x)}</option>`).join('')}</select></div></div>
+    <label>${t('image')}</label><input type="file" accept="image/*" data-up="img"><img id="pv-img" class="prev" ${p.img?`src="${p.img}"`:'hidden'} alt="">
+    <label>${t('note')}</label><input id="pn" type="text" value="${h(p.note)}"><label>${t('deliver')}</label><textarea id="pd">${h(p.deliver)}</textarea>
+    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="psave" data-id="${id||''}">${t('save')}</button></div>`);
+}
+async function psave(id){
+  const o = {cat:$('#pc').value,gid:val('pg'),lv:val('pl'),price:Number(val('pp'))||0,status:$('#ps').value,note:val('pn'),deliver:$('#pd').value,img:tmp.img||''};
+  if (!o.gid) return;
+  if (id) Object.assign(S.prods.find(x=>x.id===id), o); else S.prods.unshift({id:'p'+(S.seq.p++), ...o});
+  await saveState(); closeModal(); render();
+}
+function bulkForm(){
+  modal(`<h3>${t('addBulk')}</h3><label>${t('category')}</label><select id="bc2">${S.cats.map(c=>`<option value="${c.id}">${h(nm(c))}</option>`).join('')}</select>
+    <label>${t('defPrice')}</label><input id="bp" type="number"><label>${t('bulkHelp')}</label><textarea id="bt" style="min-height:140px"></textarea>
+    <div class="acts"><button class="btn ghost" data-act="close">${t('cancel')}</button><button class="btn" data-act="bsave">${t('save')}</button></div>`);
+}
+async function bulkSave(){
+  const dp = Number(val('bp')) || 0; let n = 0;
+  $('#bt').value.split('\n').forEach(line => { const a = line.split(/[,\t]/).map(x=>x.trim()); if(!a[0]) return; S.prods.unshift({id:'p'+(S.seq.p++),cat:$('#bc2').value,gid:a[0],lv:a[1]||'',price:Number(a[2])||dp,status:'available',note:'',img:'',deliver:''}); n++; });
+  await saveState(); closeModal(); toast(t('bulkOk')+' '+n); render();
+}
+function aCats(){ $('#ap').innerHTML = `<h4>${t('catsGame')}</h4>` + S.cats.map(c=>`<div class="item"><div class="info"><b>${h(c.th)}</b><small>${h(c.lo)}</small></div></div>`).join(''); }
+function aOrders(){ $('#ap').innerHTML = S.orders.map(o=>`<div class="item"><div class="info"><b>${o.id} · ${h(o.label)}</b> <span class="st ${o.status}">${t(o.status)}</span><small>${h(o.name)} · ${h(o.contact)}</small></div></div>`).join('') || `<p class="note">${t('empty')}</p>`; }
+function aClaims(){ $('#ap').innerHTML = S.claims.map(c=>`<div class="item"><div class="info"><b>${c.id} · ${c.oid}</b> <span class="st ${c.status}">${t(c.status)}</span></div></div>`).join('') || `<p class="note">${t('empty')}</p>`; }
+function aSettings(){
+  const s = S.settings;
+  $('#ap').innerHTML = `<div class="panel"><label>${t('shopName')}</label><input id="sn" type="text" value="${h(s.name)}">
+    <label>${t('cur')}</label><input id="sc" type="text" value="${h(s.cur)}"><label>${t('bank')}</label><textarea id="sb">${h(s.bank)}</textarea>
+    <div class="acts"><button class="btn" data-act="ssave">${t('save')}</button></div></div>`;
+}
+async function ssave(){ Object.assign(S.settings, {name:val('sn')||S.settings.name, cur:val('sc')||'₭', bank:$('#sb').value}); await saveState(); render(); }
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act, d = el.dataset;
+  if (a==='ovclose' && e.target===el) return closeModal();
+  if (a==='go'){ if(d.r==='admin' && !user) return loginModal(); route=d.r; render(); scrollTo(0,0); }
+  if (a==='scroll') document.getElementById('s-'+d.s)?.scrollIntoView();
+  if (a==='lang'){ lang=d.l; render(); }
+  if (a==='filter'){ filter=d.f; list(); }
+  if (a==='soldtoggle'){ showSold=!showSold; list(); }
+  if (a==='buy') buyModal(d.id);
+  if (a==='close') closeModal();
+  if (a==='trackm') trackModal();
+  if (a==='claimm') claimModal();
+  if (a==='track') track();
+  if (a==='login') await doLogin();
+  if (a==='logout'){ await sb.auth.signOut(); user=null; route='shop'; render(); }
+  if (a==='tab'){ tab=d.t; render(); }
+  if (a==='pform') pform(d.id);
+  if (a==='psave') await psave(d.id);
+  if (a==='bulk') bulkForm();
+  if (a==='bsave') await bulkSave();
+  if (a==='pdel' && confirm(t('confirmDel'))){ S.prods=S.prods.filter(p=>p.id!==d.id); await saveState(); render(); }
+  if (a==='ssave') await ssave();
+});
+document.addEventListener('change', async e => {
+  const el = e.target; if (!el.dataset.up || !el.files[0]) return;
+  const url = await readImg(el.files[0], 700); tmp[el.dataset.up] = url;
+  const pv = $(`#pv-${el.dataset.up}`); if (pv){ pv.src = url; pv.hidden = false; }
+});
+
+const { data: sess } = await sb.auth.getSession();
+user = sess?.session?.user || null;
+await loadState();
+subscribeRealtime();
+render();
+</script>
+</body>
+</html>
