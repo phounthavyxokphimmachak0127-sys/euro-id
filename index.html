@@ -48,13 +48,13 @@ button{cursor:pointer}
 .subnav button:hover{border-color:var(--ac)}
 .subnav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);border-color:transparent}
 
-/* Banner Slider (Clean full-bleed artwork like dentai.shop) */
+/* Banner Slider */
 .banner-sec{padding:14px 0 4px}
 .slider{position:relative;border-radius:calc(var(--radius) + 2px);overflow:hidden;border:1px solid var(--line);background:var(--hero-bg);box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .slides{display:flex;transition:transform .45s cubic-bezier(.22,.8,.26,1);will-change:transform}
-.slide{min-width:100%;aspect-ratio:21/9;min-height:190px;max-height:380px;display:flex;align-items:center;position:relative;overflow:hidden}
+.slide{min-width:100%;aspect-ratio:21/9;min-height:195px;max-height:380px;display:flex;align-items:center;position:relative;overflow:hidden}
 @media(max-width:900px){.slide{aspect-ratio:16/9;max-height:320px}}
-@media(max-width:600px){.slide{aspect-ratio:16/10;min-height:185px;max-height:260px}}
+@media(max-width:600px){.slide{aspect-ratio:16/10;min-height:190px;max-height:270px}}
 .slide-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;z-index:0;display:block}
 .slide.overlay.has-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(15,14,43,.88) 28%,rgba(15,14,43,.36) 100%);pointer-events:none;z-index:1}
 .slide-inner{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(14px,3vw,26px);flex:1;min-width:0;flex-wrap:wrap;padding:clamp(18px,3.5vw,32px)}
@@ -67,7 +67,7 @@ button{cursor:pointer}
 .hb.o{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .dot-live{display:inline-flex;gap:6px;align-items:center;font-size:.84rem;color:#86efac;font-weight:700}
 .dot-live::before{content:"";width:10px;height:10px;border-radius:50%;background:#3ddc84}
-.s-nav{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;background:rgba(0,0,0,.28);padding:5px 8px;border-radius:999px}
+.s-nav{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;background:rgba(0,0,0,.32);padding:5px 9px;border-radius:999px}
 .s-dot{width:8px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.45);padding:0;transition:all .25s}
 .s-dot.on{width:22px;background:#fff}
 
@@ -187,7 +187,7 @@ textarea{min-height:90px;resize:vertical}
 .sum{background:var(--card2);border-radius:14px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .pay{background:var(--card2);border-radius:14px;padding:12px;margin-top:6px;white-space:pre-wrap;font-size:.9rem;word-break:break-word}
 .pay img{max-width:220px;width:100%;display:block;margin:8px auto 0;border-radius:12px}
-.toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:14px;z-index:99;font-weight:700;max-width:92vw;text-align:center}
+.toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:14px;z-index:99;font-weight:700;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 
 /* Admin */
 .at{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
@@ -195,7 +195,7 @@ textarea{min-height:90px;resize:vertical}
 .at button{white-space:nowrap;border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:14px;font-weight:700;font-size:.88rem}
 .at button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);border-color:transparent}
 .at em{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;font-size:.76rem;margin-left:6px}
-.bar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.bar{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;align-items:center}
 .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;flex-wrap:wrap}
 .item .th,.item .av-sm{width:54px;height:54px;border-radius:12px;background:var(--card2) center/cover;flex:none;display:grid;place-items:center;font-weight:800;color:var(--ac)}
 .item .av-sm{border-radius:50%}
@@ -208,8 +208,8 @@ textarea{min-height:90px;resize:vertical}
 .slip{max-width:160px;border-radius:10px;margin-top:6px;cursor:pointer}
 h4{margin:18px 0 8px}
 .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:10px}
-.theme-card{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card2);text-align:left}
-.theme-card.on{border-color:var(--ac)}
+.theme-card{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card2);color:var(--ink);text-align:left}
+.theme-card.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .theme-sw{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:8px;border:1px solid rgba(0,0,0,.2)}
 .theme-sw i{flex:1;display:block}
 </style>
@@ -223,7 +223,7 @@ const SUPABASE_URL='https://rqsydifjnhfdmwfvbahb.supabase.co';
 const SUPABASE_KEY='sb_publishable_FotxkqnMN1AAAfVBe0jk2Q_AYq0qjPz';
 const ADMIN_EMAIL='phounthavyxokphimmachak0127@gmail.com';
 const STORE_ID='euro-id-game';
-const CACHE_KEY='euro-id-cache-v1';
+const CACHE_KEY='euro-id-cache-v2';
 const PROFILE_KEY='euro-id-profiles-v1';
 
 let sb=null;
@@ -237,7 +237,7 @@ const THEMES={
   neon:{name:'Cyber Neon',bg:'#060913',bg2:'#0c1529',card:'#0e1629',card2:'#16223d',ink:'#eef6ff',mut:'#8fa6c9',line:'#22355c',ac:'#00e5ff',ac2:'#3b82f6',acInk:'#04121a',heroBg:'linear-gradient(125deg,#092442,#0d1529 55%,#1b1042)',radius:'14px'},
   emerald:{name:'Emerald Pro',bg:'#07120e',bg2:'#0d2119',card:'#0e1e18',card2:'#162e25',ink:'#ecfdf5',mut:'#94b8a8',line:'#224739',ac:'#10b981',ac2:'#059669',acInk:'#04140e',heroBg:'linear-gradient(125deg,#064e3b,#0e1e18 55%,#134e4a)',radius:'16px'},
   orange:{name:'Orange Flame',bg:'#0b0b0e',bg2:'#141210',card:'#141419',card2:'#1c1c24',ink:'#f5f5f7',mut:'#a5a5b5',line:'#2a2a36',ac:'#ff8a1e',ac2:'#ff5a1f',acInk:'#140a02',heroBg:'linear-gradient(125deg,#2b1405,#141419 55%,#271104)',radius:'16px'},
-  sakura:{name:'Sakura Light',bg:'#fdf2f8',bg2:'#f5e8ff',card:'#ffffff',card2:'#f9eff7',ink:'#2a1630',mut:'#6e5575',line:'#ead6e8',ac:'#db2777',ac2:'#8b5cf6',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#be185d,#6d28d9 60%,#4338ca)',radius:'20px'},
+  sakura:{name:'Sakura Light',bg:'#fdf2f8',bg2:'#f5e8ff',card:'#ffffff',card2:'#f3e8f2',ink:'#2a1630',mut:'#6e5575',line:'#d8bfd6',ac:'#db2777',ac2:'#8b5cf6',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#be185d,#6d28d9 60%,#4338ca)',radius:'20px'},
   custom:{name:'Custom Theme',bg:'#0f0e2b',bg2:'#1b1742',card:'#1b1946',card2:'#27245c',ink:'#eeecff',mut:'#aaa8d4',line:'#373475',ac:'#8b5cf6',ac2:'#3b66e8',acInk:'#ffffff',heroBg:'linear-gradient(125deg,#4c1d95,#1b1946 55%,#1e3a8a)',radius:'20px'}
 };
 
@@ -249,7 +249,8 @@ svcT:'บริการของร้าน',s1:'ชำระผ่าน QR /
 howT:'วิธีซื้อ',h1:'เลือกไอดี',h1d:'ดูเลเวลและราคา แล้วกดสั่งซื้อ',h2:'โอนเงิน',h2d:'โอนตามบัญชีหรือสแกน QR แนบสลิป',h3:'รับไอดี',h3d:'แอดมินตรวจสอบ แล้วส่งข้อมูลไอดีให้ในหน้าประวัติ',
 contactT:'ติดต่อเรา',mainMenu:'เมนูหลัก',myAccount:'บัญชีของฉัน',ftAbout:'ร้านซื้อขายไอดีเกมคุณภาพ คัดกรองก่อนลงขายทุกไอดี บริการไว ปลอดภัย พร้อมดูแลหลังการขาย',ftHours:'เวลาทำการ',ftHoursVal:'เปิดทุกวัน 08:00 - 23:00',ftEmail:'อีเมล',ftPhone:'เบอร์โทร',rights:'สงวนลิขสิทธิ์',
 histTitle:'ประวัติการซื้อและรับไอดี',histSub:'เชื่อมต่อกับออเดอร์จริงแบบเรียลไทม์',histEmpty:'ยังไม่มีประวัติการสั่งซื้อ',histNeedLogin:'เข้าสู่ระบบเพื่อดูประวัติการซื้อส่วนตัว หรือค้นหาด้วยเลขออเดอร์และเบอร์โทรด้านล่าง',
-copyId:'คัดลอกข้อมูลไอดี',copied:'คัดลอกแล้ว',claimOrder:'แจ้งเคลม',profTitle:'โปรไฟล์ลูกค้า',profName:'ชื่อที่แสดง',profPhone:'เบอร์ WhatsApp เริ่มต้น',profAvatar:'เปลี่ยนรูปโปรไฟล์',profSave:'บันทึกโปรไฟล์',profSaved:'บันทึกโปรไฟล์แล้ว',
+orderNo:'เลขออเดอร์',check:'ตรวจสอบ',delivered:'ข้อมูลไอดีที่ได้รับ',waitAdmin:'กำลังรอแอดมินตรวจสอบสลิป',copyId:'คัดลอกข้อมูลไอดี',copied:'คัดลอกแล้ว',claimOrder:'แจ้งเคลม',
+profTitle:'โปรไฟล์ลูกค้า',profName:'ชื่อที่แสดง',profPhone:'เบอร์ WhatsApp เริ่มต้น',profAvatar:'เปลี่ยนรูปโปรไฟล์',profSave:'บันทึกโปรไฟล์',profSaved:'บันทึกโปรไฟล์แล้ว',
 stTotal:'ออเดอร์ทั้งหมด',stDone:'รับไอดีแล้ว',stSpent:'ยอดซื้อสะสม',
 orderT:'สั่งซื้อไอดี',yName:'ชื่อของคุณ',yContact:'เบอร์ WhatsApp เท่านั้น',waOnlyNote:'สำคัญ: กรอกเฉพาะเบอร์ WhatsApp เท่านั้น เพราะร้านต้องส่งรหัสไอดีให้คุณทาง WhatsApp',
 payT:'ชำระเงิน / สแกน QR',slip:'แนบสลิปโอนเงิน',cancel:'ยกเลิก',confirmOrder:'ยืนยันสั่งซื้อ',noPay:'ร้านยังไม่ได้ตั้งค่าช่องทางชำระเงิน ติดต่อแอดมิน',
@@ -259,14 +260,14 @@ claimT:'แจ้งเคลม',reason:'เหตุผล',detail:'ราย�
 pending:'รอตรวจสอบ',confirmed:'ยืนยันแล้ว',cancelled:'ยกเลิก',open:'รอดำเนินการ',progress:'กำลังตรวจสอบ',resolved:'แก้ไขแล้ว',reply:'ข้อความจากแอดมิน',
 login:'เข้าสู่ระบบ',signup:'สมัครสมาชิก',email:'อีเมล',pass:'รหัสผ่าน',enter:'เข้าสู่ระบบ',logout:'ออกจากระบบ',needAuth:'กรุณาเข้าสู่ระบบก่อนสั่งซื้อ',
 prods:'ไอดีเกม',cats:'หมวดหมู่',orders:'ออเดอร์',claims:'เคลม',customers:'ลูกค้า',settings:'ตั้งค่าร้าน',themeTab:'ธีมเว็บ',
-add:'เพิ่ม',addId:'เพิ่มไอดี',addBulk:'เพิ่มหลายไอดีพร้อมกัน',edit:'แก้ไข',del:'ลบ',save:'บันทึก',saved:'บันทึกแล้ว',confirmDel:'ยืนยันการลบ?',
+add:'เพิ่ม',addId:'เพิ่มไอดี',addBulk:'เพิ่มหลายไอดีพร้อมกัน',edit:'แก้ไข',del:'ลบ',save:'บันทึก',saved:'บันทึกแล้ว',syncNow:'ซิงก์ข้อมูลสด',synced:'ซิงก์ข้อมูลล่าสุดแล้ว',confirmDel:'ยืนยันการลบ?',
 category:'หมวดเกม',accId:'ไอดีเกม',level:'เลเวล',price:'ราคา',status:'สถานะ',note:'รายละเอียดเพิ่มเติม',image:'รูปภาพ',deliver:'ข้อมูลที่ส่งให้ลูกค้า (ล็อกอิน/รหัส)',
 bulkHelp:'พิมพ์ 1 ไอดีต่อ 1 บรรทัด รูปแบบ: ไอดี, เลเวล, ราคา (ราคาเว้นได้)',defPrice:'ราคาเริ่มต้น',bulkOk:'เพิ่มแล้ว',
 nameTh:'ชื่อภาษาไทย',nameLo:'ชื่อภาษาลาว',reasons:'หมวดหมู่เคลม',catsGame:'หมวดเกม',
 shopName:'ชื่อร้าน',heroTh:'หัวข้อหน้าร้าน (ไทย)',heroLo:'หัวข้อหน้าร้าน (ลาว)',subTh:'คำอธิบาย (ไทย)',subLo:'คำอธิบาย (ลาว)',logo:'โลโก้',
 wall:'สไลด์ 1 — คอมพิวเตอร์ (Desktop)',wallTab:'สไลด์ 1 — iPad',wallMob:'สไลด์ 1 — มือถือ',
 s2Desk:'สไลด์ 2 — คอมพิวเตอร์ (Desktop)',s2Tab:'สไลด์ 2 — iPad',s2Mob:'สไลด์ 2 — มือถือ',
-bannerOverlay:'แสดงตัวหนังสือและปุ่มทับบนรูปแบนเนอร์',
+bannerOverlay:'แสดงตัวหนังสือและปุ่มทับบนรูปแบนเนอร์',bannersMgr:'แบนเนอร์สไลด์ (เพิ่มได้ไม่จำกัด)',addSlide:'+ เพิ่มแบนเนอร์สไลด์',slideTitle:'หัวข้อสไลด์',slideSub:'คำอธิบายสไลด์',slideImg:'รูปแบนเนอร์ (แนวนอน)',
 qr:'QR รับเงิน',removeImg:'ลบรูป',cur:'สกุลเงิน',bank:'ข้อมูลบัญชีธนาคาร',
 cPhone:'เบอร์โทร',cWa:'WhatsApp (เบอร์)',cFb:'Facebook (ลิงก์)',cMsg:'แชทเฟซ / Messenger (ลิงก์)',cLine:'Line (ลิงก์)',cEmail:'อีเมลติดต่อ',cHours:'เวลาทำการ',
 markSold:'ยืนยันชำระแล้ว',cancelOrder:'ยกเลิกออเดอร์',customer:'ลูกค้า',demo:'เชื่อมต่อ Supabase Realtime แล้ว',back:'กลับหน้าร้าน',
@@ -278,7 +279,8 @@ svcT:'ບໍລິການຂອງຮ້ານ',s1:'ຊຳລະຜ່ານ Q
 howT:'ວິທີຊື້',h1:'ເລືອກໄອດີ',h1d:'ເບິ່ງເລເວນ ແລະ ລາຄາ ແລ້ວກົດສັ່ງຊື້',h2:'ໂອນເງິນ',h2d:'ໂອນຕາມບັນຊີ ຫຼື ສະແກນ QR ແນບສະລິບ',h3:'ຮັບໄອດີ',h3d:'ແອດມິນກວດສອບ ແລ້ວສົ່ງຂໍ້ມູນໄອດີໃຫ້ໃນໜ້າປະຫວັດ',
 contactT:'ຕິດຕໍ່ພວກເຮົາ',mainMenu:'ເມນູຫຼັກ',myAccount:'ບັນຊີຂອງຂ້ອຍ',ftAbout:'ຮ້ານຊື້ຂາຍໄອດີເກມຄຸນນະພາບ ກວດສອບກ່ອນຂາຍທຸກໄອດີ ບໍລິການໄວ ປອດໄພ ພ້ອມດູແລຫຼັງການຂາຍ',ftHours:'ເວລາເຮັດວຽກ',ftHoursVal:'ເປີດທຸກມື້ 08:00 - 23:00',ftEmail:'ອີເມວ',ftPhone:'ເບີໂທ',rights:'ສະຫງວນລິຂະສິດ',
 histTitle:'ປະຫວັດການຊື້ ແລະ ຮັບໄອດີ',histSub:'ເຊື່ອມຕໍ່ກັບອໍເດີຈິງແບບສົດ',histEmpty:'ຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້',histNeedLogin:'ເຂົ້າສູ່ລະບົບເພື່ອເບິ່ງປະຫວັດສ່ວນຕົວ ຫຼື ຄົ້ນຫາດ້ວຍເລກອໍເດີ ແລະ ເບີໂທດ້ານລຸ່ມ',
-copyId:'ຄັດລອກຂໍ້ມູນໄອດີ',copied:'ຄັດລອກແລ້ວ',claimOrder:'ແຈ້ງເຄລມ',profTitle:'ໂປຣໄຟລ໌ລູກຄ້າ',profName:'ຊື່ທີ່ສະແດງ',profPhone:'ເບີ WhatsApp ເລີ່ມຕົ້ນ',profAvatar:'ປ່ຽນຮູບໂປຣໄຟລ໌',profSave:'ບັນທຶກໂປຣໄຟລ໌',profSaved:'ບັນທຶກໂປຣໄຟລ໌ແລ້ວ',
+orderNo:'ເລກອໍເດີ',check:'ກວດສອບ',delivered:'ຂໍ້ມູນໄອດີທີ່ໄດ້ຮັບ',waitAdmin:'ກຳລັງລໍຖ້າແອດມິນກວດສອບສະລິບ',copyId:'ຄັດລອກຂໍ້ມູນໄອດີ',copied:'ຄັດລອກແລ້ວ',claimOrder:'ແຈ້ງເຄລມ',
+profTitle:'ໂປຣໄຟລ໌ລູກຄ້າ',profName:'ຊື່ທີ່ສະແດງ',profPhone:'ເບີ WhatsApp ເລີ່ມຕົ້ນ',profAvatar:'ປ່ຽນຮູບໂປຣໄຟລ໌',profSave:'ບັນທຶກໂປຣໄຟລ໌',profSaved:'ບັນທຶກໂປຣໄຟລ໌ແລ້ວ',
 stTotal:'ອໍເດີທັງໝົດ',stDone:'ຮັບໄອດີແລ້ວ',stSpent:'ຍອດຊື້ສະສົມ',
 orderT:'ສັ່ງຊື້ໄອດີ',yName:'ຊື່ຂອງທ່ານ',yContact:'ເບີ WhatsApp ເທົ່ານັ້ນ',waOnlyNote:'ສຳຄັນ: ໃສ່ສະເພາະເບີ WhatsApp ເທົ່ານັ້ນ ເພາະຮ້ານຕ້ອງສົ່ງລະຫັດໄອດີໃຫ້ທ່ານທາງ WhatsApp',
 payT:'ຊຳລະເງິນ / ສະແກນ QR',slip:'ແນບສະລິບໂອນເງິນ',cancel:'ຍົກເລີກ',confirmOrder:'ຢືນຢັນສັ່ງຊື້',noPay:'ຮ້ານຍັງບໍ່ໄດ້ຕັ້ງຄ່າຊ່ອງທາງຊຳລະເງິນ ຕິດຕໍ່ແອດມິນ',
@@ -288,14 +290,14 @@ claimT:'ແຈ້ງເຄລມ',reason:'ເຫດຜົນ',detail:'ລາຍ�
 pending:'ລໍຖ້າກວດສອບ',confirmed:'ຢືນຢັນແລ້ວ',cancelled:'ຍົກເລີກ',open:'ລໍຖ້າດຳເນີນການ',progress:'ກຳລັງກວດສອບ',resolved:'ແກ້ໄຂແລ້ວ',reply:'ຂໍ້ຄວາມຈາກແອດມິນ',
 login:'ເຂົ້າສູ່ລະບົບ',signup:'ສະໝັກສະມາຊິກ',email:'ອີເມວ',pass:'ລະຫັດຜ່ານ',enter:'ເຂົ້າສູ່ລະບົບ',logout:'ອອກຈາກລະບົບ',needAuth:'ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນສັ່ງຊື້',
 prods:'ໄອດີເກມ',cats:'ໝວດໝູ່',orders:'ອໍເດີ',claims:'ເຄລມ',customers:'ລູກຄ້າ',settings:'ຕັ້ງຄ່າຮ້ານ',themeTab:'ຕັ້ງຄ່າທີມ',
-add:'ເພີ່ມ',addId:'ເພີ່ມໄອດີ',addBulk:'ເພີ່ມຫຼາຍໄອດີພ້ອມກັນ',edit:'ແກ້ໄຂ',del:'ລຶບ',save:'ບັນທຶກ',saved:'ບັນທຶກແລ້ວ',confirmDel:'ຢືນຢັນການລຶບ?',
+add:'ເພີ່ມ',addId:'ເພີ່ມໄອດີ',addBulk:'ເພີ່ມຫຼາຍໄອດີພ້ອມກັນ',edit:'ແກ້ໄຂ',del:'ລຶບ',save:'ບັນທຶກ',saved:'ບັນທຶກແລ້ວ',syncNow:'ຊິ້ງຂໍ້ມູນສົດ',synced:'ຊິ້ງຂໍ້ມູນລ່າສຸດແລ້ວ',confirmDel:'ຢືນຢັນການລຶບ?',
 category:'ໝວດເກມ',accId:'ໄອດີເກມ',level:'ເລເວນ',price:'ລາຄາ',status:'ສະຖານະ',note:'ລາຍລະອຽດເພີ່ມເຕີມ',image:'ຮູບພາບ',deliver:'ຂໍ້ມູນທີ່ສົ່ງໃຫ້ລູກຄ້າ (ລັອກອິນ/ລະຫັດ)',
 bulkHelp:'ພິມ 1 ໄອດີຕໍ່ 1 ແຖວ ຮູບແບບ: ໄອດີ, ເລເວນ, ລາຄາ (ລາຄາເວັ້ນໄດ້)',defPrice:'ລາຄາເລີ່ມຕົ້ນ',bulkOk:'ເພີ່ມແລ້ວ',
 nameTh:'ຊື່ພາສາໄທ',nameLo:'ຊື່ພາສາລາວ',reasons:'ໝວດໝູ່ເຄລມ',catsGame:'ໝວດເກມ',
 shopName:'ຊື່ຮ້ານ',heroTh:'ຫົວຂໍ້ໜ້າຮ້ານ (ໄທ)',heroLo:'ຫົວຂໍ້ໜ້າຮ້ານ (ລາວ)',subTh:'ຄຳອະທິບາຍ (ໄທ)',subLo:'ຄຳອະທິບາຍ (ລາວ)',logo:'ໂລໂກ້',
 wall:'ສະໄລດ໌ 1 — ຄອມພິວເຕີ (Desktop)',wallTab:'ສະໄລດ໌ 1 — iPad',wallMob:'ສະໄລດ໌ 1 — ມືຖື',
 s2Desk:'ສະໄລດ໌ 2 — ຄອມພິວເຕີ (Desktop)',s2Tab:'ສະໄລດ໌ 2 — iPad',s2Mob:'ສະໄລດ໌ 2 — มือถือ',
-bannerOverlay:'ສະແດງຕົວໜັງສື ແລະ ປຸ່ມທັບເທິງຮູບແບນເນີ',
+bannerOverlay:'ສະແດງຕົວໜັງສື ແລະ ປຸ່ມທັບເທິງຮູບແບນເນີ',bannersMgr:'ແບນເນີສະໄລດ໌ (ເພີ່ມໄດ້ບໍ່ຈຳກັດ)',addSlide:'+ ເພີ່ມແບນເນີສະໄລດ໌',slideTitle:'ຫົວຂໍ້ສະໄລດ໌',slideSub:'ຄຳອະທິບາຍສະໄລດ໌',slideImg:'ຮູບແບນເນີ (ແນວນອນ)',
 qr:'QR ຮັບເງິນ',removeImg:'ລຶບຮູບ',cur:'ສະກຸນເງິນ',bank:'ຂໍ້ມູນບັນຊີທະນາຄານ',
 cPhone:'ເບີໂທ',cWa:'WhatsApp (ເບີ)',cFb:'Facebook (ລິ້ງ)',cMsg:'ແຊັດເຟສ / Messenger (ລິ້ງ)',cLine:'Line (ລິ້ງ)',cEmail:'ອີເມວຕິດຕໍ່',cHours:'ເວລາເຮັດວຽກ',
 markSold:'ຢືນຢັນຊຳລະແລ້ວ',cancelOrder:'ຍົກເລີກອໍເດີ',customer:'ລູກຄ້າ',demo:'ເຊື່ອມຕໍ່ Supabase Realtime ແລ້ວ',back:'ກັບໜ້າຮ້ານ',
@@ -312,6 +314,7 @@ const DEF=()=>({
   logo:'',
   wall:'',wall_tab:'',wall_mob:'',
   slide2_img:'',slide2_tab:'',slide2_mob:'',
+  extra_slides:[],
   banner_overlay:false,
   qr:'',cur:'₭',
   phone:'02095206558',wa:'2095206558',
@@ -324,10 +327,10 @@ const DEF=()=>({
  theme:{preset:'violet',custom:{...THEMES.custom}},
  cats:[{id:'c1',th:'Free Fire',lo:'Free Fire'}],
  reasons:[{id:'r1',th:'เข้าสู่ระบบไม่ได้',lo:'ເຂົ້າສູ່ລະບົບບໍ່ໄດ້'},{id:'r2',th:'ข้อมูลไอดีไม่ตรง',lo:'ຂໍ້ມູນໄອດີບໍ່ຕົງ'},{id:'r3',th:'ไอดีถูกแบน',lo:'ໄອດີຖືກແບນ'}],
- prods:[],orders:[],claims:[],customers:[],seq:{o:1,c:1,p:1,k:10}
+ prods:[],orders:[],claims:[],customers:[],seq:{o:1,c:1,p:1,k:10,s:3}
 });
 
-let S=DEF(),lang='lo',route='shop',tab='prods',filter='all',q='',custQ='',sort='new',showSold=false,currentUser=null,tmp={};
+let S=DEF(),lang='lo',route='shop',tab='prods',filter='all',q='',custQ='',sort='new',showSold=false,currentUser=null,tmp={},saving=false;
 let secretTap=0,secretTimer=null,slideIdx=0,slideTimer=null,histQueryNo='',histQueryPhone='';
 const isAdmin=()=>currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
 
@@ -376,7 +379,7 @@ function applyTheme(){
 function mergeState(d){
  const def=DEF();
  return {...def,...d,
-  settings:{...def.settings,...(d?.settings||{})},
+  settings:{...def.settings,...(d?.settings||{}),extra_slides:Array.isArray(d?.settings?.extra_slides)?d.settings.extra_slides:[]},
   theme:{...def.theme,...(d?.theme||{}),custom:{...def.theme.custom,...(d?.theme?.custom||{})}},
   seq:{...def.seq,...(d?.seq||{})},
   cats:d?.cats||def.cats,reasons:d?.reasons||def.reasons,
@@ -384,6 +387,15 @@ function mergeState(d){
 }
 
 function writeCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(S))}catch(_){}}
+
+async function pullRemote(showMsg=false){
+ const client=initSB();if(!client)return;
+ const {data,error}=await client.from('store_state').select('data').eq('id',STORE_ID).maybeSingle();
+ if(!error&&data?.data){
+  S=mergeState(data.data);writeCache();applyTheme();render();
+  if(showMsg)toast(t('synced'));
+ }
+}
 
 async function load(){
  try{
@@ -405,13 +417,12 @@ async function load(){
   render();
  });
 
- const {data,error}=await client.from('store_state').select('data').eq('id',STORE_ID).maybeSingle();
- if(!error&&data?.data){S=mergeState(data.data);writeCache();applyTheme();render();}
+ await pullRemote(false);
  if(currentUser)syncCustomerToStore({},true);
 
  client.channel('store_state_rt')
   .on('postgres_changes',{event:'*',schema:'public',table:'store_state',filter:`id=eq.${STORE_ID}`},payload=>{
-   if(payload.new?.data){S=mergeState(payload.new.data);writeCache();applyTheme();render();}
+   if(!saving&&payload.new?.data){S=mergeState(payload.new.data);writeCache();applyTheme();render();}
   }).subscribe();
 }
 
@@ -419,10 +430,17 @@ let st;function save(showToast=false){
  writeCache();clearTimeout(st);
  st=setTimeout(async()=>{
   const client=initSB();if(!client)return;
-  const {error}=await client.from('store_state').upsert({id:STORE_ID,data:S,updated_at:new Date().toISOString()});
-  if(error){toast('Save error: '+error.message);console.error(error);}
-  else if(showToast)toast(t('saved'));
- },200);
+  saving=true;
+  try{
+   const {error}=await client.from('store_state').upsert({id:STORE_ID,data:S,updated_at:new Date().toISOString()},{onConflict:'id'});
+   if(error){
+    const msg=String(error.message||'');
+    if(msg.includes('timeout'))toast('บันทึกช้าเกินไป (ลองลดขนาดรูปแบนเนอร์ในตั้งค่าร้าน)');
+    else toast('Save error: '+msg);
+    console.error(error);
+   }else if(showToast)toast(t('saved'));
+  }finally{saving=false;}
+ },250);
 }
 
 const t=k=>(T[lang][k]??T.th[k]??k);
@@ -433,10 +451,10 @@ const catOf=id=>S.cats.find(c=>c.id===id);
 const money=n=>Number(n||0).toLocaleString('en-US')+' '+S.settings.cur;
 const fmtDate=d=>new Date(d).toLocaleString(lang==='lo'?'lo-LA':'th-TH',{dateStyle:'short',timeStyle:'short'});
 const val=id=>($('#'+id)?.value||'').trim();
-function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2400)}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2600)}
 function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="ovclose"><div class="dlg" role="dialog" aria-modal="true">${html}</div></div>`}
 function closeModal(){$('#modal').innerHTML='';tmp={}}
-function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(file)})}
+function readImg(file,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
 
 function waUrl(text=''){
  const digits=(S.settings.wa||S.settings.phone||'').replace(/\D/g,'');
@@ -491,10 +509,18 @@ function pickDeviceImg(desk,tabImg,mobImg){
 
 function bannerSlides(){
  const s=S.settings;
- return [
+ const base=[
   {bg:pickDeviceImg(s.wall,s.wall_tab,s.wall_mob),logo:s.logo||'',title:lang==='lo'?s.hero_lo:s.hero_th,sub:lang==='lo'?s.sub_lo:s.sub_th,cta1:t('seeAll'),act1:'shop',cta2:t('chat'),act2:'contact',live:true},
   {bg:pickDeviceImg(s.slide2_img,s.slide2_tab,s.slide2_mob),logo:s.qr||'',title:t('s1'),sub:t('s1d'),cta1:t('history'),act1:'history',cta2:t('claimT'),act2:'claimm',live:false,isRoute:true}
  ];
+ const extra=(s.extra_slides||[]).map(es=>({
+  bg:es.img||'',logo:s.logo||'',
+  title:es.title||t('shop'),sub:es.sub||t('s1d'),
+  cta1:t('seeAll'),act1:'shop',cta2:t('chat'),act2:'contact',live:false
+ }));
+ const all=[...base,...extra];
+ if(all.length<3)all.push({bg:'',logo:s.logo||'',title:t('s3'),sub:t('s3d'),cta1:t('claimT'),act1:'claimm',cta2:t('history'),act2:'history',live:false,isRoute:true});
+ return all;
 }
 
 function goSlide(i){
@@ -521,6 +547,7 @@ function render(){
 
 function shopView(){
  const s=S.settings,slides=bannerSlides(),showOverlay=!!s.banner_overlay;
+ if(slideIdx>=slides.length)slideIdx=0;
  const slidesHtml=slides.map((sl,i)=>{
   const cleanImg=!!sl.bg&&!showOverlay;
   return `
@@ -532,8 +559,8 @@ function shopView(){
      ${i===0?`<h1>${h(sl.title)}</h1>`:`<h2>${h(sl.title)}</h2>`}
      <p>${h(sl.sub)}</p>
      <div class="btns">
-      <button class="hb" data-act="${sl.isRoute&&sl.act1==='history'?'go':'scroll'}" data-r="history" data-s="${sl.act1}">${h(sl.cta1)}</button>
-      <button class="hb o" data-act="${sl.isRoute&&sl.act2==='claimm'?'claimm':'scroll'}" data-s="${sl.act2}">${h(sl.cta2)}</button>
+      <button class="hb" data-act="${sl.act1==='history'?'go':sl.act1==='claimm'?'claimm':'scroll'}" data-r="history" data-s="${sl.act1}">${h(sl.cta1)}</button>
+      <button class="hb o" data-act="${sl.act2==='claimm'?'claimm':sl.act2==='history'?'go':'scroll'}" data-r="history" data-s="${sl.act2}">${h(sl.cta2)}</button>
       ${sl.live?`<span class="dot-live">${t('online')}</span>`:''}
      </div>
     </div>
@@ -681,7 +708,7 @@ function footerHtml(){
     <div class="ft-info"><span class="ft-ico">🕒</span><div><small>${t('ftHours')}</small><span>${h(s.hours||t('ftHoursVal'))}</span></div></div>
    </div>
   </div>
-  <div class="ft-bot"><span>© 2026 ${h(s.name)} — ${t('rights')}</span><span>${h(s.name)}</span></div>
+  <div class="ft-bot"><span>© 2027 ${h(s.name)} — ${t('rights')}</span><span>${h(s.name)}</span></div>
  </div></footer>`;
 }
 
@@ -787,7 +814,7 @@ function adminView(){
  const badge=n=>n?`<em>${n}</em>`:'';
  const tabs=[['prods',''],['cats',''],['orders',badge(pend)],['claims',badge(oc)],['customers',`<em>${S.customers.length}</em>`],['theme',''],['settings','']];
  const label=x=>x==='theme'?t('themeTab'):t(x);
- $('#view').innerHTML=`<div class="wrap"><div class="at">${tabs.map(([x,b])=>`<button class="${tab===x?'on':''}" data-act="tab" data-t="${x}">${label(x)}${b}</button>`).join('')}</div><div id="ap"></div></div>`;
+ $('#view').innerHTML=`<div class="wrap"><div class="at">${tabs.map(([x,b])=>`<button class="${tab===x?'on':''}" data-act="tab" data-t="${x}">${label(x)}${b}</button>`).join('')}</div><div class="bar"><button class="btn ghost sm" data-act="sync">🔄 ${t('syncNow')}</button></div><div id="ap"></div></div>`;
  ({prods:aProds,cats:aCats,orders:aOrders,claims:aClaims,customers:aCustomers,theme:aTheme,settings:aSettings})[tab]();
 }
 
@@ -892,12 +919,19 @@ function imgField(key,label){
  return `<div class="panel"><b>${label}</b><br><input type="file" accept="image/*" data-up="set-${key}" style="margin-top:8px">${v?`<img class="prev" src="${v}" alt=""><button class="btn bad sm" style="margin-top:8px" data-act="rmimg" data-k="${key}">${t('removeImg')}</button>`:''}</div>`;
 }
 
+function aExtraSlides(){
+ const list=S.settings.extra_slides||[];
+ const cards=list.map((sl,idx)=>`<div class="item"><div class="th" ${sl.img?`style="background-image:url('${sl.img}')"`:''}></div><div class="info"><b>Slide ${idx+3}: ${h(sl.title||'—')}</b><small>${h(sl.sub||'')}</small><label style="margin-top:6px"><input type="file" accept="image/*" data-up="slide-${idx}"></label></div><div class="ba"><button class="btn bad sm" data-act="rmslide" data-i="${idx}">${t('del')}</button></div></div>`).join('');
+ return `<div class="panel"><b>${t('bannersMgr')}</b><div style="margin-top:10px">${cards||`<p class="note">${t('empty')}</p>`}</div><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="addslide">${t('addSlide')}</button></div></div>`;
+}
+
 function aSettings(){
  const s=S.settings;
  $('#ap').innerHTML=
   imgField('logo',t('logo'))+
   `<div class="three">`+imgField('wall',t('wall'))+imgField('wall_tab',t('wallTab'))+imgField('wall_mob',t('wallMob'))+`</div>`+
   `<div class="three">`+imgField('slide2_img',t('s2Desk'))+imgField('slide2_tab',t('s2Tab'))+imgField('slide2_mob',t('s2Mob'))+`</div>`+
+  aExtraSlides()+
   imgField('qr',t('qr'))+
   `<div class="panel">
  <label class="chk"><input id="sb-ov" type="checkbox" ${s.banner_overlay?'checked':''}><span>${t('bannerOverlay')}</span></label>
@@ -942,6 +976,7 @@ document.addEventListener('click',e=>{
  const A={
   secret:()=>{secretTap++;clearTimeout(secretTimer);secretTimer=setTimeout(()=>{secretTap=0},3000);if(secretTap>=5){secretTap=0;openAdminGate();}},
   slide:()=>goSlide(Number(d.i)),
+  sync:()=>pullRemote(true),
   go:()=>{if(d.r==='admin'&&!isAdmin())return openAdminGate();route=d.r;render();scrollTo(0,0)},
   gohist:()=>{closeModal();route='history';render();scrollTo(0,0)},
   scroll:()=>{if(route!=='shop'){route='shop';render();}setTimeout(()=>document.getElementById('s-'+d.s)?.scrollIntoView(),30)},
@@ -962,6 +997,8 @@ document.addEventListener('click',e=>{
   pdel:()=>{if(confirm(t('confirmDel'))){S.prods=S.prods.filter(p=>p.id!==d.id);save(true);render()}},
   cform:()=>cform(d.k,d.id),csave:()=>csave(d.k,d.id),
   cdel:()=>{if(confirm(t('confirmDel'))){S[d.k]=S[d.k].filter(c=>c.id!==d.id);save(true);render()}},
+  addslide:()=>{S.settings.extra_slides=S.settings.extra_slides||[];S.settings.extra_slides.push({title:'',sub:'',img:''});save(true);render()},
+  rmslide:()=>{const idx=Number(d.i);S.settings.extra_slides.splice(idx,1);save(true);render()},
   oconf:()=>{const o=S.orders.find(x=>x.id===d.id);o.status='confirmed';const p=S.prods.find(x=>x.id===o.pid);if(p)p.status='sold';save(true);render()},
   ocancel:()=>{const o=S.orders.find(x=>x.id===d.id);o.status='cancelled';const p=S.prods.find(x=>x.id===o.pid);if(p)p.status='available';save(true);render()},
   clform:()=>clform(d.id),
@@ -974,9 +1011,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',async e=>{
  const el=e.target;if(!el.dataset.up||!el.files[0])return;
  const k=el.dataset.up;
- if(k==='avatar'){const url=await readImg(el.files[0],320);syncCustomerToStore({avatar:url},false);toast(t('profSaved'));render();return}
- if(k.startsWith('set-')){const key=k.slice(4);const max=key.includes('mob')?1080:key.includes('tab')?1400:key==='logo'?360:1600;S.settings[key]=await readImg(el.files[0],max);save(true);render();return}
- const url=await readImg(el.files[0],k==='slip'?850:680);tmp[k]=url;
+ if(k==='avatar'){const url=await readImg(el.files[0],280);syncCustomerToStore({avatar:url},false);toast(t('profSaved'));render();return}
+ if(k.startsWith('slide-')){const idx=Number(k.slice(6));S.settings.extra_slides=S.settings.extra_slides||[];if(S.settings.extra_slides[idx]){S.settings.extra_slides[idx].img=await readImg(el.files[0],1100);save(true);render();}return}
+ if(k.startsWith('set-')){const key=k.slice(4);const max=key.includes('mob')?880:key.includes('tab')?1100:key==='logo'?300:1200;S.settings[key]=await readImg(el.files[0],max);save(true);render();return}
+ const url=await readImg(el.files[0],k==='slip'?760:640);tmp[k]=url;
  const pv=$('#pv-'+k);if(pv){pv.src=url;pv.hidden=false}
 });
 
